@@ -698,6 +698,51 @@
     .cost-row, .cost-row.other-row{ grid-template-columns: 1fr 1fr; }
   }
 
+
+  .ramp-opt{
+    display:grid;
+    grid-template-columns: 1fr 70px 110px 110px 120px 100px;
+    gap: 8px;
+    align-items:center;
+    background: var(--panel-2);
+    border: 1px solid var(--line-soft);
+    border-radius: 7px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink);
+    cursor:pointer;
+  }
+  .ramp-opt:hover{ border-color: var(--ink-faint); }
+  .ramp-opt.sel{ border-color: var(--amber); }
+  .ramp-opt.nofit{ opacity: 0.55; }
+  .ramp-opt.bad{ border-color:#5a2c22; }
+  .ramp-opt-head{
+    background: transparent; border-color: transparent; cursor: default;
+    font-size: 10px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.05em;
+    padding-bottom: 2px;
+  }
+  .ramp-opt-head:hover{ border-color: transparent; }
+  .ramp-tag{
+    font-size: 10px; padding: 2px 7px; border-radius: 4px;
+    background: var(--panel); border: 1px solid var(--line); color: var(--ink-faint);
+  }
+  .ramp-tag.ok{ color: var(--pass); border-color:#2d5940; }
+  .ramp-tag.bad{ color: var(--danger); border-color:#5a2c22; }
+  .ramp-tag.req{ color: var(--amber); border-color: var(--amber); }
+  .ramp-checks{ display:grid; gap:8px; }
+  .ramp-check{
+    background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 7px; padding: 10px 12px;
+  }
+  .ramp-check-title{ font-family:'JetBrains Mono', monospace; font-size: 12px; font-weight:700; color: var(--ink); display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .ramp-check-text{ font-size: 12.5px; color: var(--ink-dim); line-height:1.5; margin-top:4px; }
+  .ramp-check-ref{ font-family:'JetBrains Mono', monospace; font-size: 10.5px; color: var(--ink-faint); margin-top:5px; }
+  @media (max-width: 720px){
+    .ramp-opt{ grid-template-columns: 1fr 1fr 1fr; }
+    .ramp-opt-head{ display:none; }
+  }
+
   .footer-note{
     font-family:'JetBrains Mono', monospace;
     font-size: 11px;
@@ -746,6 +791,7 @@
     <button class="cat-tab active" data-category="timber">Timber Spans</button>
     <button class="cat-tab" data-category="steel">Steel Spans (UB)</button>
     <button class="cat-tab" data-category="stairs">Stairs</button>
+    <button class="cat-tab" data-category="ramps">Ramps</button>
     <button class="cat-tab" data-category="gutters">Gutters</button>
     <button class="cat-tab" data-category="uvalues">U-Values (Part L)</button>
     <button class="cat-tab" data-category="lintels">Lintels</button>
@@ -1272,6 +1318,88 @@
     </div>
 
   </div><!-- /lintelsSection -->
+
+
+  <div id="rampsSection" style="display:none;">
+
+    <div class="warn-box hazard-note" style="display:flex; margin-bottom:18px;">
+      <div class="icon">!</div>
+      <div><strong>Indicative only.</strong> Dwelling ramps only. Based on Approved Document K (2013 edition, section 2) and Approved Document M Volume 1 (2015 edition incorporating 2016 amendments), for England. Confirm the applicable edition, any planning condition requiring M4(2) or M4(3), and the details with building control before design is fixed.</div>
+    </div>
+
+    <div class="panel" id="rampGatePanel">
+      <div class="panel-head">
+        <div class="panel-num">01</div>
+        <div class="panel-title">Which rules apply?</div>
+      </div>
+      <div class="grid" style="grid-template-columns: 1fr;">
+        <div class="field">
+          <label>Rule set</label>
+          <div class="seg" id="rampDocSeg"></div>
+          <div class="band-help">Part K covers every ramp that is part of a building. Part M adds the accessible approach route to a new dwelling.</div>
+        </div>
+        <div class="field" id="rampProjectField" style="display:none;">
+          <label>Project</label>
+          <div class="seg" id="rampProjectSeg"></div>
+        </div>
+        <div class="field" id="rampCatField" style="display:none;">
+          <label>Category</label>
+          <div class="seg" id="rampCatSeg"></div>
+        </div>
+        <div class="field" id="rampRouteField" style="display:none;">
+          <label>Route type</label>
+          <div class="seg" id="rampRouteSeg"></div>
+        </div>
+      </div>
+      <div id="rampNotices" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="panel" id="rampInputPanel">
+      <div class="panel-head">
+        <div class="panel-num">02</div>
+        <div class="panel-title">Ramp inputs</div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label>Total rise (mm)</label>
+          <input type="number" id="rampRiseInput" step="10" min="0" placeholder="e.g. 450">
+          <div class="band-help">Finished floor or threshold level above the bottom of the ramp.</div>
+        </div>
+        <div class="field">
+          <label>Clear width (mm, optional)</label>
+          <input type="number" id="rampWidthInput" step="50" min="0" placeholder="rule minimum">
+        </div>
+        <div class="field">
+          <label>Space available (m, optional)</label>
+          <input type="number" id="rampAvailInput" step="0.1" min="0" placeholder="e.g. 8.0">
+        </div>
+        <div class="field">
+          <label>Custom gradient 1 : n (optional)</label>
+          <input type="number" id="rampCustomInput" step="0.5" min="0" placeholder="e.g. 13.5">
+        </div>
+      </div>
+      <label style="display:flex; gap:8px; align-items:center; margin-top:14px; font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--ink-faint); cursor:pointer;">
+        <input type="checkbox" id="rampCountEnds" checked style="width:auto;"> Count the top and bottom landings in the total length
+      </label>
+    </div>
+
+    <div class="panel" id="rampOptionsPanel">
+      <div class="panel-head">
+        <div class="panel-num">03</div>
+        <div class="panel-title">Gradient options</div>
+      </div>
+      <div id="rampOptionsList"></div>
+    </div>
+
+    <div class="panel" id="rampDesignPanel">
+      <div class="panel-head">
+        <div class="panel-num">04</div>
+        <div class="panel-title">Selected ramp</div>
+      </div>
+      <div id="rampDesignBody"></div>
+    </div>
+
+  </div><!-- /rampsSection -->
 
   <div id="costSection" style="display:none;">
 
@@ -1871,12 +1999,14 @@ document.querySelectorAll('.cat-tab').forEach(tab => {
     document.getElementById('uvaluesSection').style.display = cat === 'uvalues' ? '' : 'none';
     document.getElementById('lintelsSection').style.display = cat === 'lintels' ? '' : 'none';
     document.getElementById('costSection').style.display = cat === 'cost' ? '' : 'none';
+    document.getElementById('rampsSection').style.display = cat === 'ramps' ? '' : 'none';
     const sub = document.getElementById('masthead-sub');
     if (cat === 'timber') sub.textContent = 'BS 5268-7.2 · SPAN TABLES FOR SOLID TIMBER MEMBERS';
     else if (cat === 'steel') sub.textContent = 'S275 UB · INDICATIVE BENDING & DEFLECTION CHECK';
     else if (cat === 'stairs') sub.textContent = 'APPROVED DOCUMENT K · STAIR GEOMETRY';
     else if (cat === 'gutters') sub.textContent = 'BS EN 12056-3 · ROOF DRAINAGE (INDICATIVE)';
     else if (cat === 'uvalues') sub.textContent = 'APPROVED DOCUMENT L · NOTIONAL VS PROPOSED U-VALUE';
+    else if (cat === 'ramps') sub.textContent = 'APPROVED DOCUMENTS K & M · DWELLING RAMPS';
     else if (cat === 'cost') sub.textContent = 'COST ESTIMATE · INDICATIVE RANGE, CONSTRUCTION COSTS ONLY';
     else sub.textContent = 'CATNIC LINTEL PRODUCT SELECTOR · FEB 2026';
     document.getElementById('refBadge').style.display = cat === 'timber' ? '' : 'none';
@@ -1886,6 +2016,7 @@ document.querySelectorAll('.cat-tab').forEach(tab => {
     if (cat === 'uvalues') renderUValues();
     if (cat === 'lintels') renderLintels();
     if (cat === 'cost') renderCost();
+    if (cat === 'ramps') renderRamps();
   });
 });
 
@@ -3720,6 +3851,350 @@ function wireCostProjectBar() {
     fileInput.click();
   };
   fileInput.onchange = (e) => { if (e.target.files && e.target.files[0]) loadCostProjectFromFile(e.target.files[0]); };
+}
+
+// ============ RAMPS (APPROVED DOCUMENT K s.2 / APPROVED DOCUMENT M VOL 1) ============
+// Sources: AD K 2013 edition section 2 (paras 2.3, 2.8, 2.12, 2.14, 2.15; Diagrams 2.1, 2.2, 3.1),
+// AD M Vol 1 2015 edition incl. 2016 amendments (paras 0.2, 0.3, 0.14, 1.7, 2.8, 2.10, 3.8-3.10; Diagrams 2.1, 3.1).
+// Flight-length limit (AD K Diagram 2.1, AD M Diagrams 2.1 and 3.1) is one straight line:
+// 1:n may run for at most (n - 10) metres, i.e. 1:12 -> 2m, 1:15 -> 5m, 1:20 -> 10m.
+const RAMP_REGIMES = {
+  K: {
+    label: 'Approved Document K (dwellings)',
+    short: 'Part K',
+    nMin: 12, nMax: 20,
+    lmax: (n) => Math.min(10, n - 10),
+    widthMin: null, widthDefault: 900,
+    landing: 'width',
+  },
+  M4_1: {
+    label: 'AD M Vol 1, M4(1) Category 1 (visitable)',
+    short: 'M4(1)',
+    nMin: 12, nMax: 20,
+    lmax: (n) => (n >= 15 ? 10 : 5),            // para 1.7a: up to 1:15 -> 10m, up to 1:12 -> 5m
+    widthMin: 900, widthDefault: 900,
+    landing: 1200,
+  },
+  M4_2: {
+    label: 'AD M Vol 1, M4(2) Category 2 (accessible and adaptable)',
+    short: 'M4(2)',
+    nMin: 12, nMax: 20,
+    lmax: (n) => Math.min(10, n - 10),
+    widthMin: 900, widthDefault: 900,           // 1200 if communal (see rampWidthMin)
+    landing: 1200,
+  },
+  M4_3: {
+    label: 'AD M Vol 1, M4(3) Category 3 (wheelchair user)',
+    short: 'M4(3)',
+    nMin: 15, nMax: 20,
+    lmax: (n) => Math.min(10, n - 10),
+    widthMin: 1200, widthDefault: 1200,
+    landing: 1200,
+  },
+};
+
+const rampState = {
+  doc: 'K',            // 'K' | 'M'
+  project: 'new',      // 'new' | 'extension'   (only when doc === 'M')
+  cat: 'm4_2',         // 'm4_1' | 'm4_2' | 'm4_3'
+  communal: false,     // M4(2) / M4(3) only
+  rise: null,          // total rise, mm
+  width: null,         // clear width, mm (null = use the rule minimum)
+  availLen: null,      // space available, m (optional)
+  countEnds: true,     // count top and bottom landings in the total length
+  customN: null,       // custom gradient 1:n
+  selectedN: null,     // user-picked gradient row
+};
+
+function rampRegimeKey(st) {
+  if (st.doc === 'K') return 'K';
+  if (st.project === 'extension') return 'K';   // AD M1 para 0.2: Part M Vol 1 does not apply to extensions
+  return { m4_1: 'M4_1', m4_2: 'M4_2', m4_3: 'M4_3' }[st.cat];
+}
+
+function rampWidthMin(key, st) {
+  if (key === 'M4_2' && st.communal) return 1200;   // para 2.10d
+  return RAMP_REGIMES[key].widthMin;
+}
+
+function rampFmtN(n) { return '1:' + (Math.round(n * 10) / 10).toString(); }
+
+// Evaluate one gradient. Pure.
+function rampEvaluate(key, st, n, widthMm, riseMm) {
+  const R = RAMP_REGIMES[key];
+  const lmax = R.lmax(n);
+  const maxRise = lmax * 1000 / n;
+  const flights = Math.max(1, Math.ceil(riseMm / maxRise - 1e-9));
+  const risePer = riseMm / flights;
+  const going = risePer * n / 1000;
+  const landingM = (R.landing === 'width' ? widthMm : R.landing) / 1000;
+  const total = flights * going + (flights - 1) * landingM + (st.countEnds ? 2 * landingM : 0);
+  const drawTotal = flights * going + (flights + 1) * landingM;
+  const inRange = n >= R.nMin - 1e-9 && n <= R.nMax + 1e-9;
+  const fits = (st.availLen && st.availLen > 0) ? total <= st.availLen + 1e-9 : null;
+  return { n, lmax, maxRise, flights, risePer, going, landingM, total, drawTotal, inRange, fits };
+}
+
+// Whole calculation, no DOM.
+function rampCompute(st) {
+  const key = rampRegimeKey(st);
+  const R = RAMP_REGIMES[key];
+  const wMin = rampWidthMin(key, st);
+  const width = st.width > 0 ? st.width : (wMin || R.widthDefault);
+  const out = { key, R, wMin, width, rise: st.rise, opts: [], selected: null, customIgnored: false,
+                extensionFallback: st.doc === 'M' && st.project === 'extension' };
+  if (!(st.rise > 0)) return out;
+
+  for (let n = R.nMin; n <= R.nMax; n++) out.opts.push(rampEvaluate(key, st, n, width, st.rise));
+
+  let custom = null;
+  if (st.customN > 0) {
+    if (st.customN > R.nMax) out.customIgnored = true;   // shallower than 1:20 is not classed as a ramp (AD K 2.3 note)
+    else { custom = rampEvaluate(key, st, st.customN, width, st.rise); custom.custom = true; }
+  }
+  if (custom) {
+    out.opts = out.opts.filter(o => Math.abs(o.n - custom.n) > 1e-9);
+    out.opts.push(custom);
+    out.opts.sort((a, b) => a.n - b.n);
+  }
+
+  if (custom) out.selected = custom;
+  else if (st.selectedN && out.opts.find(o => o.n === st.selectedN)) out.selected = out.opts.find(o => o.n === st.selectedN);
+  else {
+    const hasLen = st.availLen > 0;
+    if (!hasLen) out.selected = out.opts[out.opts.length - 1];                      // shallowest
+    else {
+      const fitting = out.opts.filter(o => o.fits);
+      out.selected = fitting.length ? fitting[fitting.length - 1]                   // shallowest that fits
+        : out.opts.reduce((a, b) => (b.total < a.total ? b : a));                    // none fit: shortest
+    }
+  }
+
+  // Compliance of the selected option
+  const s = out.selected;
+  const problems = [];
+  if (!s.inRange) {
+    problems.push(key === 'M4_3'
+      ? `${rampFmtN(s.n)} is steeper than the 1:15 limit for M4(3) (para 3.10a). 1:12 is not permitted on Category 3 approach routes.`
+      : `${rampFmtN(s.n)} is steeper than the 1:12 limit.`);
+  }
+  if (wMin && width < wMin) problems.push(`Clear width ${width}mm is below the ${wMin}mm minimum.`);
+  out.problems = problems;
+  out.compliant = problems.length === 0;
+  return out;
+}
+
+function rampChecklist(res, st) {
+  const key = res.key, s = res.selected, W = res.width, R = st.rise;
+  const items = [];
+  const landingMm = Math.round(s.landingM * 1000);
+
+  items.push({ title: 'Gradient and flight length',
+    text: `${rampFmtN(s.n)} allows a flight of up to ${s.lmax.toFixed(2).replace(/\.?0+$/, '')} m (${Math.floor(s.maxRise)} mm rise). ` +
+          `Your ${R} mm rise needs ${s.flights} flight${s.flights > 1 ? 's' : ''} of ${(s.going).toFixed(2)} m (${Math.round(s.risePer)} mm rise each).`,
+    ref: { K: 'AD K 2.3, Diagram 2.1', M4_1: 'AD M1 1.7a', M4_2: 'AD M1 2.10a-b, Diagram 2.1', M4_3: 'AD M1 3.10a-b, Diagram 3.1' }[key] });
+
+  items.push({ title: 'Width',
+    text: res.wMin ? `Minimum clear width ${res.wMin} mm per flight${key === 'M4_2' ? (st.communal ? ' (communal route)' : ' (private route)') : ''}. You have ${W} mm.`
+                   : `AD K sets no minimum ramp width for dwellings (the 1500 mm rule in 2.9 is for buildings other than dwellings). Landings must be at least as wide as the flight.`,
+    ref: { K: 'AD K 2.9 (non-dwellings only)', M4_1: 'AD M1 1.7b', M4_2: 'AD M1 2.10c-d', M4_3: 'AD M1 3.10c' }[key] });
+
+  const landText = key === 'K'
+    ? `Landing at the top and bottom of every flight, ${landingMm} mm long (at least the width of the flight), kept clear of permanent obstructions. Landings level, except one formed by firm paved ground, which may fall up to 1:60 along the direction of travel. A door may swing across a landing at the bottom of a flight only as in AD K Diagram 1.8.`
+    : `Landing at the top and bottom of every flight, and between flights and at any change of direction. Every landing at least ${landingMm} mm long and clear of the swing of any door or gate${key === 'M4_3' ? ', and level' : ''}.`;
+  items.push({ title: `Landings: ${s.flights + 1} needed (${s.flights - 1} intermediate + top + bottom)`, text: landText,
+    ref: { K: 'AD K 2.8, 2.14 (1.20-1.22, 1.24), Diagram 2.2', M4_1: 'AD M1 1.7c-e', M4_2: 'AD M1 2.10e-g', M4_3: 'AD M1 3.10d-f' }[key] });
+
+  // Handrails: Part M gives none for ramps; AD K 2.12 applies (AD M1 0.14 / government FAQ)
+  let hr;
+  if (R <= 600) hr = 'Not required: ramps 600 mm or less in height need no handrails.';
+  else if (W < 1000) hr = 'Required on one or both sides (flight under 1000 mm wide).';
+  else hr = 'Required on both sides (flight 1000 mm or wider).';
+  items.push({ title: 'Handrails', flag: R > 600 ? 'required' : 'not required',
+    text: hr + (R > 600 ? ' Top of handrail 900-1000 mm above the ramp surface; firm support and grip; may form the top of the guarding if heights match.' : '') +
+          (key !== 'K' ? ' Part M gives no handrail rule for ramps, so AD K applies.' : ''),
+    ref: 'AD K 2.12' });
+
+  const guard = R > 600
+    ? 'Required at the open sides of flights and landings where the drop exceeds 600 mm. 900 mm high for a single family dwelling (Diagram 3.1). Where children under five may use it, openings must stop a 100 mm sphere passing and the guarding must not be easy to climb.'
+    : 'Required only where the drop at an open side exceeds 600 mm. With a total rise of 600 mm or less this is unlikely, but check the ground level beside the ramp.';
+  items.push({ title: 'Guarding', flag: R > 600 ? 'required' : 'check', text: guard, ref: 'AD K 2.15, 1.38-1.41, Diagram 3.1' });
+
+  items.push({ title: 'Headroom', text: 'Clear headroom of 2 m over the ramp and landings.', ref: 'AD K 2.8, Diagram 2.2' });
+
+  if (key === 'M4_1') items.push({ title: 'Approach route', text: 'Minimum 900 mm wide with a maximum cross fall of 1 in 40. Where a driveway forms part of the route, allow an extra 900 mm so a wheelchair user can pass a parked car.', ref: 'AD M1 1.6c-d' });
+  if ((key === 'M4_2' || key === 'M4_3') && st.communal && R >= 300)
+    items.push({ title: 'Additional stepped route', flag: 'required', text: 'A communal ramped approach with an overall rise of 300 mm or more also needs an additional stepped route.', ref: key === 'M4_2' ? 'AD M1 2.8, 2.11' : 'AD M1 3.8, 3.11' });
+  if (key === 'M4_3') items.push({ title: 'Passing and turning space', text: 'A level space at least 1500 x 1500 mm at each end of the approach route and at intervals of no more than 10 m.', ref: 'AD M1 3.9d' });
+  return items;
+}
+
+function rampDiagramSvg(s, showHandrail) {
+  const W = 720, mX = 30, mTop = 40, maxPx = 110, mBot = 58;
+  const R = s.flights * s.risePer;
+  const sx = (W - 2 * mX) / s.drawTotal;                 // px per metre
+  const sy = maxPx / R;                                  // px per mm
+  const exag = sy / (sx / 1000);
+  const baseY = mTop + maxPx + 6;
+  const H = baseY + mBot;
+  let x = mX, y = baseY;
+  const pts = [[x, y]];
+  const parts = [];
+  const rails = [];
+  const labels = [];
+  const lbl = (t, lx, ly, anchor = 'middle', fill = 'var(--ink-dim)', size = 10) =>
+    `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" font-size="${size}" fill="${fill}">${t}</text>`;
+  const landLenPx = s.landingM * sx;
+  const addLanding = (idx, name) => {
+    x += landLenPx; pts.push([x, y]);
+    labels.push(lbl(`${name}`, x - landLenPx / 2, baseY + 18, 'middle', 'var(--ink-faint)', 9.5));
+    labels.push(lbl(`${Math.round(s.landingM * 1000)}`, x - landLenPx / 2, baseY + 31, 'middle', 'var(--ink-faint)', 9.5));
+  };
+  addLanding(0, 'bottom');
+  for (let i = 0; i < s.flights; i++) {
+    const x0 = x, y0 = y;
+    x += s.going * sx; y -= s.risePer * sy; pts.push([x, y]);
+    const lift = showHandrail ? 46 : 24;
+    labels.push(lbl(`${rampFmtN(s.n)} · ${s.going.toFixed(2)} m`, (x0 + x) / 2, (y0 + y) / 2 - lift, 'middle', 'var(--ink)', 10.5));
+    labels.push(lbl(`${Math.round(s.risePer)} mm rise`, (x0 + x) / 2, (y0 + y) / 2 - lift + 12, 'middle', 'var(--ink-faint)', 9.5));
+    addLanding(i + 1, i === s.flights - 1 ? 'top' : `landing ${i + 1}`);
+  }
+  const poly = pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const fill = `${mX},${baseY} ${poly} ${x.toFixed(1)},${baseY}`;
+  const railPts = pts.map(p => p[0].toFixed(1) + ',' + (p[1] - 20).toFixed(1)).join(' ');
+  const rail = showHandrail ? `<polyline points="${railPts}" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="5 3"/>` : '';
+  const noteY = baseY + 48;
+  const railKey = showHandrail ? `<line x1="${W - 190}" y1="${noteY - 3}" x2="${W - 164}" y2="${noteY - 3}" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="5 3"/>${lbl('handrail (indicative)', W - 158, noteY, 'start', 'var(--ink-faint)', 9.5)}` : '';
+  const note = exag > 1.3 ? lbl(`vertical scale exaggerated ×${exag.toFixed(1)}`, mX, noteY, 'start', 'var(--ink-faint)', 9.5) : '';
+  return `<svg viewBox="0 0 ${W} ${H.toFixed(0)}" width="100%" style="max-width:${W}px;" role="img" aria-label="Side elevation of the ramp, showing flights and landings">
+    <polygon points="${fill}" fill="var(--panel-2)" stroke="none"/>
+    <line x1="${mX}" y1="${baseY}" x2="${x.toFixed(1)}" y2="${baseY}" stroke="var(--line)" stroke-width="1"/>
+    <polyline points="${poly}" fill="none" stroke="var(--pass)" stroke-width="3" stroke-linejoin="round"/>
+    ${rail}${labels.join('')}${note}${railKey}
+  </svg>`;
+}
+
+function rampSeg(id, options, current, onPick) {
+  const seg = document.getElementById(id);
+  seg.innerHTML = '';
+  options.forEach(([key, label]) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    if (key === current) b.classList.add('active');
+    b.onclick = () => onPick(key);
+    seg.appendChild(b);
+  });
+}
+
+const rampFmtM = (m) => m.toFixed(2) + ' m';
+
+function rampUpdate() {
+  const st = rampState;
+  const res = rampCompute(st);
+  const key = res.key;
+
+  // placeholder for width
+  document.getElementById('rampWidthInput').placeholder = `rule minimum: ${res.wMin ? res.wMin + ' mm' : 'none for dwellings (using ' + res.width + ' mm)'}`;
+
+  // notices
+  const notes = [];
+  if (res.extensionFallback) {
+    notes.push(`<div class="warn-box scope-note" style="display:flex;"><div class="icon">!</div><div><strong>Part M does not apply to extensions.</strong> AD M Volume 1 applies to newly erected dwellings and dwellings undergoing material alteration only, and not to the extension of a dwelling (para 0.2). The Part K rules below are the ones that govern an extension. (For a material alteration, the dwelling must be no less compliant with M4(1) than before, para 0.11.)</div></div>`);
+  } else if (st.doc === 'M' && st.cat === 'm4_1') {
+    notes.push(`<div class="warn-box scope-note" style="display:flex;"><div class="icon">!</div><div>M4(1) applies to every new dwelling. Where both Parts M and K apply to a ramped approach, Part M takes precedence (AD M1 para 0.14).</div></div>`);
+  } else if (st.doc === 'M') {
+    notes.push(`<div class="warn-box scope-note" style="display:flex;"><div class="icon">!</div><div>${RAMP_REGIMES[key].short} is an optional requirement. It applies only where a condition requiring it was imposed when planning permission was granted (AD M1 para 0.3). Where both Parts M and K apply, Part M takes precedence (para 0.14).</div></div>`);
+  }
+  if (res.customIgnored) notes.push(`<div class="warn-box" style="display:flex;"><div class="icon">!</div><div>A gradient shallower than 1:20 is not classed as a ramp (AD K 2.3 note), so these flight and landing rules no longer apply. Your custom gradient has been ignored.</div></div>`);
+  document.getElementById('rampNotices').innerHTML = notes.join('');
+
+  const optsEl = document.getElementById('rampOptionsList');
+  const designEl = document.getElementById('rampDesignBody');
+  if (!(st.rise > 0)) {
+    optsEl.innerHTML = '<div class="empty-state">Enter the total rise to see the options.</div>';
+    designEl.innerHTML = '<div class="empty-state">Enter the total rise to see the ramp design.</div>';
+    return;
+  }
+
+  // options table
+  const head = `<div class="ramp-opt ramp-opt-head"><div>Gradient</div><div>Flights</div><div>Rise / flight</div><div>Going / flight</div><div>Total length</div><div></div></div>`;
+  optsEl.innerHTML = head;
+  res.opts.forEach(o => {
+    const div = document.createElement('div');
+    div.className = 'ramp-opt' + (o === res.selected ? ' sel' : '') + (o.fits === false ? ' nofit' : '') + (!o.inRange ? ' bad' : '');
+    div.innerHTML = `<div><strong>${rampFmtN(o.n)}</strong>${o.custom ? ' <span class="ramp-tag">custom</span>' : ''}</div>
+      <div>${o.flights}</div><div>${Math.round(o.risePer)} mm</div><div>${rampFmtM(o.going)}</div><div>${rampFmtM(o.total)}</div>
+      <div>${!o.inRange ? '<span class="ramp-tag bad">not permitted</span>' : (o.fits === true ? '<span class="ramp-tag ok">fits</span>' : (o.fits === false ? '<span class="ramp-tag">too long</span>' : ''))}</div>`;
+    div.onclick = () => {
+      st.selectedN = o.n; st.customN = null;
+      document.getElementById('rampCustomInput').value = o.custom ? o.n : '';
+      if (o.custom) st.customN = o.n;
+      rampUpdate();
+    };
+    optsEl.appendChild(div);
+  });
+  const lenNote = st.countEnds ? 'Total length includes the top and bottom landings.' : 'Total length excludes the top and bottom landings.';
+  optsEl.insertAdjacentHTML('beforeend', `<div class="band-help" style="margin-top:8px;">${lenNote} Select a row to see the full design. The shallowest gradient is preselected${st.availLen > 0 ? ' that fits your available length' : ''}, as Part M asks for the shallowest gradient reasonably achievable.</div>`);
+
+  // selected design
+  const s = res.selected;
+  const checklist = rampChecklist(res, st);
+  const showHandrail = st.rise > 600;
+  const badge = res.compliant
+    ? '<span class="pf-badge pass">Complies with ' + RAMP_REGIMES[key].short + '</span>'
+    : '<span class="pf-badge fail">Does not comply</span>';
+  let fitLine = '';
+  if (st.availLen > 0) {
+    fitLine = s.fits ? `<div class="band-help" style="color:var(--pass);">Fits the ${st.availLen} m available.</div>`
+      : `<div class="band-help" style="color:var(--danger);">Needs ${rampFmtM(s.total)}, which is ${rampFmtM(s.total - st.availLen)} more than the ${st.availLen} m available. Try a different gradient, or fold the ramp back on itself with a turn (the landing at the turn must meet the minimum size).</div>`;
+  }
+  const problemBox = res.problems.length
+    ? `<div class="warn-box hazard-note" style="display:flex; margin-top:14px;"><div class="icon">!</div><div><strong>Not compliant.</strong> ${res.problems.join(' ')}</div></div>` : '';
+
+  designEl.innerHTML = `
+    <div style="margin-bottom:10px;">${badge} <span class="band-help" style="margin-left:8px;">${RAMP_REGIMES[key].label}</span></div>
+    <div class="uv-totals" style="grid-template-columns: repeat(4, 1fr); margin-top:0; border-top:none; padding-top:0;">
+      <div class="t-item"><div class="t-label">Gradient</div><div class="t-value">${rampFmtN(s.n)}</div></div>
+      <div class="t-item"><div class="t-label">Flights</div><div class="t-value">${s.flights}</div></div>
+      <div class="t-item"><div class="t-label">Going / flight</div><div class="t-value">${rampFmtM(s.going)}</div></div>
+      <div class="t-item"><div class="t-label">Total length</div><div class="t-value">${rampFmtM(s.total)}</div></div>
+    </div>
+    ${fitLine}${problemBox}
+    <div class="subsection-head"><div class="subsection-title">Side elevation (to scale along the ramp)</div></div>
+    <div style="overflow-x:auto; background:var(--panel-2); border:1px solid var(--line); border-radius:8px; padding:8px;">${rampDiagramSvg(s, showHandrail)}</div>
+    <div class="band-help" style="margin-top:6px;">Landings are drawn straight in line. Where the ramp turns, the landing at the change of direction must also meet the minimum size, so a turn adds length.</div>
+    <div class="subsection-head"><div class="subsection-title">What the rules require</div></div>
+    <div class="ramp-checks">${checklist.map(c => `
+      <div class="ramp-check">
+        <div class="ramp-check-title">${c.title}${c.flag ? ` <span class="ramp-tag ${c.flag === 'required' ? 'req' : ''}">${c.flag}</span>` : ''}</div>
+        <div class="ramp-check-text">${c.text}</div>
+        <div class="ramp-check-ref">${c.ref}</div>
+      </div>`).join('')}</div>`;
+}
+
+let rampWired = false;
+function renderRamps() {
+  const st = rampState;
+  if (!rampWired) {
+    rampWired = true;
+    const num = (v) => { const f = parseFloat(v); return isFinite(f) && f > 0 ? f : null; };
+    document.getElementById('rampRiseInput').addEventListener('input', (e) => { st.rise = num(e.target.value); rampUpdate(); });
+    document.getElementById('rampWidthInput').addEventListener('input', (e) => { st.width = num(e.target.value); rampUpdate(); });
+    document.getElementById('rampAvailInput').addEventListener('input', (e) => { st.availLen = num(e.target.value); rampUpdate(); });
+    document.getElementById('rampCustomInput').addEventListener('input', (e) => { st.customN = num(e.target.value); if (st.customN) st.selectedN = null; rampUpdate(); });
+    document.getElementById('rampCountEnds').addEventListener('change', (e) => { st.countEnds = e.target.checked; rampUpdate(); });
+  }
+  rampSeg('rampDocSeg', [['K', 'Part K: any ramp'], ['M', 'Part M: accessible approach']], st.doc, (k) => { st.doc = k; st.selectedN = null; renderRamps(); });
+  const isM = st.doc === 'M';
+  document.getElementById('rampProjectField').style.display = isM ? '' : 'none';
+  rampSeg('rampProjectSeg', [['new', 'New dwelling'], ['extension', 'Extension']], st.project, (k) => { st.project = k; st.selectedN = null; renderRamps(); });
+  const showCat = isM && st.project === 'new';
+  document.getElementById('rampCatField').style.display = showCat ? '' : 'none';
+  rampSeg('rampCatSeg', [['m4_1', 'M4(1) Visitable'], ['m4_2', 'M4(2) Accessible & adaptable'], ['m4_3', 'M4(3) Wheelchair user']], st.cat, (k) => { st.cat = k; st.selectedN = null; renderRamps(); });
+  const showRoute = showCat && st.cat !== 'm4_1';
+  document.getElementById('rampRouteField').style.display = showRoute ? '' : 'none';
+  rampSeg('rampRouteSeg', [['private', 'Private route'], ['communal', 'Communal route (flats)']], st.communal ? 'communal' : 'private', (k) => { st.communal = k === 'communal'; renderRamps(); });
+  rampUpdate();
 }
 </script>
 </body>
