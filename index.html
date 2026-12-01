@@ -857,6 +857,41 @@
   }
   .uphpp-layer select.uphpp-pick:focus{ border-color: var(--amber); outline:none; }
   .uphpp-layer select.uphpp-pick option, .uphpp-layer select.uphpp-pick optgroup{ color: var(--ink); background: var(--panel); }
+  .uphpp-calc{ margin-bottom: 30px; }
+  .uphpp-calc-head-panel{ padding: 12px 18px; border-left: 3px solid var(--amber); }
+  .uphpp-calc-head{ display:grid; grid-template-columns: 30px minmax(180px, 1fr) auto 28px; gap: 12px; align-items:center; }
+  .uphpp-collapse{
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--amber);
+    font-size: 13px;
+    width: 30px; height: 30px;
+    border-radius: 6px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .uphpp-collapse:hover{ border-color: var(--amber); }
+  .uphpp-calc-sum{
+    display:flex; gap: 16px; flex-wrap: wrap; justify-content:flex-end;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-dim);
+  }
+  .uphpp-sum-u{ color: var(--amber); font-weight: 700; }
+  input.uphpp-text{
+    width:100%;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 10px;
+    border-radius: 7px;
+    outline: none;
+  }
+  input.uphpp-text:focus{ border-color: var(--amber); }
   .uphpp-diagram{ width:100%; height:auto; display:block; margin: 4px 0 12px; }
 /* ===== TAB:uphpp END ===== */
 
@@ -1566,83 +1601,26 @@
 <!-- ===== TAB:uphpp START ===== -->
   <div id="uphppSection" style="display:none;">
 
+    <div class="panel" id="uphppProjectBar" style="padding:14px 18px;">
+      <div class="grid" style="grid-template-columns: 2fr auto auto auto; align-items:center; gap:12px;">
+        <div class="field" style="margin:0;">
+          <label>Project name</label>
+          <input type="text" class="uphpp-text" id="uphppProjectName" placeholder="e.g. 123 Mesh Lane, rear extension wall">
+        </div>
+        <button class="row-add-btn" id="uphppSaveBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save Project</button>
+        <button class="row-add-btn" id="uphppLoadBtn" style="margin-top:18px; padding:9px 14px;">&#128194; Load Project</button>
+        <div id="uphppDirtyIndicator" style="margin-top:18px; font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--ink-faint); min-width:110px;"></div>
+      </div>
+      <input type="file" id="uphppFileInput" accept=".json" style="display:none;">
+    </div>
+
     <div class="warn-box hazard-note" style="display:flex; margin-bottom:18px;">
       <div class="icon">!</div>
-      <div><strong>Indicative only.</strong> A simplified U-value for one build-up, laid out like the PHPP U-value sheet. Bridged layers use the combined method (average of the upper and lower limits) of BS EN ISO 6946:2017, as summarised in BRE BR 443 (2019). Air gaps are unventilated only. No corrections are made for wall ties, fixings or gaps in insulation, and a ground floor's true U-value also depends on its perimeter and area. Get a full U-value calculation from a competent person before Building Control submission.</div>
+      <div><strong>Indicative only.</strong> A simplified U-value for each build-up, laid out like the PHPP U-value sheet. Bridged layers use the combined method (average of the upper and lower limits) of BS EN ISO 6946:2017, as summarised in BRE BR 443 (2019). Air gaps are unventilated only. No corrections are made for wall ties, fixings or gaps in insulation, and a ground floor's true U-value also depends on its perimeter and area. Get a full U-value calculation from a competent person before Building Control submission.</div>
     </div>
 
-    <div class="panel" id="uphppElementPanel">
-      <div class="panel-head">
-        <div class="panel-num">01</div>
-        <div class="panel-title">Element and surfaces</div>
-      </div>
-      <div class="grid" style="grid-template-columns: 1fr 1fr;">
-        <div class="field">
-          <label>Element (direction of heat flow) <button class="info-btn" data-tip="uphppElement" aria-label="Which element do I choose?">i</button></label>
-          <div class="seg" id="uphppElementSeg"></div>
-          <div class="band-help" id="uphppRsiNote"></div>
-        </div>
-        <div class="field">
-          <label>Outside surface adjacent to <button class="info-btn" data-tip="uphppAdjacent" aria-label="What is the outside surface next to?">i</button></label>
-          <div class="seg" id="uphppAdjacentSeg"></div>
-          <div class="band-help" id="uphppRseNote"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" id="uphppLayersPanel">
-      <div class="panel-head">
-        <div class="panel-num">02</div>
-        <div class="panel-title">Layers, outside to inside</div>
-      </div>
-      <div class="subsection-head">
-        <div class="subsection-title" style="display:flex; align-items:center; gap:6px;">Press AIR on a section for an unventilated air gap <button class="info-btn" data-tip="uphppAir" aria-label="How are air gaps worked out?">i</button></div>
-        <button class="row-add-btn" id="uphppAddLayer">+ Add layer</button>
-      </div>
-      <div class="uphpp-table-wrap">
-        <div class="uphpp-table">
-          <div class="uphpp-row uphpp-head">
-            <div>#</div>
-            <div>Section A</div>
-            <div><span class="uphpp-lc">&lambda; W/(mK)</span> <button class="info-btn" data-tip="uphppLambda" aria-label="Where do I find lambda?">i</button></div>
-            <div>Section B (optional)</div>
-            <div><span class="uphpp-lc">&lambda; W/(mK)</span></div>
-            <div>Section C (optional)</div>
-            <div><span class="uphpp-lc">&lambda; W/(mK)</span></div>
-            <div>Thickness mm</div>
-            <div></div>
-          </div>
-          <div id="uphppLayersList"></div>
-        </div>
-      </div>
-
-      <div class="subsection-head" style="margin-top:16px;">
-        <div class="subsection-title" style="display:flex; align-items:center; gap:6px;">Section widths (bridged layers) <button class="info-btn" data-tip="uphppSections" aria-label="How do I work out the percentages?">i</button></div>
-      </div>
-      <div class="grid" style="grid-template-columns: 1fr 1fr 1fr;">
-        <div class="field">
-          <label>Section A %</label>
-          <div class="uphpp-pct-a" id="uphppPctA">100%</div>
-          <div class="band-help">Calculated: 100 &minus; B &minus; C.</div>
-        </div>
-        <div class="field">
-          <label>Section B %</label>
-          <input type="number" id="uphppPctB" step="0.1" min="0" max="100" placeholder="0">
-        </div>
-        <div class="field">
-          <label>Section C %</label>
-          <input type="number" id="uphppPctC" step="0.1" min="0" max="100" placeholder="0">
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" id="uphppResultPanel">
-      <div class="panel-head">
-        <div class="panel-num">03</div>
-        <div class="panel-title">Result</div>
-      </div>
-      <div id="uphppResultBody"></div>
-    </div>
+    <div id="uphppCalcList"></div>
+    <button class="row-add-btn" id="uphppAddCalc" style="padding:10px 16px; margin-bottom:22px;">+ Add build-up</button>
 
   </div><!-- /uphppSection -->
 
@@ -4914,32 +4892,30 @@ function uphppCompute(input) {
 }
 
 // ---- State and UI ----
-let uphppNextId = 1;
+// A project holds several build-ups ("calculators"), each with its own element, surfaces, layers and sections.
+// Each build-up is drawn as a header bar (name, collapse, delete) followed by panels 01-03, which are hidden when collapsed.
+let uphppNextId = 1;      // row ids (unique across the whole project)
+let uphppNextBu = 1;      // build-up ids
 function uphppBlankRow() {
   return { id: uphppNextId++, d: '', secs: [0, 1, 2].map(() => ({ name: '', lambda: '', air: false })) };
 }
-const uphppState = {
-  element: 'wall',
-  adjacent: 'outdoor',
-  pctB: '',
-  pctC: '',
-  rows: [uphppBlankRow(), uphppBlankRow(), uphppBlankRow()],
-};
+function uphppBlankCalc(name) {
+  return { id: uphppNextBu++, name: name || '', collapsed: false, element: 'wall', adjacent: 'outdoor', pctB: '', pctC: '',
+    rows: [uphppBlankRow(), uphppBlankRow(), uphppBlankRow()] };
+}
+const uphppProject = { calcs: [uphppBlankCalc('Build-up 1')] };
 
 const uphppFmt = (n, dp) => n.toFixed(dp);
 const uphppEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const uphppCalcOf = (id) => uphppProject.calcs.find(c => c.id === Number(id));
+const uphppEl = (c) => document.querySelector(`#uphppCalcList [data-bu="${c.id}"]`);
+const uphppCalcInput = (c) => ({
+  element: c.element, adjacent: c.adjacent, pctB: c.pctB, pctC: c.pctC,
+  layers: c.rows.map(r => ({ d: r.d, secs: r.secs.map(s => ({ lambda: s.lambda, air: s.air })) })),
+});
 
-function uphppRenderSegs() {
-  segButtons('uphppElementSeg', Object.entries(UPHPP_ELEMENT_LABELS), uphppState.element, (k) => { uphppState.element = k; uphppRenderSegs(); uphppUpdate(); });
-  segButtons('uphppAdjacentSeg', Object.entries(UPHPP_ADJ_LABELS), uphppState.adjacent, (k) => { uphppState.adjacent = k; uphppRenderSegs(); uphppUpdate(); });
-  document.getElementById('uphppRsiNote').textContent = `Rsi ${uphppFmt(UPHPP_RSI[uphppState.element], 2)} m²K/W`;
-  document.getElementById('uphppRseNote').textContent = `Rse ${uphppFmt(UPHPP_RSE[uphppState.adjacent], 2)} m²K/W`;
-}
-
-// Structural render: only on add / remove row or AIR toggle (never while typing).
-function uphppRenderRows() {
-  const list = document.getElementById('uphppLayersList');
-  list.innerHTML = uphppState.rows.map((r, i) => {
+function uphppRowsHtml(c) {
+  return c.rows.map((r, i) => {
     const sec = (s, j) => `
       <div class="uphpp-name">
         <input type="text" data-row="${r.id}" data-sec="${j}" data-f="name" value="${uphppEsc(s.name)}" placeholder="${j === 0 ? 'Material' : (s.air ? 'Air gap' : '—')}">
@@ -4960,83 +4936,349 @@ function uphppRenderRows() {
   }).join('');
 }
 
-function uphppUpdate() {
-  const st = uphppState;
-  document.getElementById('uphppPctA').textContent = (() => {
-    const b = uphppNum(st.pctB), c = uphppNum(st.pctC);
-    const a = 100 - (b.blank ? 0 : b.value) - (c.blank ? 0 : c.value);
+function uphppCalcHtml(c) {
+  const head = `
+    <div class="panel uphpp-calc-head-panel">
+      <div class="uphpp-calc-head">
+        <button class="uphpp-collapse" data-collapse aria-label="${c.collapsed ? 'Expand' : 'Collapse'} build-up" title="${c.collapsed ? 'Expand' : 'Collapse'}">${c.collapsed ? '&#9656;' : '&#9662;'}</button>
+        <input type="text" class="uphpp-text uphpp-calc-name" data-f="calcname" value="${uphppEsc(c.name)}" placeholder="Build-up name, e.g. W1 External wall" aria-label="Build-up name">
+        <div class="uphpp-calc-sum" data-sum${c.collapsed ? '' : ' style="display:none;"'}></div>
+        <button class="uphpp-del uphpp-calc-del" data-delcalc aria-label="Delete build-up" title="Delete build-up">&times;</button>
+      </div>
+    </div>`;
+  if (c.collapsed) return head;
+  return head + `
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-num">01</div>
+        <div class="panel-title">Element and surfaces</div>
+      </div>
+      <div class="grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="field">
+          <label>Element (direction of heat flow) <button class="info-btn" data-tip="uphppElement" aria-label="Which element do I choose?">i</button></label>
+          <div class="seg" id="uphppElementSeg-${c.id}"></div>
+          <div class="band-help" data-rsi></div>
+        </div>
+        <div class="field">
+          <label>Outside surface adjacent to <button class="info-btn" data-tip="uphppAdjacent" aria-label="What is the outside surface next to?">i</button></label>
+          <div class="seg" id="uphppAdjacentSeg-${c.id}"></div>
+          <div class="band-help" data-rse></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-num">02</div>
+        <div class="panel-title">Layers, outside to inside</div>
+      </div>
+      <div class="subsection-head">
+        <div class="subsection-title" style="display:flex; align-items:center; gap:6px;">Press AIR on a section for an unventilated air gap <button class="info-btn" data-tip="uphppAir" aria-label="How are air gaps worked out?">i</button></div>
+        <button class="row-add-btn" data-addrow>+ Add layer</button>
+      </div>
+      <div class="uphpp-table-wrap">
+        <div class="uphpp-table">
+          <div class="uphpp-row uphpp-head">
+            <div>#</div>
+            <div>Section A</div>
+            <div><span class="uphpp-lc">&lambda; W/(mK)</span> <button class="info-btn" data-tip="uphppLambda" aria-label="Where do I find lambda?">i</button></div>
+            <div>Section B (optional)</div>
+            <div><span class="uphpp-lc">&lambda; W/(mK)</span></div>
+            <div>Section C (optional)</div>
+            <div><span class="uphpp-lc">&lambda; W/(mK)</span></div>
+            <div>Thickness mm</div>
+            <div></div>
+          </div>
+          <div class="uphpp-layers" data-layers>${uphppRowsHtml(c)}</div>
+        </div>
+      </div>
+
+      <div class="subsection-head" style="margin-top:16px;">
+        <div class="subsection-title" style="display:flex; align-items:center; gap:6px;">Section widths (bridged layers) <button class="info-btn" data-tip="uphppSections" aria-label="How do I work out the percentages?">i</button></div>
+      </div>
+      <div class="grid" style="grid-template-columns: 1fr 1fr 1fr;">
+        <div class="field">
+          <label>Section A %</label>
+          <div class="uphpp-pct-a" data-pcta>100%</div>
+          <div class="band-help">Calculated: 100 &minus; B &minus; C.</div>
+        </div>
+        <div class="field">
+          <label>Section B %</label>
+          <input type="number" class="uphpp-pct" data-f="pctB" step="0.1" min="0" max="100" placeholder="0" value="${uphppEsc(c.pctB)}">
+        </div>
+        <div class="field">
+          <label>Section C %</label>
+          <input type="number" class="uphpp-pct" data-f="pctC" step="0.1" min="0" max="100" placeholder="0" value="${uphppEsc(c.pctC)}">
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-num">03</div>
+        <div class="panel-title">Result</div>
+      </div>
+      <div data-result></div>
+    </div>`;
+}
+
+function uphppRenderSegs(c) {
+  const el = uphppEl(c);
+  if (!el || c.collapsed) return;
+  segButtons(`uphppElementSeg-${c.id}`, Object.entries(UPHPP_ELEMENT_LABELS), c.element, (k) => { c.element = k; uphppRenderSegs(c); uphppUpdateCalc(c); uphppMarkDirty(); });
+  segButtons(`uphppAdjacentSeg-${c.id}`, Object.entries(UPHPP_ADJ_LABELS), c.adjacent, (k) => { c.adjacent = k; uphppRenderSegs(c); uphppUpdateCalc(c); uphppMarkDirty(); });
+  el.querySelector('[data-rsi]').textContent = `Rsi ${uphppFmt(UPHPP_RSI[c.element], 2)} m²K/W`;
+  el.querySelector('[data-rse]').textContent = `Rse ${uphppFmt(UPHPP_RSE[c.adjacent], 2)} m²K/W`;
+}
+
+// Structural renders: whole list, one build-up, or one build-up's layer rows. Never called while the user types.
+function uphppRenderAll() {
+  const list = document.getElementById('uphppCalcList');
+  list.innerHTML = uphppProject.calcs.length
+    ? uphppProject.calcs.map(c => `<div class="uphpp-calc" data-bu="${c.id}">${uphppCalcHtml(c)}</div>`).join('')
+    : '<div class="empty-state" style="margin-bottom:16px;">No build-ups. Press &ldquo;+ Add build-up&rdquo; to start one.</div>';
+  uphppProject.calcs.forEach(c => { uphppRenderSegs(c); uphppUpdateCalc(c); });
+}
+function uphppRenderCalc(c) {
+  const el = uphppEl(c);
+  if (!el) return;
+  el.innerHTML = uphppCalcHtml(c);
+  uphppRenderSegs(c); uphppUpdateCalc(c);
+}
+function uphppRenderRows(c) {
+  const el = uphppEl(c);
+  if (!el || c.collapsed) return;
+  el.querySelector('[data-layers]').innerHTML = uphppRowsHtml(c);
+}
+
+// Recalculate one build-up and update its text outputs (no input is rebuilt).
+function uphppUpdateCalc(c) {
+  const el = uphppEl(c);
+  if (!el) return;
+  const res = uphppCompute(uphppCalcInput(c));
+  const sum = el.querySelector('[data-sum]');
+  sum.innerHTML = res.ready
+    ? `<span>${+res.thickness.toFixed(1)} mm</span><span>R ${uphppFmt(res.rTotal, 3)} m²K/W</span><span class="uphpp-sum-u">U ${uphppFmt(res.u, 3)} W/(m²K)</span>`
+    : '<span>Incomplete</span>';
+  if (c.collapsed) return;
+
+  el.querySelector('[data-pcta]').textContent = (() => {
+    const b = uphppNum(c.pctB), cc = uphppNum(c.pctC);
+    const a = 100 - (b.blank ? 0 : b.value) - (cc.blank ? 0 : cc.value);
     return isFinite(a) ? `${+a.toFixed(2)}%` : '—';
   })();
   // Calculated air-gap lambda shown in place of the input.
-  st.rows.forEach(r => r.secs.forEach((s, j) => {
+  c.rows.forEach(r => r.secs.forEach((s, j) => {
     if (!s.air) return;
-    const el = document.querySelector(`#uphppLayersList [data-calc="${r.id}-${j}"]`);
-    if (!el) return;
+    const box = el.querySelector(`[data-calc="${r.id}-${j}"]`);
+    if (!box) return;
     const d = uphppNum(r.d);
-    const l = (!d.blank && d.ok && d.value > 0) ? uphppAirLambda(d.value, UPHPP_DIR[st.element]) : null;
-    el.textContent = l === null ? '—' : uphppFmt(l, 3);
+    const l = (!d.blank && d.ok && d.value > 0) ? uphppAirLambda(d.value, UPHPP_DIR[c.element]) : null;
+    box.textContent = l === null ? '—' : uphppFmt(l, 3);
   }));
 
-  const res = uphppCompute({
-    element: st.element, adjacent: st.adjacent, pctB: st.pctB, pctC: st.pctC,
-    layers: st.rows.map(r => ({ d: r.d, secs: r.secs.map(s => ({ lambda: s.lambda, air: s.air })) })),
-  });
-  const body = document.getElementById('uphppResultBody');
+  const body = el.querySelector('[data-result]');
   if (!res.ready) {
     body.innerHTML = `<div class="empty-state">${res.errors.map(uphppEsc).join('<br>')}</div>`;
     return;
   }
   body.innerHTML = `
     <div class="uv-totals" style="grid-template-columns: repeat(3, 1fr); margin-top:0; padding-top:0; border-top:none;">
-      <div class="t-item"><div class="t-label">Total thickness</div><div class="t-value" id="uphppThickness">${+res.thickness.toFixed(1)} mm</div></div>
-      <div class="t-item"><div class="t-label">Total R (incl. Rsi + Rse)</div><div class="t-value" id="uphppRTotal">${uphppFmt(res.rTotal, 3)} m²K/W</div></div>
-      <div class="t-item"><div class="t-label">U-value</div><div class="t-value" id="uphppU" style="font-size:22px; color:var(--amber);">${uphppFmt(res.u, 3)} W/(m²K)</div></div>
+      <div class="t-item"><div class="t-label">Total thickness</div><div class="t-value" data-out="thickness">${+res.thickness.toFixed(1)} mm</div></div>
+      <div class="t-item"><div class="t-label">Total R (incl. Rsi + Rse)</div><div class="t-value" data-out="r">${uphppFmt(res.rTotal, 3)} m²K/W</div></div>
+      <div class="t-item"><div class="t-label">U-value</div><div class="t-value" data-out="u" style="font-size:22px; color:var(--amber);">${uphppFmt(res.u, 3)} W/(m²K)</div></div>
     </div>
     <div class="band-help" style="text-align:center; margin-top:10px;">${res.bridged
       ? 'Bridged layers: combined method, the average of the upper and lower limits (BS EN ISO 6946, via BRE BR 443 section 1.3).'
       : 'All layers uniform: R is the sum of the layer resistances plus Rsi and Rse.'}</div>`;
 }
+function uphppUpdate() { uphppProject.calcs.forEach(uphppUpdateCalc); }
 
 function uphppInit() {
-  uphppRenderSegs();
-  uphppRenderRows();
-  const list = document.getElementById('uphppLayersList');
-  const rowOf = (id) => uphppState.rows.find(r => r.id === Number(id));
+  uphppRenderAll();
+  const list = document.getElementById('uphppCalcList');
+  const ctx = (t) => {
+    const wrap = t.closest('[data-bu]');
+    const c = wrap ? uphppCalcOf(wrap.dataset.bu) : null;
+    return c ? { c, rowOf: (id) => c.rows.find(r => r.id === Number(id)) } : null;
+  };
   list.addEventListener('input', (e) => {
-    const t = e.target, r = rowOf(t.dataset.row);
+    const t = e.target, x = ctx(t);
+    if (!x) return;
+    const f = t.dataset.f;
+    if (f === 'calcname') { x.c.name = t.value; uphppMarkDirty(); return; }
+    if (f === 'pctB' || f === 'pctC') { x.c[f] = t.value; uphppUpdateCalc(x.c); uphppMarkDirty(); return; }
+    const r = x.rowOf(t.dataset.row);
     if (!r) return;
-    if (t.dataset.f === 'd') r.d = t.value;
-    else r.secs[Number(t.dataset.sec)][t.dataset.f] = t.value;
-    if (t.dataset.f !== 'name') uphppUpdate();
+    if (f === 'd') r.d = t.value;
+    else if (f === 'name' || f === 'lambda') r.secs[Number(t.dataset.sec)][f] = t.value;
+    else return;
+    if (f !== 'name') uphppUpdateCalc(x.c);
+    uphppMarkDirty();
   });
   list.addEventListener('click', (e) => {
+    const info = e.target.closest('.info-btn');
+    if (info) { e.preventDefault(); e.stopPropagation(); openTip(info.dataset.tip); return; }
+    const x = ctx(e.target);
+    if (!x) return;
+    const c = x.c;
     const air = e.target.closest('[data-air]'), del = e.target.closest('[data-del]');
     if (air) {
       const [id, j] = air.dataset.air.split('-');
-      const s = rowOf(id).secs[Number(j)];
+      const s = x.rowOf(id).secs[Number(j)];
       s.air = !s.air;
       if (s.air) s.lambda = '';
-      uphppRenderRows(); uphppUpdate();
+      uphppRenderRows(c); uphppUpdateCalc(c); uphppMarkDirty();
     } else if (del) {
-      uphppState.rows = uphppState.rows.filter(r => r.id !== Number(del.dataset.del));
-      uphppRenderRows(); uphppUpdate();
+      c.rows = c.rows.filter(r => r.id !== Number(del.dataset.del));
+      uphppRenderRows(c); uphppUpdateCalc(c); uphppMarkDirty();
+    } else if (e.target.closest('[data-addrow]')) {
+      c.rows.push(uphppBlankRow()); uphppRenderRows(c); uphppUpdateCalc(c); uphppMarkDirty();
+    } else if (e.target.closest('[data-collapse]')) {
+      c.collapsed = !c.collapsed; uphppRenderCalc(c); uphppMarkDirty();
+    } else if (e.target.closest('[data-delcalc]')) {
+      const label = c.name.trim() ? `“${c.name.trim()}”` : 'this build-up';
+      if (!confirm(`Delete ${label}? Its layers will be lost.`)) return;
+      uphppProject.calcs = uphppProject.calcs.filter(k => k !== c);
+      uphppRenderAll(); uphppMarkDirty();
     }
   });
   list.addEventListener('change', (e) => {
     const pick = e.target.closest('[data-pick]');
     if (!pick || pick.value === '') return;
+    const x = ctx(pick);
+    if (!x) return;
     const m = UPHPP_MATERIAL_LIST[Number(pick.value)];
     const [id, j] = pick.dataset.pick.split('-');
-    const s = rowOf(id).secs[Number(j)];
+    const s = x.rowOf(id).secs[Number(j)];
     s.name = m.name; s.lambda = String(m.lambda); s.air = false;
-    uphppRenderRows(); uphppUpdate();
+    uphppRenderRows(x.c); uphppUpdateCalc(x.c); uphppMarkDirty();
   });
-  document.getElementById('uphppAddLayer').addEventListener('click', () => {
-    uphppState.rows.push(uphppBlankRow()); uphppRenderRows(); uphppUpdate();
+  document.getElementById('uphppAddCalc').addEventListener('click', () => {
+    const c = uphppBlankCalc(`Build-up ${uphppProject.calcs.length + 1}`);
+    uphppProject.calcs.push(c);
+    const listEl = document.getElementById('uphppCalcList');
+    if (uphppProject.calcs.length === 1) uphppRenderAll();
+    else {
+      listEl.insertAdjacentHTML('beforeend', `<div class="uphpp-calc" data-bu="${c.id}">${uphppCalcHtml(c)}</div>`);
+      uphppRenderSegs(c); uphppUpdateCalc(c);
+    }
+    uphppMarkDirty();
   });
-  document.getElementById('uphppPctB').addEventListener('input', (e) => { uphppState.pctB = e.target.value; uphppUpdate(); });
-  document.getElementById('uphppPctC').addEventListener('input', (e) => { uphppState.pctC = e.target.value; uphppUpdate(); });
-  uphppUpdate();
+  // save / load
+  document.getElementById('uphppProjectName').addEventListener('input', (e) => { uphppProjectName = e.target.value; uphppMarkDirty(); });
+  document.getElementById('uphppSaveBtn').addEventListener('click', uphppSave);
+  const fileInput = document.getElementById('uphppFileInput');
+  document.getElementById('uphppLoadBtn').addEventListener('click', () => {
+    if (uphppDirty && !confirm('You have unsaved changes that will be lost. Load a different project anyway?')) return;
+    fileInput.value = '';
+    fileInput.click();
+  });
+  fileInput.addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) uphppLoadFromFile(e.target.files[0]); });
+  uphppUpdateDirty();
+}
+
+// ---- Save / load (same pattern as U-Values, Cost and the Part O tabs; app id 'mesh-uphpp') ----
+// Version 2 saves every build-up: state = { calcs: [{ name, collapsed, element, adjacent, pctB, pctC, rows }] }.
+// Version 1 files (one build-up: state = { element, adjacent, pctB, pctC, rows }) still load, as a project with one build-up.
+const UPHPP_APP_ID = 'mesh-uphpp';
+const UPHPP_MAX_ROWS = 60;
+const UPHPP_MAX_CALCS = 40;
+let uphppProjectName = '';
+let uphppDirty = false;
+function uphppMarkDirty() { uphppDirty = true; uphppUpdateDirty(); }
+function uphppUpdateDirty() {
+  const el = document.getElementById('uphppDirtyIndicator');
+  if (!el) return;
+  el.textContent = uphppDirty ? '● Unsaved changes' : '';
+  el.style.color = uphppDirty ? '#e0a63e' : 'var(--ink-faint)';
+}
+function uphppSanitizeFilename(name) {
+  const base = (name && name.trim()) ? name.trim() : 'u-value-build-up';
+  return base.replace(/[^a-z0-9\-_ ]/gi, '').replace(/\s+/g, '-').slice(0, 80) || 'u-value-build-up';
+}
+// Plain copy of the project for saving (row and build-up ids are not saved; they are reissued on load).
+function uphppSnapshot() {
+  return {
+    calcs: uphppProject.calcs.map(c => ({
+      name: c.name, collapsed: c.collapsed, element: c.element, adjacent: c.adjacent, pctB: c.pctB, pctC: c.pctC,
+      rows: c.rows.map(r => ({ d: r.d, secs: r.secs.map(s => ({ name: s.name, lambda: s.lambda, air: s.air })) })),
+    })),
+  };
+}
+function uphppSave() {
+  const payload = { app: UPHPP_APP_ID, version: 2, projectName: uphppProjectName, savedAt: new Date().toISOString(), state: uphppSnapshot() };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = uphppSanitizeFilename(uphppProjectName) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  uphppDirty = false; uphppUpdateDirty();
+  URL.revokeObjectURL(url);
+}
+// Validates and normalises ONE build-up (pure: no DOM) so a bad or edited file cannot break the tab.
+// Numbers are kept as the text the user typed; anything that is not a finite number becomes blank.
+function uphppSanitizeState(s) {
+  s = (s && typeof s === 'object') ? s : {};
+  const numText = (v) => {
+    if (v === null || v === undefined) return '';
+    const t = String(v).trim().slice(0, 20);
+    return t !== '' && isFinite(Number(t)) ? t : '';
+  };
+  const rowsIn = Array.isArray(s.rows) ? s.rows.filter(r => r && typeof r === 'object').slice(0, UPHPP_MAX_ROWS) : [];
+  const rows = rowsIn.map(r => {
+    const secsIn = Array.isArray(r.secs) ? r.secs : [];
+    return {
+      d: numText(r.d),
+      secs: [0, 1, 2].map(j => {
+        const x = (secsIn[j] && typeof secsIn[j] === 'object') ? secsIn[j] : {};
+        const air = x.air === true;
+        return { name: String(x.name ?? '').slice(0, 80), lambda: air ? '' : numText(x.lambda), air };
+      }),
+    };
+  });
+  return {
+    element: Object.prototype.hasOwnProperty.call(UPHPP_RSI, s.element) ? s.element : 'wall',
+    adjacent: Object.prototype.hasOwnProperty.call(UPHPP_RSE, s.adjacent) ? s.adjacent : 'outdoor',
+    pctB: numText(s.pctB), pctC: numText(s.pctC),
+    rows,
+  };
+}
+// Validates a whole saved project (pure). Accepts version 2 ({ calcs: [...] }) and version 1 (one build-up).
+function uphppSanitizeProject(state) {
+  state = (state && typeof state === 'object') ? state : {};
+  const list = Array.isArray(state.calcs) ? state.calcs : [state];
+  return {
+    calcs: list.filter(c => c && typeof c === 'object').slice(0, UPHPP_MAX_CALCS).map((c, i) => Object.assign(
+      { name: c.name === undefined ? `Build-up ${i + 1}` : String(c.name ?? '').slice(0, 80), collapsed: c.collapsed === true },
+      uphppSanitizeState(c))),
+  };
+}
+function uphppLoadFromFile(file) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    let data;
+    try { data = JSON.parse(e.target.result); }
+    catch (err) { alert('Could not read this file — it doesn\'t look like a valid saved project (invalid JSON).'); return; }
+    if (!data || data.app !== UPHPP_APP_ID || !data.state) {
+      alert('This file doesn\'t look like a Mesh U-Value Build-Up Calculator project file.');
+      return;
+    }
+    const clean = uphppSanitizeProject(data.state);
+    uphppProject.calcs = clean.calcs.map(k => {
+      const c = Object.assign({ id: uphppNextBu++ }, k);
+      c.rows = k.rows.length ? k.rows.map(r => Object.assign({ id: uphppNextId++ }, r)) : [uphppBlankRow()];
+      return c;
+    });
+    uphppProjectName = String(data.projectName ?? '').slice(0, 120);
+    document.getElementById('uphppProjectName').value = uphppProjectName;
+    uphppRenderAll();
+    uphppDirty = false; uphppUpdateDirty();
+  };
+  reader.readAsText(file);
 }
 
 // ---- Tooltips ----
