@@ -915,6 +915,18 @@
   }
 /* ===== TAB:lintels END ===== */
 
+/* ===== TAB:trees START ===== */
+  #treesSection .cost-row.trees-row{ grid-template-columns: 150px 1fr 90px 160px; font-size: 12.5px; }
+  .trees-ref{ font-family:'JetBrains Mono', monospace; font-size: 10.5px; color: var(--ink-faint); }
+  .cost-headline .big.trees-bad{ color: var(--danger); }
+  #treesSection input[readonly]{ color: var(--ink-dim); border-style: dashed; }
+  #treesSection .seg{ flex-wrap: wrap; }
+  @media (max-width: 720px){
+    #treesSection .cost-row.trees-row{ grid-template-columns: 1fr auto; }
+    #treesSection .cost-row.trees-row > div:nth-child(2), #treesSection .cost-row.trees-row > div:nth-child(4){ grid-column: 1 / -1; }
+  }
+/* ===== TAB:trees END ===== */
+
 /* ===== TAB:cost START ===== */
   .cost-row.other-row{ grid-template-columns: 1.4fr 130px 120px 32px; }
   .cost-row .row-del{
@@ -944,6 +956,123 @@
   .cost-row-head .area-head{ display:flex; align-items:center; gap:5px; }
   @media (max-width: 720px){ .cost-row-head{ display:none; } }
 /* ===== TAB:cost END ===== */
+
+/* ===== TAB:cheat START ===== */
+  #cheatSearchInput{
+    width:100%;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 10px;
+    border-radius: 7px;
+    outline: none;
+    margin-top: 6px;
+  }
+  #cheatSearchInput:focus{ border-color: var(--amber); }
+  .cheat-entry{
+    background: var(--panel-2);
+    border: 1px solid var(--line-soft);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 12px;
+  }
+  .cheat-section-body > .cheat-entry:first-child{ margin-top: 0; }
+  /* drop-down sections (details/summary) */
+  .cheat-section{ padding: 0; }
+  .cheat-summary{
+    margin-bottom: 0;
+    padding: 18px 22px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  .cheat-summary::-webkit-details-marker{ display:none; }
+  .cheat-summary::after{
+    content: '';
+    margin-left: auto;
+    width: 8px; height: 8px;
+    border-right: 2px solid var(--ink-dim);
+    border-bottom: 2px solid var(--ink-dim);
+    transform: rotate(45deg);
+    transition: transform .15s;
+  }
+  .cheat-section[open] > .cheat-summary::after{ transform: rotate(-135deg); }
+  .cheat-summary:hover .panel-title{ color: var(--amber); }
+  .cheat-summary:focus-visible{ outline: 2px solid var(--amber); outline-offset: -2px; border-radius: var(--radius); }
+  .cheat-summary-count{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-left: 6px;
+  }
+  .cheat-section-body{ padding: 0 22px 22px; }
+  .cheat-entry-title{
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .cheat-rows{ display:flex; flex-direction:column; gap: 6px; }
+  .cheat-row{
+    display:grid;
+    grid-template-columns: minmax(140px, 34%) 1fr;
+    gap: 12px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .cheat-row:last-child{ border-bottom:none; padding-bottom:0; }
+  .cheat-row-k{ color: var(--ink-dim); }
+  .cheat-row-v{ color: var(--ink); }
+  .cheat-table-wrap{ overflow-x:auto; margin-top: 10px; }
+  .cheat-table-wrap + .cheat-rows{ margin-top: 12px; }
+  .cheat-table{
+    width:100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .cheat-table th{
+    text-align:left;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-faint);
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: bottom;
+  }
+  .cheat-table td{
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+  .cheat-table tr:last-child td{ border-bottom:none; }
+  .cheat-notes{
+    margin: 10px 0 0;
+    padding-left: 18px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-dim);
+  }
+  .cheat-notes li{ margin-bottom: 4px; }
+  .cheat-source{
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: var(--ink-faint);
+  }
+  .cheat-verified{ color: var(--ink-dim); margin-top: 2px; }
+  @media (max-width: 620px){
+    .cheat-row{ grid-template-columns: 1fr; gap: 2px; }
+  }
+/* ===== TAB:cheat END ===== */
 
 /* ===== SHARED:ADO START ===== */
   /* Used by both Part O tabs (New build and Extension). */
@@ -2022,6 +2151,91 @@
 </script>
 <!-- ===== TAB:lintels END ===== -->
 
+<!-- ===== TAB:trees START ===== -->
+  <div id="treesSection" style="display:none;">
+
+    <div class="warn-box hazard-note" style="display:flex; margin-bottom:18px;">
+      <div class="icon">!</div>
+      <div><strong>Indicative only.</strong> Based on NHBC Standards Chapter 4.2 Building near trees (online edition, last updated 2 January 2025), using the foundation depth tables in Clause 4.2.13, for shrinkable soils in England. Between table columns the tree height rounds up and the distance rounds down, so the result can be slightly deeper than NHBC's charts or app. Assess each tree separately; the deepest result governs. Not covered: altered ground levels (4.2.9), proposed planting (Table 5), slopes steeper than 1 in 7 and underpinning. Foundations deeper than 2.5 m need an engineer (Technical Requirement R5). Confirm with the site investigation, an engineer and building control.</div>
+    </div>
+
+    <div class="panel" id="treesSitePanel">
+      <div class="panel-head">
+        <div class="panel-num">01</div>
+        <div class="panel-title">Site</div>
+      </div>
+      <div class="grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="field">
+          <label>Volume change potential <button class="info-btn" data-tip="treesVcp" aria-label="How do I find this?">i</button></label>
+          <div class="seg" id="treesVcpSeg"></div>
+        </div>
+        <div class="field">
+          <label>Climate zone <button class="info-btn" data-tip="treesClimate" aria-label="Which band am I in?">i</button></label>
+          <select id="treesClimateSel"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="treesTreePanel">
+      <div class="panel-head">
+        <div class="panel-num">02</div>
+        <div class="panel-title">Tree</div>
+      </div>
+      <div class="grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>Species <button class="info-btn" data-tip="treesSpecies" aria-label="Which species should I pick?">i</button></label>
+          <select id="treesSpeciesSel"></select>
+          <div class="band-help" id="treesSpeciesInfo"></div>
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>Status <button class="info-btn" data-tip="treesStatus" aria-label="What height is used?">i</button></label>
+          <div class="seg" id="treesStatusSeg"></div>
+        </div>
+        <div class="field">
+          <label>Mature height (m)</label>
+          <input type="number" id="treesMatureInput" step="0.5" min="0" placeholder="filled in from Table 3">
+        </div>
+        <div class="field" id="treesActualField">
+          <label>Actual height when removed (m)</label>
+          <input type="number" id="treesActualInput" step="0.5" min="0" placeholder="e.g. 12">
+        </div>
+        <div class="field">
+          <label>Distance to foundation, D (m) <button class="info-btn" data-tip="treesDistance" aria-label="How do I measure this?">i</button></label>
+          <input type="number" id="treesDistanceInput" step="0.1" min="0" placeholder="e.g. 8.5">
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="treesFoundPanel">
+      <div class="panel-head">
+        <div class="panel-num">03</div>
+        <div class="panel-title">Foundation type (for heave precautions)</div>
+      </div>
+      <div class="field">
+        <label>Foundation type <button class="info-btn" data-tip="treesFound" aria-label="Which should I choose?">i</button></label>
+        <div class="seg" id="treesFoundSeg"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="treesResultPanel">
+      <div class="panel-head">
+        <div class="panel-num">04</div>
+        <div class="panel-title">Foundation depth</div>
+      </div>
+      <div id="treesResultBody"></div>
+    </div>
+
+
+  </div><!-- /treesSection -->
+
+  <div class="tip-panel" id="tipTreesVcp"></div>
+  <div class="tip-panel" id="tipTreesClimate"></div>
+  <div class="tip-panel" id="tipTreesSpecies"></div>
+  <div class="tip-panel" id="tipTreesStatus"></div>
+  <div class="tip-panel" id="tipTreesDistance"></div>
+  <div class="tip-panel" id="tipTreesFound"></div>
+<!-- ===== TAB:trees END ===== -->
+
 <!-- ===== TAB:cost START ===== -->
   <div id="costSection" style="display:none;">
 
@@ -2123,6 +2337,33 @@
 
   <div class="tip-panel" id="tipCostArea"></div>
 <!-- ===== TAB:cost END ===== -->
+
+<!-- ===== TAB:cheat START ===== -->
+  <div id="cheatSection" style="display:none;">
+
+    <div class="warn-box hazard-note" style="display:flex; margin-bottom:18px;">
+      <div class="icon">!</div>
+      <div><strong>Indicative only.</strong> Quick-reference figures transcribed from the documents named on each entry. They leave out much of the surrounding guidance, conditions and exceptions, so check the current document before relying on a figure. Documents are amended: each entry shows the edition used and the date it was last checked.</div>
+    </div>
+
+    <div class="warn-box scope-note" style="display:flex; margin-bottom:18px;">
+      <div class="icon">i</div>
+      <div><strong>England only.</strong> Building Regulations guidance, planning rules and space standards here apply in England. Wales, Scotland and Northern Ireland have their own.</div>
+    </div>
+
+    <div class="panel" id="cheatSearchPanel">
+      <div class="field">
+        <label for="cheatSearchInput">Search</label>
+        <input type="text" id="cheatSearchInput" autocomplete="off" placeholder="e.g. escape window, DPC, CO alarm, 1100">
+        <div class="band-help" id="cheatCount"></div>
+      </div>
+    </div>
+
+    <div id="cheatBody"></div>
+    <div class="empty-state" id="cheatEmpty" style="display:none;">No entries match your search.</div>
+
+  </div><!-- /cheatSection -->
+<!-- ===== TAB:cheat END ===== -->
 
 <!-- ===== SHARED:BOTTOM START ===== -->
   <div class="tip-backdrop" id="tipBackdrop"></div>
@@ -5773,6 +6014,411 @@ function renderLintels() {
 }
 // ===== TAB:lintels END =====
 
+// ===== TAB:trees START =====
+// ---- Registration (tab id, label, masthead subtitle, hooks) ----
+registerTab({
+  id: 'trees',
+  label: 'Tree Foundation Depth',
+  sub: 'NHBC STANDARDS 4.2 · BUILDING NEAR TREES',
+  onShow: renderTrees,
+});
+
+// ============ TREE FOUNDATION DEPTH (NHBC STANDARDS CHAPTER 4.2) ============
+// Source: NHBC Standards, Chapter 4.2 Building near trees, online edition at nhbc-standards.co.uk
+// (last updated 2 January 2025), transcribed 5 Dec 2026 from the user's copies of the pages.
+// Method: tables in Clause 4.2.13 (user's choice). Between table columns the tree height rounds UP to the
+// next column and the distance rounds DOWN to the next whole metre, so both errors go the deep way.
+// Out of scope by the user's choice: altered ground levels (4.2.9), proposed planting (Table 5), several trees at once.
+
+// Table 1 (Clause 4.2.4.1): Modified Plasticity Index 40%+ high, 20% to <40% medium, 10% to <20% low; unknown = assume high.
+// Table 4b column B (Clause 4.2.7.4): minimum foundation depth where planting is outside the zone of influence.
+const TREES_MIN_MM = { high: 1000, medium: 900, low: 750 };
+// Table 3b (Clause 4.2.4.2): zone of influence (lateral extent) as a multiple of mature height.
+const TREES_ZOI = { high: 1.25, moderate: 0.75, low: 0.5 };
+// Tables 11-19 by soil volume change potential and tree water demand (Clause 4.2.13).
+const TREES_TABLE_NO = {
+  high:   { high: 11, moderate: 12, low: 13 },
+  medium: { high: 14, moderate: 15, low: 16 },
+  low:    { high: 17, moderate: 18, low: 19 },
+};
+const TREES_H_COLS = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30];
+// Table 7 (Clause 4.2.10.2): void dimensions in mm: [side of foundation and ground beam,
+// under ground beams and suspended in-situ concrete floor, under suspended precast concrete and timber floors].
+const TREES_VOIDS = { high: [35, 150, 300], medium: [25, 100, 250], low: [0, 50, 200] };
+// Figure 2 (Clause 4.2.4.3): 50 mm reduction for every 50 miles north and west of London. Bands that reach England only.
+// Example towns read from Figure 2; only towns sitting clearly inside a band are listed.
+const TREES_CLIMATE = [
+  { mm: 0,   label: '0 mm · London and the south-east', towns: 'London, Chelmsford, Colchester, Ipswich, Reading, Brighton, Dover' },
+  { mm: 50,  label: '50 mm (0.05 m)', towns: 'Oxford, Swindon, Salisbury, Winchester, Banbury, Leicester, Norwich, Kings Lynn' },
+  { mm: 100, label: '100 mm (0.10 m)', towns: 'Bristol, Taunton, Worcester, Stafford, Stoke on Trent, Derby, Lincoln' },
+  { mm: 150, label: '150 mm (0.15 m)', towns: 'Plymouth, Barnstaple, Liverpool, Chester, Manchester, Leeds, York, Hull' },
+  { mm: 200, label: '200 mm (0.20 m)', towns: 'Penzance, St Austell, Barrow-in-Furness, Darlington, Middlesbrough, Scarborough' },
+  { mm: 250, label: '250 mm (0.25 m)', towns: 'Carlisle' },
+  { mm: 300, label: '300 mm (0.30 m)', towns: 'Berwick-upon-Tweed' },
+];
+// Table 3 (Clause 4.2.4.2): water demand and average mature height (m).
+const TREES_SPECIES = {
+  broadleaf: {
+    high: [['English elm', 24], ['Wheatley elm', 22], ['Wych elm', 18], ['Eucalyptus', 18], ['Hawthorn', 10],
+      ['English oak', 20], ['Holm oak', 16], ['Red oak', 24], ['Turkey oak', 24], ['Hybrid black poplar', 28],
+      ['Lombardy poplar', 25], ['White poplar', 15], ['Crack willow', 24], ['Weeping willow', 16], ['White willow', 24]],
+    moderate: [['Acacia (False)', 18], ['Alder', 18], ['Apple', 10], ['Ash', 23], ['Bay laurel', 10], ['Beech', 20],
+      ['Blackthorn', 8], ['Japanese cherry', 9], ['Laurel cherry', 8], ['Orchard cherry', 12], ['Wild cherry', 17],
+      ['Horse chestnut', 20], ['Sweet chestnut', 24], ['Lime', 22], ['Japanese maple', 8], ['Norway maple', 18],
+      ['Mountain ash', 11], ['Pear', 12], ['Plane', 26], ['Plum', 10], ['Sycamore', 22], ['Tree of heaven', 20],
+      ['Walnut', 18], ['Whitebeam', 12]],
+    low: [['Birch', 14], ['Elder', 10], ['Fig', 8], ['Hazel', 8], ['Holly', 12], ['Honey locust', 14], ['Hornbeam', 17],
+      ['Laburnum', 12], ['Magnolia', 9], ['Mulberry', 9], ['Tulip tree', 20]],
+  },
+  coniferous: {
+    high: [["Lawson's cypress", 18], ['Leyland cypress', 20], ['Monterey cypress', 20]],
+    moderate: [['Cedar', 20], ['Douglas fir', 20], ['Larch', 20], ['Monkey puzzle', 18], ['Pine', 20], ['Spruce', 18],
+      ['Wellingtonia', 30], ['Yew', 12]],
+    low: [],
+  },
+};
+// Species options that are not in Table 3 (mature height typed by the user):
+//   Table 2: unlisted broad-leaf elms, eucalyptus, hawthorn, oaks, poplars and willows = high; all other broad-leaf = moderate.
+//   Unidentified species = assume high (Clause 4.2.4.2). Table 2 covers broad-leaf only, so an unlisted conifer is treated
+//   the same as unidentified; the broad-leaf side is used because it is never shallower than the coniferous side of
+//   Tables 11, 12, 14, 15, 17 and 18 (checked cell by cell), i.e. the most onerous case (Table 4a).
+const TREES_OTHER = {
+  'U|high':     { name: 'Not listed: elm, eucalyptus, hawthorn, oak, poplar or willow', type: 'broadleaf', wd: 'high', src: 'Table 2' },
+  'U|moderate': { name: 'Not listed: any other broad-leaf', type: 'broadleaf', wd: 'moderate', src: 'Table 2' },
+  'X':          { name: 'Unidentified, or a conifer not listed', type: 'broadleaf', wd: 'high', src: 'Clause 4.2.4.2 (assume high)' },
+};
+
+// Tables 11-19, Clause 4.2.13. Per table: minimum depth (Table 4b column B) and, for each side, D (m) -> [first H column, depths (m)].
+// Cells left of the first H column are in the minimum depth zone; cells after the last depth are over 2.5 m; 'E' = whole row over 2.5 m;
+// distances beyond the last row are in the minimum depth zone.
+const TREES_DEPTH_TABLES = {
+  11: { vcp: 'high', wd: 'high', minMm: 1000,
+    broadleaf: {1:'E', 2:'E', 3:'E', 4:[8,[2.50]], 5:[8,[2.25,2.50]], 6:[8,[2.00,2.30,2.50]], 7:[8,[1.75,2.10,2.35,2.50]], 8:[8,[1.50,1.90,2.20,2.40,2.50]], 9:[8,[1.25,1.70,2.00,2.25,2.40,2.50]], 10:[8,[1.00,1.50,1.85,2.10,2.25,2.40,2.50]], 11:[8,[1.00,1.30,1.70,1.95,2.15,2.30,2.40,2.50]], 12:[8,[1.00,1.10,1.50,1.80,2.00,2.20,2.30,2.45,2.50]], 13:[10,[1.00,1.35,1.65,1.90,2.10,2.20,2.35,2.45,2.50]], 14:[10,[1.00,1.20,1.50,1.75,1.95,2.10,2.25,2.35,2.45,2.50]], 15:[12,[1.00,1.40,1.65,1.85,2.00,2.15,2.25,2.35,2.45,2.50]], 16:[12,[1.00,1.25,1.50,1.75,1.90,2.05,2.20,2.30,2.40,2.45]], 17:[12,[1.00,1.10,1.40,1.65,1.80,1.95,2.10,2.20,2.30,2.40]], 18:[14,[1.00,1.25,1.50,1.70,1.90,2.00,2.15,2.25,2.30]], 19:[14,[1.00,1.15,1.40,1.60,1.80,1.95,2.05,2.15,2.25]], 20:[16,[1.00,1.30,1.50,1.70,1.85,2.00,2.10,2.20]], 21:[16,[1.00,1.20,1.40,1.60,1.75,1.90,2.00,2.10]], 22:[16,[1.00,1.10,1.30,1.50,1.70,1.85,1.95,2.05]], 23:[18,[1.00,1.20,1.45,1.60,1.75,1.90,2.00]], 24:[18,[1.00,1.10,1.35,1.50,1.65,1.80,1.90]], 25:[20,[1.00,1.25,1.45,1.60,1.75,1.85]], 26:[20,[1.00,1.15,1.35,1.50,1.65,1.80]], 27:[20,[1.00,1.05,1.25,1.45,1.60,1.70]], 28:[22,[1.00,1.20,1.35,1.50,1.65]], 29:[22,[1.00,1.10,1.30,1.45,1.60]], 30:[24,[1.00,1.20,1.40,1.50]], 31:[24,[1.00,1.15,1.30,1.45]], 32:[24,[1.00,1.05,1.25,1.40]], 33:[26,[1.00,1.15,1.30]], 34:[26,[1.00,1.10,1.25]], 35:[28,[1.00,1.20]], 36:[28,[1.00,1.10]], 37:[28,[1.00,1.05]], 38:[30,[1.00]]},
+    coniferous: {1:'E', 2:[8,[2.50]], 3:[8,[1.95,2.25,2.50]], 4:[8,[1.45,1.85,2.15,2.35,2.50]], 5:[8,[1.00,1.45,1.80,2.05,2.20,2.35,2.50]], 6:[10,[1.00,1.45,1.75,1.95,2.15,2.25,2.40,2.50]], 7:[10,[1.00,1.10,1.45,1.70,1.90,2.05,2.20,2.30,2.40,2.50]], 8:[12,[1.00,1.15,1.45,1.65,1.85,2.00,2.15,2.25,2.35,2.40]], 9:[14,[1.00,1.20,1.45,1.65,1.80,1.95,2.10,2.20,2.25]], 10:[16,[1.00,1.20,1.45,1.65,1.80,1.90,2.05,2.15]], 11:[18,[1.00,1.25,1.45,1.60,1.75,1.90,2.00]], 12:[20,[1.00,1.25,1.45,1.60,1.75,1.85]], 13:[20,[1.00,1.05,1.25,1.45,1.60,1.70]], 14:[22,[1.00,1.10,1.30,1.45,1.60]], 15:[24,[1.00,1.10,1.30,1.45]], 16:[26,[1.00,1.15,1.30]], 17:[28,[1.00,1.15]], 18:[30,[1.00]]} },
+  12: { vcp: 'high', wd: 'moderate', minMm: 1000,
+    broadleaf: {1:[8,[2.20,2.25,2.25,2.30,2.30,2.30,2.35,2.35,2.35,2.35,2.35,2.35]], 2:[8,[1.95,2.05,2.10,2.15,2.20,2.20,2.25,2.25,2.25,2.30,2.30,2.30]], 3:[8,[1.70,1.85,1.95,2.00,2.05,2.10,2.15,2.15,2.20,2.20,2.20,2.25]], 4:[8,[1.50,1.65,1.80,1.90,1.95,2.00,2.05,2.10,2.10,2.15,2.15,2.15]], 5:[8,[1.25,1.50,1.65,1.75,1.85,1.90,1.95,2.00,2.05,2.05,2.10,2.10]], 6:[8,[1.00,1.30,1.50,1.60,1.70,1.80,1.85,1.90,1.95,2.00,2.00,2.05]], 7:[8,[1.00,1.10,1.35,1.50,1.60,1.70,1.75,1.85,1.90,1.90,1.95,2.00]], 8:[10,[1.00,1.20,1.35,1.50,1.60,1.65,1.75,1.80,1.85,1.90,1.90]], 9:[12,[1.00,1.20,1.35,1.50,1.60,1.65,1.70,1.75,1.80,1.85]], 10:[12,[1.00,1.10,1.25,1.40,1.50,1.55,1.65,1.70,1.75,1.80]], 11:[14,[1.00,1.15,1.30,1.40,1.50,1.55,1.65,1.70,1.75]], 12:[16,[1.00,1.20,1.30,1.40,1.50,1.55,1.60,1.65]], 13:[16,[1.00,1.05,1.20,1.30,1.40,1.50,1.55,1.60]], 14:[18,[1.00,1.10,1.25,1.35,1.40,1.50,1.55]], 15:[20,[1.00,1.15,1.25,1.35,1.40,1.50]], 16:[20,[1.00,1.05,1.20,1.25,1.35,1.40]], 17:[22,[1.00,1.10,1.20,1.30,1.35]], 18:[24,[1.00,1.15,1.20,1.30]], 19:[24,[1.00,1.05,1.15,1.25]], 20:[26,[1.00,1.10,1.20]], 21:[28,[1.00,1.10]], 22:[28,[1.00,1.05]], 23:[30,[1.00]]},
+    coniferous: {1:[8,[1.90,2.00,2.10,2.15,2.15,2.20,2.20,2.25,2.25,2.25,2.30,2.30]], 2:[8,[1.40,1.60,1.75,1.85,1.90,2.00,2.00,2.05,2.10,2.10,2.15,2.15]], 3:[8,[1.00,1.20,1.40,1.55,1.65,1.75,1.80,1.85,1.90,1.95,2.00,2.00]], 4:[10,[1.00,1.10,1.30,1.40,1.55,1.60,1.70,1.75,1.80,1.85,1.90]], 5:[12,[1.00,1.00,1.15,1.30,1.40,1.50,1.60,1.65,1.70,1.75]], 6:[16,[1.00,1.10,1.20,1.35,1.40,1.50,1.55,1.60]], 7:[18,[1.00,1.00,1.15,1.25,1.35,1.40,1.50]], 8:[22,[1.00,1.10,1.20,1.30,1.35]], 9:[24,[1.00,1.05,1.15,1.20]], 10:[26,[1.00,1.00,1.10]], 11:[30,[1.00]]} },
+  13: { vcp: 'high', wd: 'low', minMm: 1000,
+    broadleaf: {1:[8,[1.60,1.65,1.70,1.70,1.70,1.75,1.75,1.75,1.75,1.75,1.75,1.75]], 2:[8,[1.40,1.50,1.55,1.60,1.60,1.65,1.65,1.65,1.65,1.70,1.70,1.70]], 3:[8,[1.20,1.35,1.40,1.50,1.50,1.55,1.60,1.60,1.60,1.65,1.65,1.65]], 4:[8,[1.00,1.20,1.30,1.35,1.40,1.45,1.50,1.55,1.55,1.55,1.60,1.60]], 5:[10,[1.00,1.15,1.25,1.30,1.40,1.40,1.45,1.50,1.50,1.55,1.55]], 6:[12,[1.00,1.15,1.20,1.30,1.35,1.40,1.40,1.45,1.50,1.50]], 7:[14,[1.00,1.10,1.20,1.25,1.30,1.35,1.40,1.40,1.45]], 8:[16,[1.00,1.10,1.20,1.25,1.30,1.35,1.35,1.40]], 9:[18,[1.00,1.10,1.15,1.20,1.25,1.30,1.35]], 10:[20,[1.00,1.10,1.15,1.20,1.25,1.30]], 11:[22,[1.00,1.10,1.15,1.20,1.25]], 12:[24,[1.00,1.10,1.15,1.20]], 13:[26,[1.00,1.10,1.15]], 14:[28,[1.00,1.05]], 15:[30,[1.00]]},
+    coniferous: null },
+  14: { vcp: 'medium', wd: 'high', minMm: 900,
+    broadleaf: {1:'E', 2:'E', 3:[8,[2.40,2.50]], 4:[8,[2.20,2.35,2.45]], 5:[8,[1.95,2.20,2.30,2.40,2.50]], 6:[8,[1.75,2.00,2.20,2.30,2.40,2.45,2.50]], 7:[8,[1.55,1.85,2.05,2.20,2.30,2.35,2.45,2.50]], 8:[8,[1.35,1.70,1.90,2.05,2.20,2.25,2.35,2.40,2.45,2.50]], 9:[8,[1.15,1.50,1.75,1.95,2.10,2.20,2.25,2.35,2.40,2.45,2.50,2.50]], 10:[8,[0.90,1.35,1.60,1.80,1.95,2.10,2.20,2.25,2.30,2.35,2.40,2.45]], 11:[8,[0.90,1.15,1.50,1.70,1.85,2.00,2.10,2.20,2.25,2.30,2.35,2.40]], 12:[8,[0.90,1.00,1.35,1.60,1.75,1.90,2.00,2.10,2.20,2.25,2.30,2.35]], 13:[10,[0.90,1.20,1.45,1.65,1.80,1.95,2.05,2.10,2.20,2.25,2.30]], 14:[10,[0.90,1.05,1.35,1.55,1.70,1.85,1.95,2.05,2.10,2.20,2.25]], 15:[12,[0.90,1.20,1.45,1.60,1.75,1.85,1.95,2.05,2.10,2.20]], 16:[12,[0.90,1.10,1.35,1.55,1.70,1.80,1.90,2.00,2.05,2.10]], 17:[12,[0.90,1.00,1.25,1.45,1.60,1.70,1.85,1.90,2.00,2.05]], 18:[14,[0.90,1.15,1.35,1.50,1.65,1.75,1.85,1.95,2.00]], 19:[14,[0.90,1.05,1.25,1.40,1.55,1.70,1.80,1.90,1.95]], 20:[16,[0.90,1.15,1.35,1.50,1.60,1.75,1.80,1.90]], 21:[16,[0.90,1.05,1.25,1.40,1.55,1.65,1.75,1.85]], 22:[16,[0.90,0.95,1.15,1.35,1.50,1.60,1.70,1.80]], 23:[18,[0.90,1.10,1.25,1.40,1.55,1.65,1.75]], 24:[18,[0.90,1.00,1.20,1.35,1.45,1.60,1.70]], 25:[20,[0.90,1.10,1.25,1.40,1.50,1.60]], 26:[20,[0.90,1.05,1.20,1.35,1.45,1.55]], 27:[20,[0.90,0.95,1.15,1.30,1.40,1.50]], 28:[22,[0.90,1.05,1.20,1.35,1.45]], 29:[22,[0.90,1.00,1.15,1.30,1.40]], 30:[24,[0.90,1.10,1.20,1.35]], 31:[24,[0.90,1.00,1.15,1.30]], 32:[24,[0.90,0.95,1.10,1.25]], 33:[26,[0.90,1.05,1.15]], 34:[26,[0.90,1.00,1.10]], 35:[28,[0.90,1.05]], 36:[28,[0.90,1.00]], 37:[28,[0.90,0.95]], 38:[30,[0.90]]},
+    coniferous: {1:'E', 2:[8,[2.15,2.30,2.45,2.50]], 3:[8,[1.70,1.95,2.15,2.25,2.35,2.45,2.50]], 4:[8,[1.25,1.60,1.85,2.00,2.15,2.25,2.30,2.40,2.45,2.50,2.50]], 5:[8,[0.90,1.25,1.55,1.75,1.95,2.05,2.15,2.20,2.30,2.35,2.40,2.45]], 6:[10,[0.90,1.25,1.50,1.70,1.85,1.95,2.05,2.15,2.20,2.25,2.30]], 7:[12,[1.00,1.25,1.50,1.65,1.80,1.90,2.00,2.10,2.15,2.20]], 8:[12,[0.90,1.00,1.25,1.45,1.60,1.75,1.85,1.95,2.00,2.10]], 9:[14,[0.90,1.05,1.25,1.45,1.60,1.70,1.80,1.90,1.95]], 10:[16,[0.90,1.10,1.25,1.45,1.55,1.65,1.75,1.85]], 11:[18,[0.90,1.10,1.25,1.40,1.55,1.65,1.75]], 12:[20,[0.90,1.10,1.25,1.40,1.50,1.60]], 13:[20,[0.90,0.95,1.10,1.25,1.40,1.50]], 14:[22,[0.90,1.00,1.15,1.25,1.40]], 15:[24,[0.90,1.00,1.15,1.25]], 16:[26,[0.90,1.00,1.15]], 17:[28,[0.90,1.05]], 18:[30,[0.90]]} },
+  15: { vcp: 'medium', wd: 'moderate', minMm: 900,
+    broadleaf: {1:[8,[1.85,1.85,1.90,1.90,1.95,1.95,1.95,1.95,1.95,1.95,1.95,1.95]], 2:[8,[1.65,1.75,1.80,1.80,1.85,1.85,1.85,1.90,1.90,1.90,1.90,1.90]], 3:[8,[1.45,1.60,1.65,1.70,1.75,1.80,1.80,1.80,1.85,1.85,1.85,1.85]], 4:[8,[1.30,1.45,1.55,1.60,1.65,1.70,1.75,1.75,1.80,1.80,1.80,1.80]], 5:[8,[1.10,1.30,1.40,1.50,1.55,1.60,1.65,1.70,1.70,1.75,1.75,1.80]], 6:[8,[0.90,1.15,1.30,1.40,1.45,1.55,1.60,1.60,1.65,1.70,1.70,1.75]], 7:[8,[0.90,1.00,1.15,1.30,1.40,1.45,1.50,1.60,1.65,1.65,1.65,1.70]], 8:[10,[0.90,1.05,1.20,1.30,1.35,1.45,1.50,1.55,1.55,1.60,1.65]], 9:[12,[0.90,1.10,1.20,1.30,1.35,1.40,1.45,1.50,1.55,1.60]], 10:[12,[0.90,0.95,1.10,1.20,1.30,1.35,1.40,1.45,1.50,1.55]], 11:[14,[0.90,1.00,1.10,1.20,1.30,1.35,1.40,1.45,1.50]], 12:[16,[0.90,1.05,1.15,1.20,1.30,1.35,1.40,1.45]], 13:[16,[0.90,0.95,1.05,1.15,1.25,1.30,1.35,1.40]], 14:[18,[0.90,1.00,1.10,1.15,1.25,1.30,1.35]], 15:[20,[0.90,1.00,1.10,1.15,1.25,1.30]], 16:[20,[0.90,0.95,1.05,1.10,1.20,1.25]], 17:[22,[0.90,1.00,1.10,1.15,1.20]], 18:[24,[0.90,1.00,1.10,1.15]], 19:[24,[0.90,0.95,1.00,1.10]], 20:[26,[0.90,0.95,1.05]], 21:[28,[0.90,1.00]], 22:[28,[0.90,0.95]], 23:[30,[0.90]]},
+    coniferous: {1:[8,[1.65,1.70,1.75,1.80,1.80,1.85,1.85,1.90,1.90,1.90,1.90,1.90]], 2:[8,[1.25,1.40,1.50,1.55,1.65,1.65,1.70,1.75,1.75,1.80,1.80,1.80]], 3:[8,[0.90,1.10,1.25,1.35,1.45,1.50,1.55,1.60,1.65,1.65,1.70,1.70]], 4:[10,[0.90,0.95,1.10,1.25,1.30,1.40,1.45,1.50,1.55,1.55,1.60]], 5:[12,[0.90,0.90,1.05,1.15,1.25,1.30,1.35,1.40,1.45,1.50]], 6:[16,[0.90,0.95,1.10,1.15,1.25,1.30,1.35,1.40]], 7:[18,[0.90,0.90,1.00,1.10,1.15,1.25,1.30]], 8:[22,[0.90,0.95,1.05,1.10,1.20]], 9:[24,[0.90,0.95,1.00,1.10]], 10:[26,[0.90,0.90,0.95]], 11:[30,[0.90]]} },
+  16: { vcp: 'medium', wd: 'low', minMm: 900,
+    broadleaf: {1:[8,[1.35,1.40,1.40,1.45,1.45,1.45,1.45,1.45,1.45,1.45,1.50,1.50]], 2:[8,[1.20,1.30,1.30,1.35,1.35,1.40,1.40,1.40,1.40,1.45,1.45,1.45]], 3:[8,[1.05,1.15,1.20,1.25,1.30,1.30,1.35,1.35,1.35,1.40,1.40,1.40]], 4:[8,[0.90,1.05,1.10,1.20,1.20,1.25,1.30,1.30,1.30,1.35,1.35,1.35]], 5:[10,[0.90,1.00,1.10,1.15,1.20,1.20,1.25,1.25,1.30,1.30,1.30]], 6:[12,[0.90,1.00,1.05,1.10,1.15,1.20,1.20,1.25,1.25,1.30]], 7:[14,[0.90,1.00,1.05,1.10,1.15,1.15,1.20,1.20,1.25]], 8:[16,[0.90,1.00,1.05,1.10,1.10,1.15,1.20,1.20]], 9:[18,[0.90,1.00,1.05,1.05,1.10,1.15,1.15]], 10:[20,[0.90,0.95,1.00,1.05,1.10,1.10]], 11:[22,[0.90,0.95,1.00,1.05,1.10]], 12:[24,[0.90,0.95,1.00,1.05]], 13:[26,[0.90,0.95,1.00]], 14:[28,[0.90,0.95]], 15:[30,[0.90]]},
+    coniferous: null },
+  17: { vcp: 'low', wd: 'high', minMm: 750,
+    broadleaf: {1:[8,[2.35,2.40,2.40,2.40,2.45,2.45,2.45,2.45,2.45,2.45,2.45,2.45]], 2:[8,[2.15,2.25,2.30,2.30,2.35,2.35,2.40,2.40,2.40,2.40,2.40,2.45]], 3:[8,[2.00,2.10,2.15,2.20,2.25,2.30,2.30,2.35,2.35,2.35,2.35,2.40]], 4:[8,[1.80,1.95,2.05,2.10,2.15,2.20,2.25,2.25,2.30,2.30,2.30,2.35]], 5:[8,[1.65,1.80,1.95,2.00,2.10,2.15,2.15,2.20,2.25,2.25,2.25,2.30]], 6:[8,[1.45,1.70,1.80,1.90,2.00,2.05,2.10,2.15,2.15,2.20,2.20,2.25]], 7:[8,[1.30,1.55,1.70,1.80,1.90,2.00,2.05,2.10,2.15,2.15,2.15,2.20]], 8:[8,[1.10,1.40,1.60,1.70,1.80,1.90,1.95,2.00,2.05,2.10,2.10,2.15]], 9:[8,[0.95,1.25,1.45,1.60,1.75,1.80,1.90,1.95,2.00,2.05,2.05,2.10]], 10:[8,[0.75,1.10,1.35,1.50,1.65,1.75,1.80,1.90,1.95,2.00,2.00,2.05]], 11:[8,[0.75,1.00,1.20,1.40,1.55,1.65,1.75,1.80,1.90,1.95,1.95,2.00]], 12:[8,[0.75,0.85,1.10,1.30,1.45,1.60,1.70,1.75,1.80,1.85,1.90,1.95]], 13:[10,[0.75,1.00,1.20,1.40,1.50,1.60,1.70,1.75,1.80,1.85,1.90]], 14:[10,[0.75,0.90,1.10,1.30,1.45,1.55,1.65,1.70,1.75,1.80,1.85]], 15:[12,[0.75,1.00,1.20,1.35,1.45,1.55,1.65,1.70,1.75,1.80]], 16:[12,[0.75,0.90,1.10,1.30,1.40,1.50,1.60,1.65,1.70,1.75]], 17:[12,[0.75,0.80,1.05,1.20,1.35,1.45,1.55,1.60,1.65,1.75]], 18:[14,[0.75,0.95,1.10,1.25,1.35,1.45,1.55,1.60,1.70]], 19:[14,[0.75,0.85,1.05,1.20,1.30,1.40,1.50,1.55,1.65]], 20:[16,[0.75,0.95,1.10,1.25,1.35,1.45,1.50,1.60]], 21:[16,[0.75,0.90,1.05,1.20,1.30,1.40,1.45,1.55]], 22:[16,[0.75,0.80,1.00,1.10,1.25,1.35,1.40,1.50]], 23:[18,[0.75,0.90,1.05,1.20,1.30,1.35,1.45]], 24:[18,[0.75,0.85,1.00,1.10,1.25,1.30,1.40]], 25:[20,[0.75,0.95,1.05,1.15,1.25,1.35]], 26:[20,[0.75,0.85,1.00,1.10,1.20,1.30]], 27:[20,[0.75,0.80,0.95,1.05,1.15,1.25]], 28:[22,[0.75,0.90,1.00,1.10,1.20]], 29:[22,[0.75,0.85,0.95,1.05,1.15]], 30:[24,[0.75,0.90,1.00,1.10]], 31:[24,[0.75,0.85,0.95,1.05]], 32:[24,[0.75,0.80,0.90,1.05]], 33:[26,[0.75,0.85,1.00]], 34:[26,[0.75,0.80,0.95]], 35:[28,[0.75,0.90]], 36:[28,[0.75,0.85]], 37:[28,[0.75,0.80]], 38:[30,[0.75]]},
+    coniferous: {1:[8,[2.15,2.25,2.30,2.30,2.35,2.35,2.35,2.40,2.40,2.40,2.40,2.40]], 2:[8,[1.80,1.95,2.05,2.10,2.15,2.20,2.25,2.25,2.30,2.30,2.30,2.35]], 3:[8,[1.45,1.65,1.80,1.90,1.95,2.05,2.10,2.10,2.15,2.20,2.20,2.25]], 4:[8,[1.05,1.35,1.55,1.70,1.80,1.85,1.95,2.00,2.05,2.05,2.10,2.15]], 5:[8,[0.75,1.05,1.30,1.50,1.60,1.70,1.80,1.85,1.90,1.95,2.00,2.05]], 6:[10,[0.75,1.05,1.25,1.45,1.55,1.65,1.70,1.80,1.85,1.90,1.95]], 7:[10,[0.75,0.80,1.05,1.25,1.40,1.50,1.60,1.65,1.75,1.80,1.85]], 8:[12,[0.75,0.85,1.05,1.20,1.35,1.45,1.55,1.60,1.70,1.75]], 9:[14,[0.75,0.90,1.05,1.20,1.35,1.45,1.50,1.60,1.65]], 10:[16,[0.75,0.90,1.05,1.20,1.30,1.40,1.50,1.55]], 11:[18,[0.75,0.90,1.05,1.20,1.30,1.35,1.45]], 12:[20,[0.75,0.95,1.05,1.15,1.25,1.35]], 13:[20,[0.75,0.80,0.95,1.05,1.15,1.25]], 14:[22,[0.75,0.80,0.95,1.05,1.15]], 15:[24,[0.75,0.85,0.95,1.05]], 16:[26,[0.75,0.85,0.95]], 17:[28,[0.75,0.85]], 18:[30,[0.75]]} },
+  18: { vcp: 'low', wd: 'moderate', minMm: 750,
+    broadleaf: {1:[8,[1.50,1.50,1.55,1.55,1.55,1.55,1.55,1.55,1.55,1.60,1.60,1.60]], 2:[8,[1.35,1.40,1.45,1.45,1.50,1.50,1.50,1.50,1.55,1.55,1.55,1.55]], 3:[8,[1.20,1.30,1.35,1.40,1.40,1.45,1.45,1.45,1.50,1.50,1.50,1.50]], 4:[8,[1.05,1.15,1.25,1.30,1.35,1.35,1.35,1.40,1.40,1.45,1.45,1.45]], 5:[8,[0.90,1.05,1.15,1.20,1.25,1.30,1.35,1.35,1.40,1.40,1.40,1.45]], 6:[8,[0.75,0.95,1.05,1.15,1.20,1.25,1.30,1.30,1.35,1.35,1.40,1.40]], 7:[8,[0.75,0.85,0.95,1.05,1.10,1.20,1.20,1.25,1.30,1.30,1.35,1.35]], 8:[10,[0.75,0.85,0.95,1.05,1.10,1.15,1.20,1.25,1.25,1.30,1.30]], 9:[12,[0.75,0.90,1.00,1.05,1.10,1.15,1.20,1.25,1.25,1.30]], 10:[12,[0.75,0.80,0.90,1.00,1.05,1.10,1.15,1.20,1.20,1.25]], 11:[14,[0.75,0.85,0.95,1.00,1.05,1.10,1.15,1.15,1.20]], 12:[16,[0.75,0.85,0.95,1.00,1.05,1.10,1.15,1.15]], 13:[16,[0.75,0.80,0.90,0.95,1.00,1.05,1.10,1.15]], 14:[18,[0.75,0.85,0.90,0.95,1.00,1.05,1.10]], 15:[20,[0.75,0.85,0.90,0.95,1.00,1.05]], 16:[20,[0.75,0.80,0.85,0.90,0.95,1.00]], 17:[22,[0.75,0.80,0.90,0.95,1.00]], 18:[24,[0.75,0.85,0.90,0.95]], 19:[24,[0.75,0.80,0.85,0.90]], 20:[26,[0.75,0.80,0.85]], 21:[28,[0.75,0.85]], 22:[28,[0.75,0.80]], 23:[30,[0.75]]},
+    coniferous: {1:[8,[1.30,1.40,1.40,1.45,1.45,1.50,1.50,1.50,1.50,1.55,1.55,1.55]], 2:[8,[1.00,1.15,1.20,1.25,1.30,1.35,1.40,1.40,1.40,1.45,1.45,1.45]], 3:[8,[0.75,0.90,1.00,1.10,1.15,1.20,1.25,1.30,1.30,1.35,1.35,1.40]], 4:[10,[0.75,0.80,0.95,1.00,1.10,1.15,1.20,1.20,1.25,1.25,1.30]], 5:[12,[0.75,0.75,0.85,0.95,1.00,1.05,1.10,1.15,1.20,1.20]], 6:[16,[0.75,0.80,0.90,0.95,1.00,1.05,1.10,1.15]], 7:[18,[0.75,0.75,0.85,0.90,0.95,1.00,1.05]], 8:[22,[0.75,0.80,0.85,0.95,0.95]], 9:[24,[0.75,0.80,0.85,0.90]], 10:[26,[0.75,0.75,0.80]], 11:[30,[0.75]]} },
+  19: { vcp: 'low', wd: 'low', minMm: 750,
+    broadleaf: {1:[8,[1.10,1.15,1.15,1.15,1.15,1.15,1.20,1.20,1.20,1.20,1.20,1.20]], 2:[8,[1.00,1.05,1.05,1.10,1.10,1.10,1.15,1.15,1.15,1.15,1.15,1.15]], 3:[8,[0.90,0.95,1.00,1.05,1.05,1.05,1.10,1.10,1.10,1.10,1.10,1.15]], 4:[8,[0.75,0.85,0.90,0.95,1.00,1.00,1.05,1.05,1.05,1.10,1.10,1.10]], 5:[10,[0.75,0.85,0.90,0.95,0.95,1.00,1.00,1.05,1.05,1.05,1.05]], 6:[12,[0.75,0.85,0.90,0.90,0.95,0.95,1.00,1.00,1.05,1.05]], 7:[14,[0.75,0.85,0.90,0.95,0.95,1.00,1.00,1.00,1.00]], 8:[16,[0.75,0.80,0.85,0.90,0.90,0.95,0.95,1.00]], 9:[18,[0.75,0.80,0.85,0.85,0.90,0.95,0.95]], 10:[20,[0.75,0.80,0.85,0.85,0.90,0.90]], 11:[22,[0.75,0.80,0.85,0.85,0.90]], 12:[24,[0.75,0.80,0.85,0.85]], 13:[26,[0.75,0.80,0.85]], 14:[28,[0.75,0.80]], 15:[30,[0.75]]},
+    coniferous: null },
+};
+
+const treesState = {
+  vcp: '',            // 'high' | 'medium' | 'low' | 'unknown'
+  climate: '',        // index into TREES_CLIMATE, as a string ('' = not chosen)
+  species: '',        // 'L|broadleaf|high|English elm' | 'U|high' | 'U|moderate' | 'X'
+  mature: null,       // typed mature height (m) for species not in Table 3
+  status: 'remain',   // 'remain' | 'removed'
+  actual: null,       // actual height (m) at time of removal
+  distance: null,     // D (m)
+  found: 'trench',    // 'trench' | 'pier' | 'pile'
+};
+
+// Species details for a dropdown key. typedMature is used only for species that are not in Table 3.
+function treesSpecies(key, typedMature) {
+  if (!key) return null;
+  if (key.startsWith('L|')) {
+    const [, type, wd, name] = key.split('|');
+    const hit = (TREES_SPECIES[type] && TREES_SPECIES[type][wd] || []).find(s => s[0] === name);
+    if (!hit) return null;
+    return { name, type, wd, mature: hit[1], listed: true, src: 'Table 3' };
+  }
+  const o = TREES_OTHER[key];
+  if (!o) return null;
+  const m = parseFloat(typedMature);
+  return { name: o.name, type: o.type, wd: o.wd, mature: isFinite(m) && m > 0 ? m : null, listed: false, src: o.src };
+}
+
+// Table cell for a whole-metre row and a height column: a depth in mm, 'E' (greater than 2.5 m) or 'M' (minimum zone).
+function treesCell(tableNo, type, dRow, hCol) {
+  const t = TREES_DEPTH_TABLES[tableNo];
+  const rows = t[type];
+  const maxRow = Math.max(...Object.keys(rows).map(Number));
+  if (dRow > maxRow) return 'M';
+  const row = rows[dRow];
+  if (row === 'E') return 'E';
+  const [start, vals] = row;
+  const i = TREES_H_COLS.indexOf(hCol), i0 = TREES_H_COLS.indexOf(start);
+  if (i < i0) return 'M';
+  if (i - i0 >= vals.length) return 'E';
+  return Math.round(vals[i - i0] * 1000);
+}
+
+// Pure calculation. inp = { vcp, climate, species, mature, status, actual, distance, found }.
+function treesCompute(inp) {
+  const EPS = 1e-9;
+  const num = (v) => { const f = typeof v === 'number' ? v : parseFloat(v); return isFinite(f) ? f : null; };
+  const sp = treesSpecies(inp.species, inp.mature);
+  const actual = num(inp.actual), D = num(inp.distance);
+  const climate = TREES_CLIMATE[parseInt(inp.climate, 10)];
+  const missing = [];
+  if (!['high', 'medium', 'low', 'unknown'].includes(inp.vcp)) missing.push('soil volume change potential');
+  if (!climate) missing.push('climate zone');
+  if (!sp) missing.push('tree species');
+  else if (!(sp.mature > 0)) missing.push('mature height');
+  if (inp.status === 'removed' && !(actual > 0)) missing.push('actual height when removed');
+  if (D === null || D < 0) missing.push('distance to foundation');
+  const out = { ready: missing.length === 0, missing };
+  if (!out.ready) return out;
+
+  const soil = inp.vcp === 'unknown' ? 'high' : inp.vcp;
+  out.soil = soil;
+  out.soilAssumed = inp.vcp === 'unknown';
+  out.minMm = TREES_MIN_MM[soil];
+  out.sp = sp;
+  out.tableNo = TREES_TABLE_NO[soil][sp.wd];
+  out.climateMm = climate.mm;
+
+  // Height H: Table 3 mature height for trees that remain (Clause 4.2.4.2). Removed trees: Figure 1 / Table 3a:
+  // at or above 50% of mature height at removal -> mature height; below 50% -> actual height.
+  out.removedSmall = false;
+  if (inp.status === 'removed') {
+    if (actual >= 0.5 * sp.mature - EPS) { out.H = sp.mature; out.hRule = 'removed at 50% or more of mature height, so H = mature height (Table 3a, Figure 1)'; }
+    else { out.H = actual; out.removedSmall = true; out.hRule = 'removed below 50% of mature height, so H = actual height (Table 3a, Figure 1)'; }
+  } else {
+    out.H = sp.mature; out.hRule = 'tree to remain, so H = mature height even if it is taller now (Clause 4.2.4.2)';
+  }
+  // Distance D (Clause 4.2.7.2): D = 2 m for trees removed from within 2 m that are below 50% of mature height.
+  out.D = D; out.dRule = '';
+  if (out.removedSmall && D < 2) { out.D = 2; out.dRule = 'removed from within 2 m below 50% of mature height, so D = 2 m (Clause 4.2.7.2)'; }
+
+  // Zone of influence (Table 3b) uses the mature height.
+  out.zoi = TREES_ZOI[sp.wd] * sp.mature;
+  out.inZone = out.D <= out.zoi + EPS;
+
+  out.hCol = null; out.dRow = null; out.cell = null;
+  if (!out.inZone) {
+    out.status = 'min'; out.cellNote = 'outside the zone of influence, so the Table 4b minimum applies';
+  } else if (out.D < 1 - EPS) {
+    out.status = 'outside'; out.outsideWhy = 'D is less than 1 m, closer than the first row of the NHBC tables';
+  } else if (out.H > 30 + EPS) {
+    out.status = 'outside'; out.outsideWhy = 'H is more than 30 m, taller than the last column of the NHBC tables';
+  } else {
+    out.hCol = TREES_H_COLS.find(c => c >= out.H - EPS);
+    out.dRow = Math.floor(out.D + EPS);
+    out.cell = treesCell(out.tableNo, sp.type, out.dRow, out.hCol);
+    if (out.cell === 'E') out.status = 'engineer';
+    else if (out.cell === 'M') { out.status = 'min'; out.cellNote = 'in the minimum depth zone of the table'; }
+    else out.status = 'table';
+  }
+
+  if (out.status === 'table') {
+    out.tableMm = out.cell;
+    const reduced = out.tableMm - out.climateMm;
+    out.depthMm = Math.max(out.minMm, reduced);
+    out.clamped = reduced < out.minMm;
+  } else if (out.status === 'min') {
+    out.tableMm = out.minMm;
+    out.depthMm = out.minMm;
+    out.clamped = false;
+  }
+  out.unaffected = out.depthMm === out.minMm;
+
+  // Heave precautions (Clause 4.2.10): Table 8 applies to foundations in the zone of influence of trees to remain or be removed.
+  if (out.depthMm != null) {
+    out.voids = TREES_VOIDS[soil];
+    out.deep = out.depthMm > 1500;
+    out.heaveApplies = out.inZone;
+  }
+  out.found = inp.found;
+  return out;
+}
+
+const treesM = (mm) => (mm / 1000).toFixed(2) + ' m';
+const treesNum = (v) => String(Math.round(v * 100) / 100);
+const TREES_SOIL_LABEL = { high: 'High', medium: 'Medium', low: 'Low' };
+const TREES_WD_LABEL = { high: 'High', moderate: 'Moderate', low: 'Low' };
+const TREES_TYPE_LABEL = { broadleaf: 'broad-leaf', coniferous: 'coniferous' };
+const TREES_FOUND_LABELS = { trench: 'Trench fill', pier: 'Pier and beam', pile: 'Pile and beam' };
+
+function treesHeaveHtml(res) {
+  const card = (title, text, ref) => `<div class="ramp-check"><div class="ramp-check-title">${title}</div><div class="ramp-check-text">${text}</div><div class="ramp-check-ref">${ref}</div></div>`;
+  if (!res.heaveApplies) {
+    return `<div class="ramp-checks">${card('Not triggered by this tree', 'The foundation is outside the tree\'s zone of influence, so the Table 8 heave precautions are not needed for this tree.', 'NHBC 4.2.10.4, Table 8')}</div>`;
+  }
+  const v = res.voids, s = TREES_SOIL_LABEL[res.soil].toLowerCase();
+  const cards = [];
+  cards.push(card(`Void dimensions (${s} volume change potential)`,
+    `Against the side of foundations and ground beams: <strong>${v[0]} mm</strong>.<br>Under ground beams and suspended in-situ concrete floors: <strong>${v[1]} mm</strong>.<br>Under suspended precast concrete and timber floors: <strong>${v[2]} mm</strong>, measured from the underside of the beam or joist to the ground and including 150 mm for ventilation.<br>Compressible material thickness comes from the manufacturer, but is generally about twice the void dimension.`,
+    'NHBC 4.2.10.2 Table 7, 4.2.10.3'));
+  const sideNote = v[0] === 0 ? ' Table 7 gives a 0 mm void against the side for low volume change potential soil.' : '';
+  if (res.found === 'trench') {
+    cards.push(card('Trench fill',
+      res.deep
+        ? `Foundation deeper than 1.5 m: compressible material to the <strong>inside faces of external wall foundations</strong>, stopping 500 mm above the base, in a vertical-sided excavation. Internal trench fill foundations need none.${sideNote}`
+        : 'Foundation not deeper than 1.5 m: Table 8 needs no compressible material against trench fill foundations.',
+      'NHBC 4.2.10.4 Table 8, Figure 9'));
+  } else if (res.found === 'pier') {
+    cards.push(card('Pier and beam',
+      `${res.deep ? 'Piers deeper than 1.5 m: compressible material to <strong>all faces of the piers</strong>. ' : 'Piers not deeper than 1.5 m: no compressible material to the piers. '}Compressible material or void former to the <strong>inside faces of external ground beams</strong>, and compressible material, void former or void <strong>under all ground beams</strong>.${sideNote}`,
+      'NHBC 4.2.10.4 Table 8, Figure 10'));
+  } else {
+    cards.push(card('Pile and beam',
+      `Compressible material or void former to the <strong>inside faces of external ground beams</strong>, and compressible material, void former or void <strong>under all ground beams</strong>. Heave precautions on pilecaps are assessed project by project; lightly loaded caps of one to three piles are the most at risk.${sideNote}`,
+      'NHBC 4.2.10.4 Table 8, Figure 11'));
+  }
+  cards.push(card('Ground floor',
+    res.deep
+      ? 'Foundation deeper than 1.5 m: use a <strong>suspended ground floor</strong> with the Table 7 void.'
+      : 'Not triggered by foundation depth. A suspended floor with the Table 7 void is still needed if the surface soils are desiccated when the floor is built (for example after crop cultivation or a dry spell).',
+    'NHBC 4.2.10.6'));
+  return `<div class="ramp-checks">${cards.join('')}</div>
+    <div class="band-help" style="margin-top:8px;">NHBC can accept omitting these where it is satisfied the soil is not desiccated. Other foundation types designed to resist heave need an engineer and NHBC sign-off (4.2.10.5).</div>`;
+}
+
+function treesUpdate() {
+  const st = treesState;
+  const res = treesCompute(st);
+  const el = document.getElementById('treesResultBody');
+  if (!res.ready) {
+    el.innerHTML = `<div class="empty-state">Enter the ${res.missing.join(', ').replace(/, ([^,]*)$/, ' and $1')} to see the foundation depth.</div>`;
+    return;
+  }
+  const sp = res.sp;
+  const row = (label, calc, val, ref) => `
+    <div class="cost-row trees-row">
+      <div><strong>${label}</strong></div>
+      <div style="color:var(--ink-faint);">${calc}</div>
+      <div style="text-align:right;"><strong>${val}</strong></div>
+      <div class="trees-ref">${ref}</div>
+    </div>`;
+  let headline, flag = '';
+  if (res.status === 'engineer') {
+    headline = `<div class="cost-headline"><div class="big trees-bad">Over 2.5 m</div><div class="small">engineer design needed (NHBC Technical Requirement R5)</div></div>`;
+  } else if (res.status === 'outside') {
+    headline = `<div class="cost-headline"><div class="big trees-bad">Outside the tables</div><div class="small">${res.outsideWhy}: use the NHBC charts (4.2.12) or an engineer</div></div>`;
+  } else {
+    headline = `<div class="cost-headline"><div class="big">${treesM(res.depthMm)}</div><div class="small">minimum foundation depth, measured from ground level</div></div>`;
+    if (res.unaffected) flag = `<div class="warn-box scope-note" style="display:flex;"><div class="icon">i</div><div><strong>Foundation depth not affected by this tree.</strong> The Table 4b minimum for ${TREES_SOIL_LABEL[res.soil].toLowerCase()} volume change potential soil applies${res.clamped ? ' (the climate reduction would have taken the depth below it)' : ''}.</div></div>`;
+  }
+  const wdSrc = sp.listed ? 'Table 3' : sp.src;
+  const rows = [
+    row('Soil', `${TREES_SOIL_LABEL[res.soil]} volume change potential${res.soilAssumed ? ' (unknown, so high assumed)' : ''} · minimum depth`, treesM(res.minMm), 'Table 1, Table 4b col B'),
+    row('Tree', `${sp.name} · ${TREES_TYPE_LABEL[sp.type]} · ${TREES_WD_LABEL[sp.wd].toLowerCase()} water demand · mature height`, treesNum(sp.mature) + ' m', wdSrc),
+    row('Height used, H', res.hRule, treesNum(res.H) + ' m', 'Table 3a, Figure 1'),
+    row('Distance used, D', res.dRule || 'trunk centre to nearest face of the foundation', treesNum(res.D) + ' m', 'Clause 4.2.7.2'),
+    row('Zone of influence', `${TREES_ZOI[sp.wd]} × mature height · foundation is ${res.inZone ? 'inside' : 'outside'} it`, treesNum(res.zoi) + ' m', 'Table 3b'),
+  ];
+  if (res.hCol != null) {
+    const cellText = res.cell === 'E' ? 'over 2.5 m' : (res.cell === 'M' ? 'minimum zone' : treesM(res.cell));
+    rows.push(row('Table depth', `Table ${res.tableNo}, ${TREES_TYPE_LABEL[sp.type]} side · row D = ${res.dRow} m, column H = ${res.hCol} m (H rounds up, D rounds down)${res.cell === 'M' ? ' · ' + res.cellNote : ''}`, cellText, 'Clause 4.2.13'));
+  } else if (res.status === 'min') {
+    rows.push(row('Table depth', res.cellNote, treesM(res.minMm), 'Clause 4.2.7.4'));
+  }
+  if (res.status === 'table' || res.status === 'min') {
+    rows.push(row('Climate reduction', res.clamped ? `${res.climateMm} mm north and west of London, limited so the depth stays at the minimum` : `${res.climateMm} mm north and west of London`, res.status === 'table' ? '−' + treesM(Math.min(res.climateMm, res.tableMm - res.minMm)) : '−0.00 m', 'Clause 4.2.4.3, Figure 2'));
+  }
+  const heave = (res.status === 'table' || res.status === 'min')
+    ? `<div class="subsection-head"><div class="subsection-title">Heave precautions · ${TREES_FOUND_LABELS[res.found].toLowerCase()}</div></div>${treesHeaveHtml(res)}`
+    : '';
+  el.innerHTML = headline + flag + rows.join('') + heave;
+}
+
+let treesWired = false;
+function renderTrees() {
+  const st = treesState;
+  if (!treesWired) {
+    treesWired = true;
+    const num = (v) => { const f = parseFloat(v); return isFinite(f) ? f : null; };
+    const clim = document.getElementById('treesClimateSel');
+    clim.innerHTML = '<option value="">Choose a band…</option>' + TREES_CLIMATE.map((c, i) => `<option value="${i}">${c.label}</option>`).join('');
+    clim.addEventListener('change', () => { st.climate = clim.value; treesUpdate(); });
+
+    const spSel = document.getElementById('treesSpeciesSel');
+    const groups = [];
+    ['broadleaf', 'coniferous'].forEach(type => ['high', 'moderate', 'low'].forEach(wd => {
+      const list = TREES_SPECIES[type][wd];
+      if (!list.length) return;
+      groups.push(`<optgroup label="${type === 'broadleaf' ? 'Broad-leaf' : 'Coniferous'} · ${wd} water demand">` +
+        list.map(([n, h]) => `<option value="L|${type}|${wd}|${n.replace(/"/g, '&quot;')}">${n} · ${h} m</option>`).join('') + '</optgroup>');
+    }));
+    groups.push('<optgroup label="Not in Table 3">' + Object.entries(TREES_OTHER).map(([k, o]) => `<option value="${k}">${o.name}</option>`).join('') + '</optgroup>');
+    spSel.innerHTML = '<option value="">Choose a species…</option>' + groups.join('');
+    const mat = document.getElementById('treesMatureInput');
+    spSel.addEventListener('change', () => {
+      st.species = spSel.value;
+      const sp = treesSpecies(st.species, null);
+      if (sp && sp.listed) { mat.value = sp.mature; mat.readOnly = true; st.mature = null; }
+      else { mat.readOnly = false; mat.value = ''; st.mature = null; }
+      treesShowSpecies();
+      treesUpdate();
+    });
+    mat.addEventListener('input', () => { const sp = treesSpecies(st.species, null); if (!sp || !sp.listed) { st.mature = num(mat.value); treesShowSpecies(); treesUpdate(); } });
+    document.getElementById('treesActualInput').addEventListener('input', (e) => { st.actual = num(e.target.value); treesUpdate(); });
+    document.getElementById('treesDistanceInput').addEventListener('input', (e) => { st.distance = num(e.target.value); treesUpdate(); });
+  }
+  segButtons('treesVcpSeg', [['high', 'High'], ['medium', 'Medium'], ['low', 'Low'], ['unknown', 'Unknown']], st.vcp, (k) => { st.vcp = k; renderTrees(); });
+  segButtons('treesStatusSeg', [['remain', 'Remaining'], ['removed', 'Removed']], st.status, (k) => { st.status = k; renderTrees(); });
+  segButtons('treesFoundSeg', Object.entries(TREES_FOUND_LABELS), st.found, (k) => { st.found = k; renderTrees(); });
+  document.getElementById('treesActualField').style.display = st.status === 'removed' ? '' : 'none';
+  treesShowSpecies();
+  treesUpdate();
+}
+
+function treesShowSpecies() {
+  const sp = treesSpecies(treesState.species, treesState.mature);
+  const el = document.getElementById('treesSpeciesInfo');
+  if (!sp) { el.textContent = 'Choose a species to see its group and water demand.'; return; }
+  el.textContent = `${sp.type === 'broadleaf' ? 'Broad-leaf' : 'Coniferous'} · ${sp.wd} water demand · ${sp.listed ? 'mature height from Table 3' : sp.src + '; type the mature height'}`;
+}
+
+registerTips({
+  treesVcp: `
+    <div class="tip-title">Soil volume change potential</div>
+    <p class="tip-body">Take this from the site investigation. Ask for Atterberg limits (plasticity index) and the percentage of particles passing 425 µm. The Modified Plasticity Index is the plasticity index × % passing 425 µm ÷ 100. For pure clays the two indices are the same.</p>
+    <ul class="tip-list"><li>40% and over: <strong>high</strong></li><li>20% to under 40%: <strong>medium</strong></li><li>10% to under 20%: <strong>low</strong></li></ul>
+    <p class="tip-body" style="margin-top:12px;">The tree guidance applies to shrinkable soils: over 35% fine particles (clay and silt) and a Modified Plasticity Index of 10% or more. If you have no test results yet, choose <strong>Unknown</strong>: NHBC says to assume high.</p>
+    <div class="tip-source">NHBC Standards 4.2.4.1, Table 1 and definitions.</div>`,
+  treesClimate: () => `
+    <div class="tip-title">Climate zone</div>
+    <p class="tip-body">The depth reduces by 50 mm for every 50 miles north and west of London, using the bands on NHBC Figure 2. Some towns sitting clearly inside each band:</p>
+    <ul class="tip-list">${TREES_CLIMATE.map(c => `<li><strong>${c.mm} mm:</strong> ${c.towns}</li>`).join('')}</ul>
+    <p class="tip-body" style="margin-top:12px;">The band lines curve round London, so places near a line are easy to misjudge. Where it is unclear which band applies, NHBC says to use the lower reduction.</p>
+    <div class="tip-source">NHBC Standards 4.2.4.3, Figure 2. Towns read from Figure 2.</div>`,
+  treesSpecies: `
+    <div class="tip-title">Tree species</div>
+    <p class="tip-body">The list is NHBC Table 3, grouped by water demand, with average mature heights. Where you know the species but not the variety, pick the tallest listed for that species.</p>
+    <p class="tip-body">If the species is not listed, use the Table 2 rule for broad-leaf trees: elms, eucalyptus, hawthorn, oaks, poplars and willows are high water demand; all others are moderate. Then type a mature height from a tree reference book or an arboriculturist.</p>
+    <p class="tip-body">An unidentified tree is treated as high water demand. A conifer that is not listed is treated the same way, because Table 2 covers broad-leaf trees only. Both use the broad-leaf table, which is never shallower than the coniferous one.</p>
+    <div class="tip-source">NHBC Standards 4.2.4.2, Tables 2 and 3.</div>`,
+  treesStatus: `
+    <div class="tip-title">Status and height</div>
+    <p class="tip-body"><strong>Remaining:</strong> the Table 3 mature height is used, even if the tree is already taller.</p>
+    <p class="tip-body"><strong>Removed</strong> (already felled, or to be felled): enter its height when removed. At 50% or more of its mature height, the mature height is used. Below 50%, its actual height is used, and if it stood within 2 m of the foundation, D is taken as 2 m.</p>
+    <p class="tip-body">To estimate the height of a standing tree, pace out from the trunk until you can see the top at about 45° above eye level; the height is roughly that distance plus your eye height. A tree survey will give it directly.</p>
+    <p class="tip-body">For a tree that has had heavy crown reduction or pollarding, use the mature height or get an arboriculturist's assessment.</p>
+    <div class="tip-source">NHBC Standards 4.2.4.2, Table 3a and Figure 1; Clause 4.2.7.2.</div>`,
+  treesDistance: `
+    <div class="tip-title">Distance to foundation, D</div>
+    <p class="tip-body">Measure on a scaled plan from the <strong>centre of the trunk</strong> to the <strong>nearest face of the foundation</strong>, not to the wall line. For a 600 mm wide trench centred on a wall, the face is about 300 mm nearer the tree than the wall centre line.</p>
+    <p class="tip-body">The tables step in whole metres, so the tool rounds D down to the next whole metre (deeper). Foundations further from the tree can be stepped up as the distance grows; run the tool again for each step.</p>
+    <div class="tip-source">NHBC Standards 4.2.7.2 and 4.2.14 (worked example).</div>`,
+  treesFound: `
+    <div class="tip-title">Foundation type</div>
+    <p class="tip-body">This changes only the heave precautions, not the depth. NHBC's trench fill details (Figure 9) cover foundations up to 2.5 m deep. Pier and beam and pile and beam need an engineer for the reinforcement anchorage and pile lengths (Figures 10 and 11).</p>
+    <p class="tip-body">Rafts and other foundation types designed to resist heave are not covered here: NHBC needs them designed by an engineer and submitted before work starts.</p>
+    <div class="tip-source">NHBC Standards 4.2.7.1, 4.2.10.4 Table 8, 4.2.10.5.</div>`,
+});
+// ===== TAB:trees END =====
+
 // ===== TAB:cost START =====
 // ---- Registration (tab id, label, masthead subtitle, hooks) ----
 registerTab({
@@ -6172,6 +6818,367 @@ function wireCostProjectBar() {
   fileInput.onchange = (e) => { if (e.target.files && e.target.files[0]) loadCostProjectFromFile(e.target.files[0]); };
 }
 // ===== TAB:cost END =====
+
+// ===== TAB:cheat START =====
+// ---- Registration (tab id, label, masthead subtitle, hooks) ----
+registerTab({
+  id: 'cheat',
+  label: 'Cheat Sheet',
+  sub: 'QUICK REFERENCE · ENGLAND ONLY',
+  init: cheatInit,
+});
+
+// ============ CHEAT SHEET (stored reference data, no calculations, no online lookups) ============
+// Bare-minimum figures only. Every entry names its source (document, edition, paragraph/table) and the date it was
+// last checked against that source. To add or correct an entry: edit CHEAT_SECTIONS below and update its `verified` date.
+const CHEAT_SOURCES = {
+  adb:  'Approved Document B, Volume 1: Dwellings, 2019 edition incorporating 2020, 2022, 2025 and 2026 amendments',
+  adj:  'Approved Document J, 2010 edition incorporating 2010, 2013 and 2022 amendments',
+  aico: 'Aico summary of BS 5839-6:2019+A1:2020 (manufacturer guidance; not checked against the standard itself)',
+  adc:  'Approved Document C, 2004 edition incorporating 2010 and 2013 amendments',
+  adf:  'Approved Document F, Volume 1: Dwellings, 2021 edition',
+  adk:  'Approved Document K, 2013 edition',
+  adl:  'Approved Document L, Volume 1: Dwellings, 2021 edition incorporating 2023 amendments',
+  hdg:  'Leeds City Council, Householder Design Guide, Supplementary Planning Document, April 2012',
+  ndss: 'Technical housing standards – nationally described space standard (DCLG, March 2015; notes added 19 May 2016)',
+  pwa:  'Party Wall etc. Act 1996 (revised text on legislation.gov.uk)',
+  circ: 'MHCLG Circular 01/2026 (Future Homes and Buildings Standards)',
+  xl:   'XL Joinery internal door brochure (product sheet hosted by MKM)',
+  jbk:  'JB Kind internal door brochure (product sheet hosted by MKM)',
+  prem: 'Premdor (Masonite) SpeedSet Plus doorset leaflet (undated)',
+  adm:  'Approved Document M, Volume 1: Dwellings, 2015 edition incorporating 2016 amendments',
+};
+const CHEAT_VERIFIED = '2026-12-05';
+
+// Entry shape: { t: title, cite: [[sourceKey, reference], ...], verified, rows: [[label, value]], table: { head, rows }, notes: [] }
+const CHEAT_SECTIONS = [
+  { id: 'partB', title: 'Part B · Fire safety (houses)', entries: [
+    { t: 'Emergency escape windows', cite: [['adb', 'paras 2.10, 2.19']], rows: [
+      ['Clear openable area', 'at least 0.33 m²'],
+      ['Clear opening height and width', 'at least 450 mm each'],
+      ['Bottom of the opening', 'no more than 1100 mm above the floor'],
+      ['Replacement escape windows (2.19)', 'no less escape potential than the window replaced'],
+    ] },
+    { t: 'Escape from each storey', cite: [['adb', 'paras 2.1 to 2.3, 2.16']], rows: [
+      ['Ground storey', 'each habitable room (not kitchens) opens onto a hall leading to a final exit, or has an escape window or door'],
+      ['Upper storey up to 4.5 m above ground', 'each habitable room (not kitchens) has an escape window, or direct access to a protected stairway'],
+      ['Shared window (2.3)', 'two rooms may share one escape window if each has its own access to the stair'],
+      ['Basement with habitable rooms', 'an escape window or door, or a protected stairway to a final exit'],
+    ] },
+    { t: 'Smoke, heat and CO alarms: where and what type', cite: [['adb', 'paras 1.1 to 1.9'], ['adj', 'paras 2.34 to 2.36, 3.43 to 3.45, 4.30 to 4.32'], ['aico', 'Table 1, note D; categories LD1 to LD3']], rows: [
+      ['Minimum system (AD B 1.1, 1.2, 1.4)', 'Grade D2, Category LD3 to BS 5839-6: mains smoke alarms (BS EN 14604) with a standby battery'],
+      ['Smoke alarms (AD B 1.9)', 'in the circulation spaces of the dwelling, which includes the stair (halls and landings)'],
+      ['Heat alarms (BS 5839-6)', 'a heat alarm in every kitchen, and a smoke alarm in the principal habitable room (Category LD2, recommended for new 2 to 3 storey houses). AD B itself requires a kitchen heat alarm only in some flats'],
+      ['Large houses (AD B 1.5 to 1.7)', 'more than one storey and any storey over 200 m²: Grade A, LD3 for two storeys, LD2 for three or more'],
+      ['Extensions (AD B 1.8)', 'alarms needed when adding a habitable room above or below the ground storey, or a ground-storey room without its own final exit'],
+      ['Not in (BS 5839-6)', 'bathrooms, shower rooms or WCs'],
+      ['CO alarm: when (AD J)', 'in the room where a new or replacement fixed appliance burning solid fuel, gas or oil is installed. Not for gas cookers'],
+      ['CO alarm: type (AD J)', 'BS EN 50291-1, battery lasting the alarm\'s working life, or hard-wired mains (Type A)'],
+      ['CO alarm: position (AD J)', 'on the ceiling at least 300 mm from any wall, or high on a wall (above doors and windows) but not within 150 mm of the ceiling; 1 to 3 m horizontally from the appliance'],
+    ], notes: [
+      'BS 5839-6 is not reproduced here: the heat alarm and "not in" rows come from Aico\'s published summary of it, not from the standard itself.',
+    ] },
+    { t: 'Fire doors (houses)', cite: [['adb', 'Appendix C, Table C1, para C5; para 5.7']], table: {
+      head: ['Where', 'Rating'],
+      rows: [
+        ['House to attached or integral garage', 'E 30 Sa (FD 30 S), self-closing'],
+        ['Protected stairway enclosure', 'E 20 (FD 20)'],
+        ['Other fire resisting construction in a house', 'E 20 (FD 20)'],
+      ] }, notes: [
+      'Self-closers are not needed on fire doors within a house (C5).',
+      'Garage door: sill at least 100 mm above the garage floor, or the garage floor falls away to the outside (5.7).',
+    ] },
+  ] },
+
+  { id: 'partC', title: 'Part C · Site preparation and moisture', entries: [
+    { t: 'Sub-floor ventilation and void depth', cite: [['adc', 'paras 4.14, 4.19']], rows: [
+      ['Void, timber floor (4.14)', 'at least 75 mm below wall-plates and at least 150 mm below the floor (or insulation)'],
+      ['Void, suspended concrete floor (4.19)', 'at least 150 mm clear below the floor (or insulation)'],
+      ['Vent area (both floor types)', 'the greater of 1500 mm² per m run of external wall and 500 mm² per m² of floor area'],
+      ['Vent positions', 'in two opposing external walls, with a clear path through the void'],
+      ['Duct pipes', 'at least 100 mm diameter'],
+    ] },
+    { t: 'DPC and DPM heights and details', cite: [['adc', 'paras 4.7, 4.8, 5.5']], rows: [
+      ['DPC height', 'at least 150 mm above adjoining ground, unless part of the building protects the wall'],
+      ['DPC and DPM', 'wall DPCs continuous with the floor DPM'],
+      ['Cavity', 'taken down at least 225 mm below the lowest DPC, or a DPC tray with weep holes every 900 mm (at least two, with stop ends, where the tray is short)'],
+      ['Ground-supported floor slab', 'concrete at least 100 mm thick'],
+      ['DPM below the slab (4.8)', 'polyethylene at least 300 µm thick, sealed joints, on a protective bed'],
+    ] },
+  ] },
+
+  { id: 'partF', title: 'Part F · Ventilation', entries: [
+    { t: 'Extract ventilation rates by room', cite: [['adf', 'Tables 1.1 and 1.2, paras 1.20, 1.21, 3.25'], ['circ', 'effective date of the 2026 edition']], table: {
+      head: ['Room', 'Intermittent (l/s)', 'Continuous high rate (l/s)'],
+      rows: [
+        ['Kitchen, cooker hood to outside', '30', '13'],
+        ['Kitchen, no hood extracting to outside', '60', '13'],
+        ['Utility room', '30', '8'],
+        ['Bathroom', '15', '8'],
+        ['WC', '6', '6'],
+      ] }, notes: [
+      'Extract fan no more than 400 mm below the ceiling (1.20). Cooker hood 650 to 750 mm above the hob unless the maker says otherwise (1.21).',
+      'New wet room in an existing dwelling: these rates apply; intermittent extract also needs a background ventilator of at least 5000 mm² (3.25).',
+      'A 2026 edition of AD F takes effect on 24 March 2027 (MHCLG Circular 01/2026). These figures are from the 2021 edition.',
+    ] },
+    { t: 'Whole dwelling ventilation rates', cite: [['adf', 'para 1.24, Table 1.3, para 1.25']], rows: [
+      ['Minimum rate', 'the greater of 0.3 l/s per m² of floor area and the bedroom rate below'],
+    ], table: {
+      head: ['Bedrooms', 'l/s'],
+      rows: [['1', '19'], ['2', '25'], ['3', '31'], ['4', '37'], ['5', '43'], ['Each extra bedroom', '+6']] }, notes: [
+      'Internal doors: 10 mm undercut above the floor finish (1.25).',
+    ] },
+  ] },
+
+  { id: 'partK', title: 'Part K · Stairs, guarding and glazing', entries: [
+    { t: 'Private stairs: rise, going, pitch and landings', cite: [['adk', 'Table 1.1, paras 1.9, 1.20 to 1.24, 1.29 to 1.32']], rows: [
+      ['Rise', '150 to 220 mm'],
+      ['Going', '220 to 300 mm'],
+      ['Maximum pitch', '42°'],
+      ['Open risers (1.9)', 'treads overlap at least 16 mm; a 100 mm sphere must not pass through'],
+      ['Landings (1.20)', 'top and bottom of every flight, at least as wide and long as the flight'],
+      ['Doors at landings (1.21, 1.24)', 'a door may swing across the bottom landing only if 400 mm stays clear'],
+      ['Alternating tread stair (1.29, 1.30)', 'loft conversion serving one habitable room (plus a bathroom or WC that is not the only one): rise up to 220 mm, going at least 220 mm, handrails both sides'],
+      ['Fixed ladder (1.31, 1.32)', 'loft conversion, one habitable room only, where there is no space for a stair; handrails both sides; not retractable'],
+    ] },
+    { t: 'Headroom on stairs', cite: [['adk', 'paras 1.11, 1.13, Diagrams 1.3, 1.4']], rows: [
+      ['Minimum', '2.0 m above the pitch line and landings'],
+      ['Loft conversions where 2.0 m is impossible', '1.9 m at the centre of the stair, reducing to 1.8 m at the side'],
+    ] },
+    { t: 'Guarding: heights and openings', cite: [['adk', 'Diagram 3.1, paras 1.39, 1.41, 3.3']], table: {
+      head: ['Location (single family dwellings)', 'Minimum height'],
+      rows: [
+        ['Stairs, landings, ramps, edges of internal floors', '900 mm'],
+        ['External balconies (including Juliet) and edges of roofs', '1100 mm'],
+        ['Opening windows', '800 mm'],
+      ] }, rows: [
+      ['When needed on stairs (1.41)', 'where the drop is more than 600 mm'],
+      ['Openings (1.39, 3.3)', 'where children under five may use the building: a 100 mm sphere must not pass through, and not easily climbable'],
+    ] },
+    { t: 'Glazing safety zones (critical locations)', cite: [['adk', 'Diagram 5.1']], rows: [
+      ['Doors and side panels', 'from the floor up to 1500 mm, in the door and in any side panel within 300 mm of the door'],
+      ['Windows and other glazed walls', 'from the floor up to 800 mm'],
+    ] },
+  ] },
+
+  { id: 'partL', title: 'Part L · Conservation of fuel and power', entries: [
+    { t: 'New dwellings: limiting U-values', cite: [['adl', 'Table 4.1'], ['circ', 'effective date of the 2026 edition']], table: {
+      head: ['Element', 'Max U-value W/(m²·K)'],
+      rows: [
+        ['Roof', '0.16'], ['Wall', '0.26'], ['Floor', '0.18'], ['Party wall', '0.20'],
+        ['Window, door', '1.6'], ['Rooflight', '2.2'],
+        ['Air permeability', '8.0 m³/(h·m²) at 50 Pa'],
+      ] }, notes: [
+      'These are backstops: the target fabric energy efficiency rate usually needs better values.',
+      'A 2026 edition of AD L takes effect on 24 March 2027 (MHCLG Circular 01/2026). These figures are from the 2021 edition.',
+    ] },
+    { t: 'Extensions and new elements in existing dwellings: U-values', cite: [['adl', 'Table 4.2'], ['circ', 'effective date of the 2026 edition']], table: {
+      head: ['Element', 'Max U-value W/(m²·K)'],
+      rows: [['Roof', '0.15'], ['Wall', '0.18'], ['Floor', '0.18'], ['Rooflight', '2.2'], ['Windows and doors', 'see Replacement windows and doors']] }, notes: [
+      'Wall: a lesser standard may be acceptable if 0.18 would reduce the room\'s floor area by more than 5% (Table 4.2 note 3).',
+      'A 2026 edition of AD L takes effect on 24 March 2027 (MHCLG Circular 01/2026).',
+    ] },
+    { t: 'Replacement windows and doors', cite: [['adl', 'paras 4.8, 4.10, Table 4.2']], table: {
+      head: ['Element', 'Limit (U-values in W/(m²·K))'],
+      rows: [
+        ['Window or roof window', 'U 1.4, or Window Energy Rating Band B'],
+        ['Door more than 60% glazed', 'U 1.4, or Doorset Energy Rating Band C'],
+        ['Other doors', 'U 1.4, or Doorset Energy Rating Band B'],
+        ['External fire doorset', 'U 1.8'],
+      ] }, notes: [
+      'No worse than the window or door replaced (4.8).',
+      'Where the building\'s character must be kept: centre-pane U-value 1.2, or single glazing with low-e secondary glazing (4.10).',
+    ] },
+  ] },
+
+  { id: 'planning', title: 'Planning', entries: [
+    { t: 'Overlooking and separation distances (Leeds)', cite: [['hdg', 'Policy HDG2, pages 11 to 14']], table: {
+      head: ['Window', 'To boundary', 'To a side elevation'],
+      rows: [
+        ['Main (living, dining)', '10.5 m', '12.0 m'],
+        ['Secondary (bedrooms, ground-floor kitchens that overlook)', '7.5 m', '9.0 m'],
+      ] }, rows: [
+      ['Main to main window', '21 m'],
+      ['Main to secondary window', '18 m'],
+      ['12 metre code', '12 m from main windows to a blank side elevation, normally plus 3 m per floor above two storeys'],
+      ['45 degree code', 'for two-storey extensions, measured from the nearest edge of the neighbour\'s main window'],
+      ['Upper-floor side windows', 'obscure glazed, or serving non-habitable rooms'],
+    ], notes: [
+      'Guide minimums for flat sites, not fixed rules. The guide\'s highway and tertiary-window figures are not included.',
+    ] },
+    { t: 'Space standards (NDSS)', cite: [['ndss', 'paras 6, 10, Table 1']], table: {
+      head: ['Bedrooms', 'Bedspaces', '1 storey (m²)', '2 storey (m²)', '3 storey (m²)', 'Built-in storage (m²)'],
+      rows: [
+        ['1b', '1p', '39 (37)', '–', '–', '1.0'],
+        ['1b', '2p', '50', '58', '–', '1.5'],
+        ['2b', '3p', '61', '70', '–', '2.0'],
+        ['2b', '4p', '70', '79', '–', '2.0'],
+        ['3b', '4p', '74', '84', '90', '2.5'],
+        ['3b', '5p', '86', '93', '99', '2.5'],
+        ['3b', '6p', '95', '102', '108', '2.5'],
+        ['4b', '5p', '90', '97', '103', '3.0'],
+        ['4b', '6p', '99', '106', '112', '3.0'],
+        ['4b', '7p', '108', '115', '121', '3.0'],
+        ['4b', '8p', '117', '124', '130', '3.0'],
+        ['5b', '6p', '103', '110', '116', '3.5'],
+        ['5b', '7p', '112', '119', '125', '3.5'],
+        ['5b', '8p', '121', '128', '134', '3.5'],
+        ['6b', '7p', '116', '123', '129', '4.0'],
+        ['6b', '8p', '125', '132', '138', '4.0'],
+      ] }, rows: [
+      ['Single bedroom', 'at least 7.5 m², 2.15 m wide'],
+      ['Double or twin bedroom', 'at least 11.5 m²; first double 2.75 m wide, others 2.55 m'],
+      ['Ceiling height', 'at least 2.3 m over 75% of the floor area'],
+      ['Low headroom', 'area under 1.5 m headroom is not counted unless used only for storage'],
+    ], notes: [
+      'Applies only where the council has adopted it in its Local Plan (para 6). (37): 1b1p with a shower room instead of a bathroom.',
+    ] },
+  ] },
+
+  { id: 'other', title: 'Other', entries: [
+    { t: 'Party Wall Act: excavation distances (3 m and 6 m rules)', cite: [['pwa', 'section 6(1), (2), (5)']], rows: [
+      ['3 metre rule', 'excavating within 3 m horizontally of a neighbour\'s building or structure, to below the bottom of its foundations'],
+      ['6 metre rule', 'excavating within 6 m horizontally, where the dig cuts a line drawn down at 45° from the bottom of the neighbour\'s foundations'],
+      ['Notice', 'at least one month before starting, with plans and sections'],
+    ] },
+    { t: 'Standard door sizes (off the shelf)', cite: [['xl', 'internal door ranges'], ['jbk', 'internal door ranges'], ['prem', 'Standard door size / opening size table']], table: {
+      head: ['Range', 'Door leaf W x H (mm)', 'Imperial leaf', 'Structural opening W x H (mm), Premdor SpeedSet Plus doorset'],
+      rows: [
+        ['Metric', '526 x 2040', '–', '592 x 2088'],
+        ['Metric', '626 x 2040', '–', '692 x 2088'],
+        ['Metric', '726 x 2040', '–', '792 x 2088'],
+        ['Metric', '826 x 2040', '–', '892 x 2088'],
+        ['Metric', '926 x 2040', '–', '992 x 2088'],
+        ['Imperial', '457 x 1981', '1\'6" x 6\'6"', '523 x 2029'],
+        ['Imperial', '533 x 1981', '1\'9" x 6\'6"', '599 x 2029'],
+        ['Imperial', '610 x 1981', '2\'0" x 6\'6"', '676 x 2029'],
+        ['Imperial', '686 x 1981', '2\'3" x 6\'6"', '752 x 2029'],
+        ['Imperial', '711 x 1981', '2\'4" x 6\'6"', '777 x 2029'],
+        ['Imperial', '762 x 1981', '2\'6" x 6\'6"', '828 x 2029'],
+        ['Imperial', '838 x 1981', '2\'9" x 6\'6"', '904 x 2029'],
+        ['Imperial', '813 x 2032', '2\'8" x 6\'8"', 'not listed'],
+      ] }, rows: [
+      ['Door leaf', 'the door itself. Thickness: metric 40 mm, imperial 35 mm, FD30 fire doors 44 mm'],
+      ['Structural opening', 'the hole in the wall, for one product only (Premdor SpeedSet Plus, lining included). Check the product chosen'],
+    ], notes: [
+      'A standard 826 mm leaf up to 44 mm thick is deemed to give a 775 mm clear opening (AD M Volume 1, Table 1.1).',
+    ] },
+  ] },
+];
+
+// ---- Rendering (built once at load; the search box only shows, hides, opens and closes) ----
+let cheatIndex = [];   // [{ el, text, sectionEl }]
+function cheatEl(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function cheatFormatDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return d + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + y;
+}
+// Pure: the searchable text of an entry (section title, values, notes, sources) in lower case.
+function cheatEntryText(section, entry) {
+  const parts = [section.title, entry.t];
+  (entry.rows || []).forEach(r => parts.push(r.join(' ')));
+  if (entry.table) { parts.push(entry.table.head.join(' ')); entry.table.rows.forEach(r => parts.push(r.join(' '))); }
+  (entry.notes || []).forEach(n => parts.push(n));
+  (entry.cite || []).forEach(([k, ref]) => parts.push(CHEAT_SOURCES[k] + ' ' + ref));
+  return parts.join(' ').toLowerCase();
+}
+// Pure: does the text contain every word of the query? (empty query matches everything)
+function cheatMatches(text, query) {
+  const words = String(query || '').toLowerCase().split(/\s+/).filter(Boolean);
+  return words.every(w => text.includes(w));
+}
+function cheatRenderEntry(entry) {
+  const card = cheatEl('div', 'cheat-entry');
+  card.appendChild(cheatEl('div', 'cheat-entry-title', entry.t));
+  if (entry.rows && entry.rows.length) {
+    const dl = cheatEl('div', 'cheat-rows');
+    entry.rows.forEach(([k, v]) => {
+      const row = cheatEl('div', 'cheat-row');
+      row.appendChild(cheatEl('div', 'cheat-row-k', k));
+      row.appendChild(cheatEl('div', 'cheat-row-v', v));
+      dl.appendChild(row);
+    });
+    card.appendChild(dl);
+  }
+  if (entry.table) {
+    const wrap = cheatEl('div', 'cheat-table-wrap');
+    const tbl = cheatEl('table', 'cheat-table');
+    const tr = cheatEl('tr');
+    entry.table.head.forEach(h => tr.appendChild(cheatEl('th', null, h)));
+    const thead = cheatEl('thead'); thead.appendChild(tr); tbl.appendChild(thead);
+    const tbody = cheatEl('tbody');
+    entry.table.rows.forEach(r => {
+      const row = cheatEl('tr');
+      r.forEach(c => row.appendChild(cheatEl('td', null, c)));
+      tbody.appendChild(row);
+    });
+    tbl.appendChild(tbody);
+    wrap.appendChild(tbl);
+    card.appendChild(wrap);
+  }
+  if (entry.notes && entry.notes.length) {
+    const ul = cheatEl('ul', 'cheat-notes');
+    entry.notes.forEach(n => ul.appendChild(cheatEl('li', null, n)));
+    card.appendChild(ul);
+  }
+  const src = cheatEl('div', 'cheat-source');
+  (entry.cite || []).forEach(([k, ref]) => src.appendChild(cheatEl('div', null, 'Source: ' + CHEAT_SOURCES[k] + ', ' + ref)));
+  src.appendChild(cheatEl('div', 'cheat-verified', 'Last verified ' + cheatFormatDate(entry.verified || CHEAT_VERIFIED)));
+  card.appendChild(src);
+  return card;
+}
+function cheatInit() {
+  const body = document.getElementById('cheatBody');
+  body.innerHTML = '';
+  cheatIndex = [];
+  CHEAT_SECTIONS.forEach((section, i) => {
+    const panel = cheatEl('details', 'panel cheat-section');   // each section is a drop-down, closed at the start
+    panel.id = 'cheatSection_' + section.id;
+    const head = cheatEl('summary', 'panel-head cheat-summary');
+    head.appendChild(cheatEl('div', 'panel-num', String(i + 1).padStart(2, '0')));
+    head.appendChild(cheatEl('div', 'panel-title', section.title));
+    head.appendChild(cheatEl('div', 'cheat-summary-count', section.entries.length + (section.entries.length === 1 ? ' entry' : ' entries')));
+    panel.appendChild(head);
+    const inner = cheatEl('div', 'cheat-section-body');
+    section.entries.forEach(entry => {
+      const el = cheatRenderEntry(entry);
+      inner.appendChild(el);
+      cheatIndex.push({ el, text: cheatEntryText(section, entry), sectionEl: panel });
+    });
+    panel.appendChild(inner);
+    body.appendChild(panel);
+  });
+  document.getElementById('cheatSearchInput').addEventListener('input', cheatFilter);
+  cheatFilter();
+}
+// Search: hides entries and sections with no match. With a search typed, sections with matches open;
+// when the search is cleared, every section closes again.
+function cheatFilter() {
+  const q = document.getElementById('cheatSearchInput').value;
+  const searching = q.trim() !== '';
+  let shown = 0;
+  const visibleSections = new Set();
+  cheatIndex.forEach(item => {
+    const hit = cheatMatches(item.text, q);
+    item.el.style.display = hit ? '' : 'none';
+    if (hit) { shown++; visibleSections.add(item.sectionEl); }
+  });
+  [...new Set(cheatIndex.map(i => i.sectionEl))].forEach(sec => {
+    const has = visibleSections.has(sec);
+    sec.style.display = has ? '' : 'none';
+    sec.open = searching && has;
+  });
+  document.getElementById('cheatCount').textContent = searching
+    ? shown + ' of ' + cheatIndex.length + ' entries match'
+    : cheatIndex.length + ' entries';
+  document.getElementById('cheatEmpty').style.display = shown ? 'none' : '';
+}
+// ===== TAB:cheat END =====
 
 // ===== SHARED:BOOT START =====
 // Builds the tab bar from the registry, wires tab switching, then runs each tab's init.
