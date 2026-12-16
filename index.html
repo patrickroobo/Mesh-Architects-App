@@ -601,6 +601,12 @@
     font-family:'JetBrains Mono', monospace;
     font-size: 12px;
   }
+  /* Project bars (Save / Save As / Load): on narrow screens the "Unsaved changes" note drops to its own line */
+  @media (max-width: 600px){
+    #uvProjectBar .grid, #uphppProjectBar .grid, #ovnewProjectBar .grid, #ovextProjectBar .grid, #costProjectBar .grid{ grid-template-columns: 2fr auto auto auto !important; }
+    #uvDirtyIndicator, #uphppDirtyIndicator, #ovnewDirtyIndicator, #ovextDirtyIndicator, #costDirtyIndicator{ grid-column: 1 / -1; margin-top: 0 !important; }
+    #uvDirtyIndicator:empty, #uphppDirtyIndicator:empty, #ovnewDirtyIndicator:empty, #ovextDirtyIndicator:empty, #costDirtyIndicator:empty{ display: none; }
+  }
 /* ===== SHARED END ===== */
 
 /* ===== TAB:timber START ===== */
@@ -752,13 +758,31 @@
 /* ===== TAB:uvalues END ===== */
 
 /* ===== TAB:uphpp START ===== */
+  /* Layer table: one grid for header, layer rows and the section-width row, so the three
+     sections line up top to bottom; faint vertical lines separate the sections. */
   .uphpp-table-wrap{ overflow-x:auto; }
-  .uphpp-table{ min-width: 860px; }
+  .uphpp-table{
+    min-width: 760px;
+    border: 1px solid var(--line-soft);
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--panel-2);
+  }
   .uphpp-row{
     display:grid;
-    grid-template-columns: 26px 1fr 112px 1fr 112px 1fr 112px 84px 28px;
-    gap: 6px;
-    align-items:center;
+    grid-template-columns: 22px repeat(3, minmax(0, 1fr)) 60px 22px;
+    align-items: stretch;
+  }
+  .uphpp-row > *{ min-width:0; }
+  .uphpp-sec{
+    display:flex; align-items:center; gap:3px;
+    padding: 6px 8px;
+    border-left: 1px solid var(--line-soft);
+  }
+  .uphpp-thk{
+    display:flex; align-items:center;
+    padding: 6px 6px;
+    border-left: 1px solid var(--line-soft);
   }
   .uphpp-head{
     font-family:'JetBrains Mono', monospace;
@@ -766,59 +790,59 @@
     color: var(--ink-faint);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    padding: 0 10px 6px;
+    background: var(--panel);
   }
-  .uphpp-head > div{ display:flex; align-items:center; gap:5px; }
+  .uphpp-head .uphpp-sec, .uphpp-head .uphpp-thk{ padding-top: 8px; padding-bottom: 8px; }
   .uphpp-head .uphpp-lc{ text-transform:none; }
-  .uphpp-layer{
-    background: var(--panel-2);
-    border: 1px solid var(--line-soft);
-    border-radius: 7px;
-    padding: 7px 10px;
-    margin-bottom: 6px;
-  }
+  .uphpp-h-name{ flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .uphpp-h-lam{ flex-shrink:0; width: 81px; display:flex; align-items:center; gap:4px; }
+  .uphpp-layer{ border-top: 1px solid var(--line-soft); }
   .uphpp-num{
+    display:flex; align-items:center; justify-content:center;
     font-family:'JetBrains Mono', monospace;
     font-size: 11px;
     color: var(--ink-faint);
-    text-align:center;
   }
-  .uphpp-layer input[type=number], .uphpp-layer input[type=text]{
+  .uphpp-layer input[type=number], .uphpp-layer input[type=text], .uphpp-widths input[type=number]{
     width:100%;
+    min-width:0;
     background: var(--panel);
     border: 1px solid var(--line);
     color: var(--ink);
     font-family:'JetBrains Mono', monospace;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight:600;
-    padding: 6px 7px;
+    padding: 6px 5px;
     border-radius: 5px;
     outline:none;
   }
-  .uphpp-layer input:focus{ border-color: var(--amber); }
-  .uphpp-lam{ display:flex; gap:4px; align-items:center; }
-  .uphpp-lam input[type=number]{ min-width:0; }
+  .uphpp-layer input:focus, .uphpp-widths input:focus{ border-color: var(--amber); }
+  .uphpp-layer input.uphpp-name-in{ flex:1; font-size: 10px; padding: 7px 5px; }
+  .uphpp-layer input.uphpp-lam-in{ flex-shrink:0; width: 48px; }
   .uphpp-lam-calc{
-    flex:1;
+    flex-shrink:0; width: 48px;
     font-family:'JetBrains Mono', monospace;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight:700;
     color: var(--ink-dim);
-    padding: 6px 4px;
     text-align:center;
   }
+  /* numbers are always typed: no spinner arrows */
+  #uphppSection input[type=number]{ -moz-appearance: textfield; appearance: textfield; }
+  #uphppSection input[type=number]::-webkit-outer-spin-button,
+  #uphppSection input[type=number]::-webkit-inner-spin-button{ -webkit-appearance: none; margin: 0; }
   .uphpp-air{
     flex-shrink:0;
     background: var(--panel);
     border: 1px solid var(--line);
     color: var(--ink-faint);
     font-family:'JetBrains Mono', monospace;
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight:700;
-    padding: 6px 4px;
+    padding: 6px 0;
     border-radius: 5px;
     cursor:pointer;
-    width: 34px;
+    width: 30px;
   }
   .uphpp-air.active{ background: var(--amber); border-color: var(--amber); color:#1a1206; }
   .uphpp-del{
@@ -828,32 +852,48 @@
     font-size: 16px;
     cursor:pointer;
     line-height:1;
+    padding: 0;
   }
   .uphpp-del:hover{ color: var(--danger); }
+  .uphpp-widths{ border-top: 1px dashed var(--line); background: var(--panel); }
+  .uphpp-widths .uphpp-sec{ gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+  .uphpp-w-label{
+    display:flex; align-items:center; gap:5px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .uphpp-widths input.uphpp-pct{ width: 64px; flex-shrink:0; }
   .uphpp-pct-a{
     font-family:'JetBrains Mono', monospace;
-    font-size: 13px;
-    font-weight:600;
+    font-size: 12px;
+    font-weight:700;
     color: var(--ink-dim);
-    padding: 9px 10px;
-    border: 1px dashed var(--line);
-    border-radius: 7px;
   }
-  .uphpp-name{ display:flex; gap:4px; align-items:center; min-width:0; }
-  .uphpp-name input[type=text]{ min-width:0; }
+  .uphpp-w-note{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .uphpp-layer select.uphpp-pick{
     flex-shrink:0;
-    width: 30px;
-    background: var(--panel);
+    width: 22px;
+    align-self: stretch;
     border: 1px solid var(--line);
     color: transparent;
     font-size: 11px;
-    padding: 6px 2px;
+    padding: 0;
     border-radius: 5px;
     cursor: pointer;
     appearance: none;
     -webkit-appearance: none;
-    background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23f77346'/%3E%3C/svg%3E") center / 10px 6px no-repeat;
+    background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23f77346'/%3E%3C/svg%3E") center / 9px 5px no-repeat;
   }
   .uphpp-layer select.uphpp-pick:focus{ border-color: var(--amber); outline:none; }
   .uphpp-layer select.uphpp-pick option, .uphpp-layer select.uphpp-pick optgroup{ color: var(--ink); background: var(--panel); }
@@ -1619,12 +1659,13 @@
   <div id="uvaluesSection" style="display:none;">
 
     <div class="panel" id="uvProjectBar" style="padding:14px 18px;">
-      <div class="grid" style="grid-template-columns: 2fr auto auto auto; align-items:center; gap:12px;">
+      <div class="grid" style="grid-template-columns: 2fr auto auto auto auto; align-items:center; gap:12px;">
         <div class="field" style="margin:0;">
           <label>Project name</label>
           <input type="text" id="uvProjectName" placeholder="e.g. 123 Mesh Lane Extension">
         </div>
-        <button class="row-add-btn" id="uvSaveBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save Project</button>
+        <button class="row-add-btn" id="uvSaveBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save</button>
+        <button class="row-add-btn" id="uvSaveAsBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save As</button>
         <button class="row-add-btn" id="uvLoadBtn" style="margin-top:18px; padding:9px 14px;">&#128194; Load Project</button>
         <div id="uvDirtyIndicator" style="margin-top:18px; font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--ink-faint); min-width:110px;"></div>
       </div>
@@ -1731,12 +1772,13 @@
   <div id="uphppSection" style="display:none;">
 
     <div class="panel" id="uphppProjectBar" style="padding:14px 18px;">
-      <div class="grid" style="grid-template-columns: 2fr auto auto auto; align-items:center; gap:12px;">
+      <div class="grid" style="grid-template-columns: 2fr auto auto auto auto; align-items:center; gap:12px;">
         <div class="field" style="margin:0;">
           <label>Project name</label>
           <input type="text" class="uphpp-text" id="uphppProjectName" placeholder="e.g. 123 Mesh Lane, rear extension wall">
         </div>
-        <button class="row-add-btn" id="uphppSaveBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save Project</button>
+        <button class="row-add-btn" id="uphppSaveBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save</button>
+        <button class="row-add-btn" id="uphppSaveAsBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save As</button>
         <button class="row-add-btn" id="uphppLoadBtn" style="margin-top:18px; padding:9px 14px;">&#128194; Load Project</button>
         <div id="uphppDirtyIndicator" style="margin-top:18px; font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--ink-faint); min-width:110px;"></div>
       </div>
@@ -1764,12 +1806,13 @@
   <div id="ovnewSection" style="display:none;">
 
     <div class="panel" id="ovnewProjectBar" style="padding:14px 18px;">
-      <div class="grid" style="grid-template-columns: 2fr auto auto auto; align-items:center; gap:12px;">
+      <div class="grid" style="grid-template-columns: 2fr auto auto auto auto; align-items:center; gap:12px;">
         <div class="field" style="margin:0;">
           <label>Project name</label>
           <input type="text" class="ado-text" id="ovnewProjectName" placeholder="e.g. 123 Mesh Lane New Build">
         </div>
-        <button class="row-add-btn" id="ovnewSaveBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save Project</button>
+        <button class="row-add-btn" id="ovnewSaveBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save</button>
+        <button class="row-add-btn" id="ovnewSaveAsBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save As</button>
         <button class="row-add-btn" id="ovnewLoadBtn" style="margin-top:18px; padding:9px 14px;">&#128194; Load Project</button>
         <div id="ovnewDirtyIndicator" style="margin-top:18px; font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--ink-faint); min-width:110px;"></div>
       </div>
@@ -1892,12 +1935,13 @@
   <div id="ovextSection" style="display:none;">
 
     <div class="panel" id="ovextProjectBar" style="padding:14px 18px;">
-      <div class="grid" style="grid-template-columns: 2fr auto auto auto; align-items:center; gap:12px;">
+      <div class="grid" style="grid-template-columns: 2fr auto auto auto auto; align-items:center; gap:12px;">
         <div class="field" style="margin:0;">
           <label>Project name</label>
           <input type="text" class="ado-text" id="ovextProjectName" placeholder="e.g. 123 Mesh Lane Extension">
         </div>
-        <button class="row-add-btn" id="ovextSaveBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save Project</button>
+        <button class="row-add-btn" id="ovextSaveBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save</button>
+        <button class="row-add-btn" id="ovextSaveAsBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save As</button>
         <button class="row-add-btn" id="ovextLoadBtn" style="margin-top:18px; padding:9px 14px;">&#128194; Load Project</button>
         <div id="ovextDirtyIndicator" style="margin-top:18px; font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--ink-faint); min-width:110px;"></div>
       </div>
@@ -2240,12 +2284,13 @@
   <div id="costSection" style="display:none;">
 
     <div class="panel" id="costProjectBar" style="padding:14px 18px;">
-      <div class="grid" style="grid-template-columns: 2fr auto auto auto; align-items:center; gap:12px;">
+      <div class="grid" style="grid-template-columns: 2fr auto auto auto auto; align-items:center; gap:12px;">
         <div class="field" style="margin:0;">
           <label>Project name</label>
           <input type="text" id="costProjectName" placeholder="e.g. 123 Mesh Lane Extension">
         </div>
-        <button class="row-add-btn" id="costSaveBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save Project</button>
+        <button class="row-add-btn" id="costSaveBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save</button>
+        <button class="row-add-btn" id="costSaveAsBtn" style="margin-top:18px; padding:9px 14px;">&#128190; Save As</button>
         <button class="row-add-btn" id="costLoadBtn" style="margin-top:18px; padding:9px 14px;">&#128194; Load Project</button>
         <div id="costDirtyIndicator" style="margin-top:18px; font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--ink-faint); min-width:110px;"></div>
       </div>
@@ -2441,6 +2486,59 @@ function segButtons(id, options, current, onPick) {
     b.onclick = () => onPick(key);
     seg.appendChild(b);
   });
+}
+// ---- Project files: Save / Save As (used by Notional U-Values, U-Value Build Ups, both Overheating tabs, Cost Estimate) ----
+// Chrome and Edge: Save As opens the system "Save As" window (File System Access API) and remembers the last folder per tool;
+// Save overwrites the file the project was opened from or last saved to (first Save with no file acts as Save As).
+// Load opens the system "Open" window so Save knows which file to overwrite. Other browsers fall back to a download / file input.
+// File name: "[Project name] - [Tool name].json" ("Untitled" when the project name is blank).
+function projectFileName(name, tool) {
+  const n = String(name ?? '').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().replace(/[. ]+$/, '').slice(0, 80);
+  return (n || 'Untitled') + ' - ' + tool + '.json';
+}
+function projectFile({ pickerId, tool, getName, getText, onSaved, isDirty, load, fileInput }) {
+  const fsa = typeof window.showSaveFilePicker === 'function' && typeof window.showOpenFilePicker === 'function';
+  const types = [{ description: tool + ' project', accept: { 'application/json': ['.json'] } }];
+  let handle = null;
+  async function writeTo(h) {
+    if (h.queryPermission && (await h.queryPermission({ mode: 'readwrite' })) !== 'granted'
+        && (await h.requestPermission({ mode: 'readwrite' })) !== 'granted') return false;
+    const w = await h.createWritable();
+    await w.write(getText());
+    await w.close();
+    return true;
+  }
+  function download() {
+    const url = URL.createObjectURL(new Blob([getText()], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = projectFileName(getName(), tool);
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    onSaved();
+  }
+  async function saveAs() {
+    if (!fsa) { download(); return; }
+    let h;
+    try { h = await window.showSaveFilePicker({ id: pickerId, suggestedName: projectFileName(getName(), tool), types }); }
+    catch (e) { if (e && e.name === 'AbortError') return; alert('Could not open the Save As window: ' + (e && e.message)); return; }
+    try { if (await writeTo(h)) { handle = h; onSaved(); } }
+    catch (e) { alert('Could not save the file: ' + (e && e.message)); }
+  }
+  async function save() {
+    if (!fsa || !handle) { await saveAs(); return; }
+    try { if (await writeTo(handle)) onSaved(); else await saveAs(); }
+    catch (e) { alert('Could not save to ' + handle.name + ' (' + (e && e.message) + '). Choose where to save it instead.'); await saveAs(); }
+  }
+  async function open() {
+    if (isDirty() && !confirm('You have unsaved changes that will be lost. Load a different project anyway?')) return;
+    if (!fsa) { fileInput.value = ''; fileInput.click(); return; }
+    let h;
+    try { [h] = await window.showOpenFilePicker({ id: pickerId, types, multiple: false }); }
+    catch (e) { if (e && e.name === 'AbortError') return; alert('Could not open the file window: ' + (e && e.message)); return; }
+    load(await h.getFile(), () => { handle = h; });
+  }
+  fileInput.addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) load(e.target.files[0], () => { handle = null; }); });
+  return { save, saveAs, open };
 }
 // ===== SHARED END =====
 
@@ -2738,7 +2836,7 @@ function adoTips(p, ext) {
   return t;
 }
 
-// ---- Controller: wires one tab's form by id prefix. cfg = { prefix, mode: 'new' | 'ext', appId, fileSuffix } ----
+// ---- Controller: wires one tab's form by id prefix. cfg = { prefix, mode: 'new' | 'ext', appId } ----
 function adoMount(cfg) {
   const p = cfg.prefix, ext = cfg.mode === 'ext';
   const $ = (id) => document.getElementById(p + id);
@@ -2834,22 +2932,9 @@ function adoMount(cfg) {
   }
 
   // ---- save / load (same pattern as U-Values and Cost) ----
-  function sanitizeFilename(name) {
-    const base = (name && name.trim()) ? name.trim() : 'overheating';
-    return base.replace(/[^a-z0-9\-_ ]/gi, '').replace(/\s+/g, '-').slice(0, 80) || 'overheating';
-  }
-  function save() {
+  function saveText() {
     const payload = { app: cfg.appId, version: 1, projectName, savedAt: new Date().toISOString(), state: st };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = sanitizeFilename(projectName) + cfg.fileSuffix;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    dirty = false; updateDirty();
-    URL.revokeObjectURL(url);
+    return JSON.stringify(payload, null, 2);
   }
   // Validates and normalises loaded state so a bad/old file can't break the tab.
   function applyLoaded(s) {
@@ -2872,7 +2957,7 @@ function adoMount(cfg) {
     $('TotalFree').value = st.totalFree ?? '';
     $('ProjectName').value = projectName;
   }
-  function loadFromFile(file) {
+  function loadFromFile(file, onLoaded) {
     const reader = new FileReader();
     reader.onload = (e) => {
       let data;
@@ -2886,6 +2971,7 @@ function adoMount(cfg) {
       projectName = String(data.projectName ?? '').slice(0, 120);
       syncInputs(); renderSegs(); renderBeds(); update();
       dirty = false; updateDirty();
+      if (onLoaded) onLoaded();
     };
     reader.readAsText(file);
   }
@@ -2896,14 +2982,11 @@ function adoMount(cfg) {
     .forEach(([id, key]) => $(id).addEventListener('input', (e) => { st[key] = num(e.target.value); changed(); }));
   $('AddBed').addEventListener('click', () => { st.bedrooms.push({ id: bedId++, name: '', area: null, free: null }); renderBeds(); changed(); });
   $('ProjectName').addEventListener('input', (e) => { projectName = e.target.value; dirty = true; updateDirty(); });
-  $('SaveBtn').addEventListener('click', save);
-  const fileInput = $('FileInput');
-  $('LoadBtn').addEventListener('click', () => {
-    if (dirty && !confirm('You have unsaved changes that will be lost. Load a different project anyway?')) return;
-    fileInput.value = '';
-    fileInput.click();
-  });
-  fileInput.addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) loadFromFile(e.target.files[0]); });
+  const file = projectFile({ pickerId: cfg.appId, tool: 'Overheating Calculation', getName: () => projectName, getText: saveText,
+    onSaved: () => { dirty = false; updateDirty(); }, isDirty: () => dirty, load: loadFromFile, fileInput: $('FileInput') });
+  $('SaveBtn').addEventListener('click', file.save);
+  $('SaveAsBtn').addEventListener('click', file.saveAs);
+  $('LoadBtn').addEventListener('click', file.open);
 
   return { show: () => { renderSegs(); renderBeds(); update(); }, state: st, getDirty: () => dirty };
 }
@@ -4573,12 +4656,7 @@ const UV_BACKSTOP = {
 
 let uvRowIdCounter = 1;
 function uvNewId() { return 'r' + (uvRowIdCounter++); }
-function uvSanitizeFilename(name) {
-  const base = (name && name.trim()) ? name.trim() : 'uvalues-project';
-  return base.replace(/[^a-z0-9\-_ ]/gi, '').replace(/\s+/g, '-').slice(0, 80) || 'uvalues-project';
-}
-
-function saveUVProject() {
+function uvProjectText() {
   const payload = {
     app: 'mesh-uvalues',
     version: 1,
@@ -4587,21 +4665,10 @@ function saveUVProject() {
     notional: notionalUV,
     proposed: proposedUV,
   };
-  const json = JSON.stringify(payload, null, 2);
-  const blob = new Blob([json], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = uvSanitizeFilename(uvProjectName) + '.json';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  uvDirty = false;
-  updateUVDirtyIndicator();
-  URL.revokeObjectURL(url);
+  return JSON.stringify(payload, null, 2);
 }
 
-function loadUVProjectFromFile(file) {
+function loadUVProjectFromFile(file, onLoaded) {
   const reader = new FileReader();
   reader.onload = (e) => {
     let data;
@@ -4631,6 +4698,7 @@ function loadUVProjectFromFile(file) {
     renderUValues();
     uvDirty = false;
     updateUVDirtyIndicator();
+    if (onLoaded) onLoaded();
   };
   reader.readAsText(file);
 }
@@ -4640,18 +4708,14 @@ function wireUVProjectBar() {
   nameInput.value = uvProjectName;
   nameInput.oninput = (e) => { uvProjectName = e.target.value; markUVDirty(); };
 
-  document.getElementById('uvSaveBtn').onclick = saveUVProject;
-
-  const fileInput = document.getElementById('uvFileInput');
-  document.getElementById('uvLoadBtn').onclick = () => {
-    if (uvDirty && !confirm('You have unsaved changes that will be lost. Load a different project anyway?')) return;
-    fileInput.value = '';
-    fileInput.click();
-  };
-  fileInput.onchange = (e) => {
-    if (e.target.files && e.target.files[0]) loadUVProjectFromFile(e.target.files[0]);
-  };
+  if (!uvProjectFile) uvProjectFile = projectFile({ pickerId: 'mesh-uvalues', tool: 'Notional U-Values', getName: () => uvProjectName,
+    getText: uvProjectText, onSaved: () => { uvDirty = false; updateUVDirtyIndicator(); }, isDirty: () => uvDirty,
+    load: loadUVProjectFromFile, fileInput: document.getElementById('uvFileInput') });
+  document.getElementById('uvSaveBtn').onclick = uvProjectFile.save;
+  document.getElementById('uvSaveAsBtn').onclick = uvProjectFile.saveAs;
+  document.getElementById('uvLoadBtn').onclick = uvProjectFile.open;
 }
+let uvProjectFile = null;   // created once: it holds the file that Save overwrites
 
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
@@ -5158,20 +5222,18 @@ const uphppCalcInput = (c) => ({
 function uphppRowsHtml(c) {
   return c.rows.map((r, i) => {
     const sec = (s, j) => `
-      <div class="uphpp-name">
-        <input type="text" data-row="${r.id}" data-sec="${j}" data-f="name" value="${uphppEsc(s.name)}" placeholder="${j === 0 ? 'Material' : (s.air ? 'Air gap' : '—')}">
+      <div class="uphpp-sec">
+        <input type="text" class="uphpp-name-in" data-row="${r.id}" data-sec="${j}" data-f="name" value="${uphppEsc(s.name)}" placeholder="${j === 0 ? 'Material' : (s.air ? 'Air gap' : '—')}">
         <select class="uphpp-pick" data-pick="${r.id}-${j}" title="Standard materials" aria-label="Standard materials">${UPHPP_PICK_OPTIONS}</select>
-      </div>
-      <div class="uphpp-lam">
         ${s.air
           ? `<div class="uphpp-lam-calc" data-calc="${r.id}-${j}">—</div>`
-          : `<input type="number" step="0.001" min="0" data-row="${r.id}" data-sec="${j}" data-f="lambda" value="${uphppEsc(s.lambda)}">`}
+          : `<input type="number" class="uphpp-lam-in" step="any" min="0" data-row="${r.id}" data-sec="${j}" data-f="lambda" value="${uphppEsc(s.lambda)}">`}
         <button class="uphpp-air${s.air ? ' active' : ''}" data-air="${r.id}-${j}" title="Unventilated air gap">AIR</button>
       </div>`;
     return `<div class="uphpp-row uphpp-layer" data-rowid="${r.id}">
       <div class="uphpp-num">${i + 1}</div>
       ${r.secs.map(sec).join('')}
-      <input type="number" step="1" min="0" data-row="${r.id}" data-f="d" value="${uphppEsc(r.d)}">
+      <div class="uphpp-thk"><input type="number" class="uphpp-thk-in" step="any" min="0" data-row="${r.id}" data-f="d" value="${uphppEsc(r.d)}"></div>
       <button class="uphpp-del" data-del="${r.id}" aria-label="Remove layer">&times;</button>
     </div>`;
   }).join('');
@@ -5220,36 +5282,22 @@ function uphppCalcHtml(c) {
       <div class="uphpp-table-wrap">
         <div class="uphpp-table">
           <div class="uphpp-row uphpp-head">
-            <div>#</div>
-            <div>Section A</div>
-            <div><span class="uphpp-lc">&lambda; W/(mK)</span> <button class="info-btn" data-tip="uphppLambda" aria-label="Where do I find lambda?">i</button></div>
-            <div>Section B (optional)</div>
-            <div><span class="uphpp-lc">&lambda; W/(mK)</span></div>
-            <div>Section C (optional)</div>
-            <div><span class="uphpp-lc">&lambda; W/(mK)</span></div>
-            <div>Thickness mm</div>
+            <div class="uphpp-num">#</div>
+            <div class="uphpp-sec"><span class="uphpp-h-name">Section A</span><span class="uphpp-h-lam"><span class="uphpp-lc">&lambda; W/(mK)</span> <button class="info-btn" data-tip="uphppLambda" aria-label="Where do I find lambda?">i</button></span></div>
+            <div class="uphpp-sec"><span class="uphpp-h-name">Section B (optional)</span><span class="uphpp-h-lam"><span class="uphpp-lc">&lambda; W/(mK)</span></span></div>
+            <div class="uphpp-sec"><span class="uphpp-h-name">Section C (optional)</span><span class="uphpp-h-lam"><span class="uphpp-lc">&lambda; W/(mK)</span></span></div>
+            <div class="uphpp-thk">Thick. mm</div>
             <div></div>
           </div>
           <div class="uphpp-layers" data-layers>${uphppRowsHtml(c)}</div>
-        </div>
-      </div>
-
-      <div class="subsection-head" style="margin-top:16px;">
-        <div class="subsection-title" style="display:flex; align-items:center; gap:6px;">Section widths (bridged layers) <button class="info-btn" data-tip="uphppSections" aria-label="How do I work out the percentages?">i</button></div>
-      </div>
-      <div class="grid" style="grid-template-columns: 1fr 1fr 1fr;">
-        <div class="field">
-          <label>Section A %</label>
-          <div class="uphpp-pct-a" data-pcta>100%</div>
-          <div class="band-help">Calculated: 100 &minus; B &minus; C.</div>
-        </div>
-        <div class="field">
-          <label>Section B %</label>
-          <input type="number" class="uphpp-pct" data-f="pctB" step="0.1" min="0" max="100" placeholder="0" value="${uphppEsc(c.pctB)}">
-        </div>
-        <div class="field">
-          <label>Section C %</label>
-          <input type="number" class="uphpp-pct" data-f="pctC" step="0.1" min="0" max="100" placeholder="0" value="${uphppEsc(c.pctC)}">
+          <div class="uphpp-row uphpp-widths">
+            <div class="uphpp-num">%</div>
+            <div class="uphpp-sec"><span class="uphpp-w-label">Width <button class="info-btn" data-tip="uphppSections" aria-label="How do I work out the percentages?">i</button></span><span class="uphpp-pct-a" data-pcta>100%</span><span class="uphpp-w-note">100 &minus; B &minus; C</span></div>
+            <div class="uphpp-sec"><span class="uphpp-w-label">Width %</span><input type="number" class="uphpp-pct" data-f="pctB" step="any" min="0" max="100" placeholder="0" value="${uphppEsc(c.pctB)}"></div>
+            <div class="uphpp-sec"><span class="uphpp-w-label">Width %</span><input type="number" class="uphpp-pct" data-f="pctC" step="any" min="0" max="100" placeholder="0" value="${uphppEsc(c.pctC)}"></div>
+            <div class="uphpp-thk"></div>
+            <div></div>
+          </div>
         </div>
       </div>
     </div>
@@ -5408,14 +5456,12 @@ function uphppInit() {
   });
   // save / load
   document.getElementById('uphppProjectName').addEventListener('input', (e) => { uphppProjectName = e.target.value; uphppMarkDirty(); });
-  document.getElementById('uphppSaveBtn').addEventListener('click', uphppSave);
-  const fileInput = document.getElementById('uphppFileInput');
-  document.getElementById('uphppLoadBtn').addEventListener('click', () => {
-    if (uphppDirty && !confirm('You have unsaved changes that will be lost. Load a different project anyway?')) return;
-    fileInput.value = '';
-    fileInput.click();
-  });
-  fileInput.addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) uphppLoadFromFile(e.target.files[0]); });
+  const file = projectFile({ pickerId: UPHPP_APP_ID, tool: 'U-Value Build Ups', getName: () => uphppProjectName, getText: uphppSaveText,
+    onSaved: () => { uphppDirty = false; uphppUpdateDirty(); }, isDirty: () => uphppDirty,
+    load: uphppLoadFromFile, fileInput: document.getElementById('uphppFileInput') });
+  document.getElementById('uphppSaveBtn').addEventListener('click', file.save);
+  document.getElementById('uphppSaveAsBtn').addEventListener('click', file.saveAs);
+  document.getElementById('uphppLoadBtn').addEventListener('click', file.open);
   uphppUpdateDirty();
 }
 
@@ -5434,10 +5480,6 @@ function uphppUpdateDirty() {
   el.textContent = uphppDirty ? '● Unsaved changes' : '';
   el.style.color = uphppDirty ? '#e0a63e' : 'var(--ink-faint)';
 }
-function uphppSanitizeFilename(name) {
-  const base = (name && name.trim()) ? name.trim() : 'u-value-build-up';
-  return base.replace(/[^a-z0-9\-_ ]/gi, '').replace(/\s+/g, '-').slice(0, 80) || 'u-value-build-up';
-}
 // Plain copy of the project for saving (row and build-up ids are not saved; they are reissued on load).
 function uphppSnapshot() {
   return {
@@ -5447,18 +5489,9 @@ function uphppSnapshot() {
     })),
   };
 }
-function uphppSave() {
+function uphppSaveText() {
   const payload = { app: UPHPP_APP_ID, version: 2, projectName: uphppProjectName, savedAt: new Date().toISOString(), state: uphppSnapshot() };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = uphppSanitizeFilename(uphppProjectName) + '.json';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  uphppDirty = false; uphppUpdateDirty();
-  URL.revokeObjectURL(url);
+  return JSON.stringify(payload, null, 2);
 }
 // Validates and normalises ONE build-up (pure: no DOM) so a bad or edited file cannot break the tab.
 // Numbers are kept as the text the user typed; anything that is not a finite number becomes blank.
@@ -5498,7 +5531,7 @@ function uphppSanitizeProject(state) {
       uphppSanitizeState(c))),
   };
 }
-function uphppLoadFromFile(file) {
+function uphppLoadFromFile(file, onLoaded) {
   const reader = new FileReader();
   reader.onload = (e) => {
     let data;
@@ -5518,6 +5551,7 @@ function uphppLoadFromFile(file) {
     document.getElementById('uphppProjectName').value = uphppProjectName;
     uphppRenderAll();
     uphppDirty = false; uphppUpdateDirty();
+    if (onLoaded) onLoaded();
   };
   reader.readAsText(file);
 }
@@ -5610,7 +5644,7 @@ registerTab({
 registerTips(adoTips('ovnew', false));
 
 // The calculation and form wiring are shared with the other Part O tab (see SHARED:ADO).
-const ovnewCtl = adoMount({ prefix: 'ovnew', mode: 'new', appId: 'mesh-overheat-new', fileSuffix: '-overheating-new.json' });
+const ovnewCtl = adoMount({ prefix: 'ovnew', mode: 'new', appId: 'mesh-overheat-new' });
 // ===== TAB:ovnew END =====
 
 // ===== TAB:ovext START =====
@@ -5625,7 +5659,7 @@ registerTab({
 registerTips(adoTips('ovext', true));
 
 // The calculation and form wiring are shared with the other Part O tab (see SHARED:ADO).
-const ovextCtl = adoMount({ prefix: 'ovext', mode: 'ext', appId: 'mesh-overheat-ext', fileSuffix: '-overheating-extension.json' });
+const ovextCtl = adoMount({ prefix: 'ovext', mode: 'ext', appId: 'mesh-overheat-ext' });
 // ===== TAB:ovext END =====
 
 // ===== TAB:lintels START =====
@@ -6742,12 +6776,8 @@ function updateCostDirtyIndicator() {
 }
 function costChanged() { markCostDirty(); costUpdateOutputs(); }
 
-function costSanitizeFilename(name) {
-  const base = (name && name.trim()) ? name.trim() : 'cost-estimate';
-  return base.replace(/[^a-z0-9\-_ ]/gi, '').replace(/\s+/g, '-').slice(0, 80) || 'cost-estimate';
-}
 
-function saveCostProject() {
+function costProjectText() {
   const payload = {
     app: 'mesh-cost',
     version: 1,
@@ -6755,17 +6785,7 @@ function saveCostProject() {
     savedAt: new Date().toISOString(),
     state: costState,
   };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = costSanitizeFilename(costProjectName) + '-cost.json';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  costDirty = false;
-  updateCostDirtyIndicator();
-  URL.revokeObjectURL(url);
+  return JSON.stringify(payload, null, 2);
 }
 
 // Validates and normalises loaded state so a bad/old file can't break the tab.
@@ -6787,7 +6807,7 @@ function costApplyLoadedState(st) {
     .map(o => ({ id: costIdCounter++, label: String(o.label ?? ''), amount: num(o.amount), buffer: !!o.buffer }));
 }
 
-function loadCostProjectFromFile(file) {
+function loadCostProjectFromFile(file, onLoaded) {
   const reader = new FileReader();
   reader.onload = (e) => {
     let data;
@@ -6802,21 +6822,21 @@ function loadCostProjectFromFile(file) {
     renderCost();
     costDirty = false;
     updateCostDirtyIndicator();
+    if (onLoaded) onLoaded();
   };
   reader.readAsText(file);
 }
 
 function wireCostProjectBar() {
   document.getElementById('costProjectName').oninput = (e) => { costProjectName = e.target.value; markCostDirty(); costUpdateOutputs(); };
-  document.getElementById('costSaveBtn').onclick = saveCostProject;
-  const fileInput = document.getElementById('costFileInput');
-  document.getElementById('costLoadBtn').onclick = () => {
-    if (costDirty && !confirm('You have unsaved changes that will be lost. Load a different project anyway?')) return;
-    fileInput.value = '';
-    fileInput.click();
-  };
-  fileInput.onchange = (e) => { if (e.target.files && e.target.files[0]) loadCostProjectFromFile(e.target.files[0]); };
+  if (!costProjectFile) costProjectFile = projectFile({ pickerId: 'mesh-cost', tool: 'Cost Estimate', getName: () => costProjectName,
+    getText: costProjectText, onSaved: () => { costDirty = false; updateCostDirtyIndicator(); }, isDirty: () => costDirty,
+    load: loadCostProjectFromFile, fileInput: document.getElementById('costFileInput') });
+  document.getElementById('costSaveBtn').onclick = costProjectFile.save;
+  document.getElementById('costSaveAsBtn').onclick = costProjectFile.saveAs;
+  document.getElementById('costLoadBtn').onclick = costProjectFile.open;
 }
+let costProjectFile = null;   // created once: it holds the file that Save overwrites
 // ===== TAB:cost END =====
 
 // ===== TAB:cheat START =====
