@@ -1016,6 +1016,15 @@ try { if (localStorage.getItem('mesh-app-theme') === 'dark') document.documentEl
   }
 /* ===== TAB:cheat END ===== */
 
+/* ===== TAB:convert START ===== */
+  .convert-picker{ margin-bottom: 22px; }
+  .convert-picker .tabs{ margin-bottom: 14px; }
+  .convert-picker .field-label{ margin-bottom: 7px; font-size: var(--fs-md); color: var(--ink-dim); }
+  #convertUnitViews .panel{ margin-bottom: 0; }
+  .convert-pair{ display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #convertSection input[type=text]{ font-family: var(--mono); font-weight: 500; }
+/* ===== TAB:convert END ===== */
+
 /* ===== SHARED:ADO START ===== */
   /* Used by both Part O tabs (New build and Extension). */
   .ado-pair{ display:grid; grid-template-columns: 1fr 1fr; gap: 20px 14px; align-items:start; }
@@ -2357,6 +2366,209 @@ try { if (localStorage.getItem('mesh-app-theme') === 'dark') document.documentEl
 
   </div><!-- /cheatSection -->
 <!-- ===== TAB:cheat END ===== -->
+
+<!-- ===== TAB:convert START ===== -->
+  <div id="convertSection" style="display:none;">
+
+    <div class="warn-box hazard-note notice-top">
+      <div class="icon" aria-hidden="true">!</div>
+      <div><strong>Indicative only.</strong> Quick conversions and plain geometry for early design. Figures are rounded, and nothing here checks strength, Building Regulations or a manufacturer's limits. Confirm sizes on site before ordering or cutting.</div>
+    </div>
+
+    <div class="convert-picker">
+      <div class="field-label" id="convertUnitTabsLabel">Converters</div>
+      <div class="tabs" id="convertUnitTabs" role="group" aria-labelledby="convertUnitTabsLabel"></div>
+      <div class="field-label" id="convertCalcTabsLabel">Calculators</div>
+      <div class="tabs" id="convertCalcTabs" role="group" aria-labelledby="convertCalcTabsLabel"></div>
+    </div>
+
+    <!-- converters: built once from CONVERT_UNITS in the JS -->
+    <div id="convertUnitViews"></div>
+
+    <div class="tool-cols" data-convert-view="calc-roof" style="display:none;">
+      <div class="tool-col">
+        <section class="panel" aria-labelledby="convertInputs_roof">
+          <div class="panel-head"><h2 class="label-dot" id="convertInputs_roof">Inputs</h2></div>
+          <div class="stack">
+            <div class="field">
+              <div class="field-label" id="convertRoofTypeSegLabel">Roof type</div>
+              <div class="seg" id="convertRoofTypeSeg" role="group" aria-labelledby="convertRoofTypeSegLabel"></div>
+            </div>
+            <div class="field">
+              <div class="field-label" id="convertRoofFindSegLabel">Work out</div>
+              <div class="seg" id="convertRoofFindSeg" role="group" aria-labelledby="convertRoofFindSegLabel"></div>
+            </div>
+            <div class="field" id="convertRoofField_pitch">
+              <label for="convertRoofPitch">Pitch</label>
+              <div class="has-unit">
+                <input type="number" id="convertRoofPitch" step="any" min="0" inputmode="decimal" placeholder="e.g. 35" aria-describedby="convertRoofPitchUnit">
+                <span class="unit" id="convertRoofPitchUnit"><span aria-hidden="true">°</span><span class="sr-only">degrees</span></span>
+              </div>
+            </div>
+            <div class="field" id="convertRoofField_rise">
+              <label for="convertRoofRise">Rise</label>
+              <div class="has-unit">
+                <input type="number" id="convertRoofRise" step="any" min="0" inputmode="decimal" placeholder="e.g. 2100" aria-describedby="convertRoofRiseUnit">
+                <span class="unit" id="convertRoofRiseUnit"><span aria-hidden="true">mm</span><span class="sr-only">millimetres</span></span>
+              </div>
+            </div>
+            <div class="field" id="convertRoofField_span">
+              <div class="field-head"><label for="convertRoofSpan">Span</label><button type="button" class="info-btn" data-tip="convertRoofSpan" aria-label="Where to measure the span">i</button></div>
+              <div class="has-unit">
+                <input type="number" id="convertRoofSpan" step="any" min="0" inputmode="decimal" placeholder="e.g. 6000" aria-describedby="convertRoofSpanUnit">
+                <span class="unit" id="convertRoofSpanUnit"><span aria-hidden="true">mm</span><span class="sr-only">millimetres</span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="results" aria-labelledby="convertResultTitle_roof">
+        <div class="results-head"><h2 class="label-dot" id="convertResultTitle_roof">Roof pitch, rise and span</h2></div>
+        <div id="convertResult_roof"></div>
+      </section>
+    </div>
+
+    <div class="tool-cols" data-convert-view="calc-area" style="display:none;">
+      <div class="tool-col">
+        <section class="panel" aria-labelledby="convertInputs_area">
+          <div class="panel-head"><h2 class="label-dot" id="convertInputs_area">Inputs</h2></div>
+          <div class="stack">
+            <div class="field">
+              <div class="field-head"><label for="convertAreaPlan">Plan area, including overhangs</label><button type="button" class="info-btn" data-tip="convertRoofArea" aria-label="How to measure the plan area">i</button></div>
+              <div class="has-unit">
+                <input type="number" id="convertAreaPlan" step="any" min="0" inputmode="decimal" placeholder="e.g. 40" aria-describedby="convertAreaPlanUnit">
+                <span class="unit" id="convertAreaPlanUnit"><span aria-hidden="true">m²</span><span class="sr-only">square metres</span></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="convertAreaPitch">Pitch</label>
+              <div class="has-unit">
+                <input type="number" id="convertAreaPitch" step="any" min="0" inputmode="decimal" placeholder="e.g. 35" aria-describedby="convertAreaPitchUnit">
+                <span class="unit" id="convertAreaPitchUnit"><span aria-hidden="true">°</span><span class="sr-only">degrees</span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="results" aria-labelledby="convertResultTitle_area">
+        <div class="results-head"><h2 class="label-dot" id="convertResultTitle_area">True roof area</h2></div>
+        <div id="convertResult_area"></div>
+      </section>
+    </div>
+
+    <div class="tool-cols" data-convert-view="calc-hip" style="display:none;">
+      <div class="tool-col">
+        <section class="panel" aria-labelledby="convertInputs_hip">
+          <div class="panel-head"><h2 class="label-dot" id="convertInputs_hip">Inputs</h2></div>
+          <div class="stack">
+            <div class="field">
+              <label for="convertHipPitch">Roof pitch</label>
+              <div class="has-unit">
+                <input type="number" id="convertHipPitch" step="any" min="0" inputmode="decimal" placeholder="e.g. 35" aria-describedby="convertHipPitchUnit">
+                <span class="unit" id="convertHipPitchUnit"><span aria-hidden="true">°</span><span class="sr-only">degrees</span></span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="convertHipRun">Plan distance, eaves to ridge</label><button type="button" class="info-btn" data-tip="convertHipRun" aria-label="What to measure">i</button></div>
+              <div class="has-unit">
+                <input type="number" id="convertHipRun" step="any" min="0" inputmode="decimal" placeholder="e.g. 3000" aria-describedby="convertHipRunUnit convertHipRunHelp">
+                <span class="unit" id="convertHipRunUnit"><span aria-hidden="true">mm</span><span class="sr-only">millimetres</span></span>
+              </div>
+              <div class="band-help" id="convertHipRunHelp">For square corners with the same pitch on both sides.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="results" aria-labelledby="convertResultTitle_hip">
+        <div class="results-head"><h2 class="label-dot" id="convertResultTitle_hip">Hip or valley</h2></div>
+        <div id="convertResult_hip"></div>
+      </section>
+    </div>
+
+    <div class="tool-cols" data-convert-view="calc-fall" style="display:none;">
+      <div class="tool-col">
+        <section class="panel" aria-labelledby="convertInputs_fall">
+          <div class="panel-head"><h2 class="label-dot" id="convertInputs_fall">Inputs</h2></div>
+          <div class="stack">
+            <div class="field">
+              <label for="convertFallLength">Length</label>
+              <div class="has-unit">
+                <input type="number" id="convertFallLength" step="any" min="0" inputmode="decimal" placeholder="e.g. 4000" aria-describedby="convertFallLengthUnit">
+                <span class="unit" id="convertFallLengthUnit"><span aria-hidden="true">mm</span><span class="sr-only">millimetres</span></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="convertFallRatio">Fall</label>
+              <input type="text" id="convertFallRatio" autocomplete="off" placeholder="e.g. 1:40" aria-describedby="convertFallRatioHelp">
+              <div class="band-help" id="convertFallRatioHelp">Type 40 or 1:40.</div>
+            </div>
+            <div class="field">
+              <label for="convertFallThin">Firring thin end depth (optional)</label>
+              <div class="has-unit">
+                <input type="number" id="convertFallThin" step="any" min="0" inputmode="decimal" placeholder="e.g. 25" aria-describedby="convertFallThinUnit convertFallThinHelp">
+                <span class="unit" id="convertFallThinUnit"><span aria-hidden="true">mm</span><span class="sr-only">millimetres</span></span>
+              </div>
+              <div class="band-help" id="convertFallThinHelp">Only for firrings. Leave blank for drainage.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="results" aria-labelledby="convertResultTitle_fall">
+        <div class="results-head"><h2 class="label-dot" id="convertResultTitle_fall">Total drop</h2></div>
+        <div id="convertResult_fall"></div>
+      </section>
+    </div>
+
+    <div class="tool-cols" data-convert-view="calc-space" style="display:none;">
+      <div class="tool-col">
+        <section class="panel" aria-labelledby="convertInputs_space">
+          <div class="panel-head"><h2 class="label-dot" id="convertInputs_space">Inputs</h2></div>
+          <div class="stack">
+            <div class="field">
+              <label for="convertSpaceLength">Overall length</label>
+              <div class="has-unit">
+                <input type="number" id="convertSpaceLength" step="any" min="0" inputmode="decimal" placeholder="e.g. 3600" aria-describedby="convertSpaceLengthUnit">
+                <span class="unit" id="convertSpaceLengthUnit"><span aria-hidden="true">mm</span><span class="sr-only">millimetres</span></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="convertSpaceWidth">Item width</label>
+              <div class="has-unit">
+                <input type="number" id="convertSpaceWidth" step="any" min="0" inputmode="decimal" placeholder="e.g. 47" aria-describedby="convertSpaceWidthUnit">
+                <span class="unit" id="convertSpaceWidthUnit"><span aria-hidden="true">mm</span><span class="sr-only">millimetres</span></span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label" id="convertSpaceBySegLabel">Limit set by</div>
+              <div class="seg" id="convertSpaceBySeg" role="group" aria-labelledby="convertSpaceBySegLabel"></div>
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="convertSpaceLimit" id="convertSpaceLimitLabel">Maximum gap</label><button type="button" class="info-btn" data-tip="convertSpaceLimit" aria-label="Gap or centres">i</button></div>
+              <div class="has-unit">
+                <input type="number" id="convertSpaceLimit" step="any" min="0" inputmode="decimal" placeholder="e.g. 400" aria-describedby="convertSpaceLimitUnit">
+                <span class="unit" id="convertSpaceLimitUnit"><span aria-hidden="true">mm</span><span class="sr-only">millimetres</span></span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label" id="convertSpaceEndsSegLabel">At the ends</div>
+              <div class="seg" id="convertSpaceEndsSeg" role="group" aria-labelledby="convertSpaceEndsSegLabel"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="results" aria-labelledby="convertResultTitle_space">
+        <div class="results-head"><h2 class="label-dot" id="convertResultTitle_space">Equal spacing</h2></div>
+        <div id="convertResult_space"></div>
+      </section>
+    </div>
+
+  </div><!-- /convertSection -->
+
+  <div class="tip-panel" id="tipConvertRoofSpan"></div>
+  <div class="tip-panel" id="tipConvertRoofArea"></div>
+  <div class="tip-panel" id="tipConvertHipRun"></div>
+  <div class="tip-panel" id="tipConvertSpaceLimit"></div>
+<!-- ===== TAB:convert END ===== -->
 
 <!-- ===== SHARED:BOTTOM START ===== -->
   <div class="tip-backdrop" id="tipBackdrop"></div>
@@ -6915,6 +7127,382 @@ function wireCostProjectBar() {
 }
 let costProjectFile = null;   // created once: it holds the file that Save overwrites
 // ===== TAB:cost END =====
+
+// ===== TAB:convert START =====
+registerTab({
+  id: 'convert',
+  label: 'Converters & Calculators',
+  sub: 'UK METRIC AND IMPERIAL UNITS · ROOF, FALL AND SPACING GEOMETRY',
+  group: 'Cost and reference',
+  description: 'Convert units, and work out quick roof, fall and spacing sums.',
+  standard: 'UK units and geometry',
+  keywords: 'conversion metric imperial length mm cm metres inches feet yards miles area hectares acres square volume litres cubic gallons weight kg tonnes tons stone pounds lb density slope gradient degrees percent ratio temperature celsius fahrenheit energy power kwh mj btu kw flow u-value r-value cost rate £/m² roof pitch rise span true roof area hip valley flat roof fall falls firring drainage equal spacing joists balusters battens rooflights',
+  icon: '<path d="M5 11h21M21 6l5 5-5 5M27 21H6M11 16l-5 5 5 5"/>',
+  init: convertInit,
+});
+
+registerTips({
+  convertRoofSpan: `
+    <div class="tip-title">Span</div>
+    <p class="tip-body">Measure horizontally on plan or section, not up the slope. For a dual pitch roof take the full width from eaves to eaves. For a mono pitch or lean-to roof take the width from the low side to the high side.</p>
+    <p class="tip-body">Take the span and the rise from the same line, for example the outside face of the wall at the underside of the rafters.</p>
+  `,
+  convertRoofArea: `
+    <div class="tip-title">Plan area</div>
+    <p class="tip-body">The area the roof covers seen from directly above, including eaves and verge overhangs. For a simple rectangle, add the overhangs to the length and width of the building and multiply the two.</p>
+    <p class="tip-body">If parts of the roof have different pitches, work out each part separately and add the results.</p>
+  `,
+  convertHipRun: `
+    <div class="tip-title">Plan distance, eaves to ridge</div>
+    <p class="tip-body">Measure horizontally and square to the eaves, not along the hip or valley. For a hip on a dual pitch roof this is half the span: a 6000 mm wide roof gives 3000 mm.</p>
+    <p class="tip-body">For a valley, use half the span of the smaller of the two roofs that meet, because the valley stops at the lower ridge.</p>
+  `,
+  convertSpaceLimit: `
+    <div class="tip-title">Maximum gap or centres</div>
+    <p class="tip-body"><strong>Gap</strong> is the clear space between two items. <strong>Centres</strong> is the distance from the middle of one item to the middle of the next: one gap plus one item width.</p>
+    <p class="tip-body">Joists and battens are normally set by centres, such as 400 mm. Balusters are normally set by the gap. Where children under five may use the building, a 100 mm sphere must not pass between them, so enter slightly under 100 mm.</p>
+    <p class="tip-source">Baluster gap: Approved Document K, 2013 edition, paras 1.39 and 3.3.</p>
+  `,
+});
+
+// ---------------- Converters ----------------
+// Imperial units: Weights and Measures Act 1985, section 1 (yard = 0.9144 m, pound = 0.45359237 kg, both exact) and Schedule 1
+// (inch = 1/36 yd, foot = 1/3 yd, mile = 1760 yd, acre = 4840 sq yd, cubic foot = 1/27 cu yd, gallon = 4.54609 litres, ton = 2240 lb).
+// Stone = 14 lb. BTU = International Table value, 2326 J/kg x 1 lb = 1055.05585262 J.
+const CONVERT_FT = 0.3048, CONVERT_LB = 0.45359237, CONVERT_BTU_KWH = 1055.05585262 / 3.6e6;
+const convertTan = (deg) => Math.tan(deg * Math.PI / 180), convertAtan = (x) => Math.atan(x) * 180 / Math.PI;
+
+// Each converter: linked sets of fields. Typing in one field fills the rest of its set.
+// Field: [key, label, unit, factor to the set's base unit, or { to, from } functions]. dp = fixed decimal places; min = lowest valid value.
+const CONVERT_UNITS = [
+  { key: 'length', label: 'Length', sets: [{ eg: '2400', panels: [
+    ['Metric', [['mm', 'Millimetres', 'mm', 0.001], ['cm', 'Centimetres', 'cm', 0.01], ['m', 'Metres', 'm', 1]]],
+    ['Imperial', [['ftin', 'Feet and inches, to the nearest 1/16 inch', 'pair', CONVERT_FT / 12], ['ft', 'Decimal feet', 'ft', CONVERT_FT], ['in', 'Inches', 'in', CONVERT_FT / 12], ['yd', 'Yards', 'yd', 0.9144], ['mi', 'Miles', 'mi', 1609.344]]],
+  ] }] },
+  { key: 'area', label: 'Area', sets: [{ eg: '25', egField: 'm2', panels: [
+    ['Metric', [['mm2', 'Square millimetres', 'mm²', 1e-6], ['m2', 'Square metres', 'm²', 1], ['ha', 'Hectares', 'ha', 10000]]],
+    ['Imperial', [['in2', 'Square inches', 'in²', 0.0254 ** 2], ['ft2', 'Square feet', 'ft²', CONVERT_FT ** 2], ['yd2', 'Square yards', 'yd²', 0.9144 ** 2], ['ac', 'Acres', 'ac', 4840 * 0.9144 ** 2]]],
+  ] }] },
+  { key: 'volume', label: 'Volume', sets: [{ eg: '3', panels: [
+    ['Metric', [['m3', 'Cubic metres', 'm³', 1], ['l', 'Litres', 'l', 0.001]]],
+    ['Imperial', [['ft3', 'Cubic feet', 'ft³', CONVERT_FT ** 3], ['yd3', 'Cubic yards', 'yd³', 0.9144 ** 3], ['gal', 'Gallons (UK)', 'gal', 0.00454609]]],
+  ] }] },
+  { key: 'weight', label: 'Weight', sets: [{ eg: '50', panels: [
+    ['Metric', [['kg', 'Kilograms', 'kg', 1], ['t', 'Tonnes', 't', 1000]]],
+    ['Imperial', [['lb', 'Pounds', 'lb', CONVERT_LB], ['st', 'Stone', 'st', 14 * CONVERT_LB], ['ton', 'Tons (UK)', 'ton', 2240 * CONVERT_LB]]],
+  ] }] },
+  { key: 'density', label: 'Density', sets: [{ eg: '2400', panels: [
+    ['Metric', [['kgm3', 'Kilograms per cubic metre', 'kg/m³', 1]]],
+    ['Imperial', [['lbft3', 'Pounds per cubic foot', 'lb/ft³', CONVERT_LB / CONVERT_FT ** 3]]],
+  ] }] },
+  { key: 'slope', label: 'Slope', sets: [{ eg: '1:40', panels: [   // base: rise / horizontal run
+    ['Ratio and fall', [['ratio', 'Ratio (type 40 or 1:40)', 'ratio', { to: (n) => n > 0 ? 1 / n : NaN, from: (s) => 1 / s }], ['mmm', 'Millimetres per metre', 'mm/m', 0.001]]],
+    ['Angle and percentage', [['deg', 'Degrees', '°', { to: (d) => d < 90 ? convertTan(d) : NaN, from: convertAtan }], ['pct', 'Percentage', '%', 0.01]]],
+  ] }] },
+  { key: 'temp', label: 'Temperature', sets: [{ eg: '21', dp: 1, panels: [
+    ['Metric', [['c', 'Celsius', '°C', { to: (c) => c, from: (c) => c, min: -273.15 }]]],
+    ['Imperial', [['f', 'Fahrenheit', '°F', { to: (f) => (f - 32) / 1.8, from: (c) => c * 1.8 + 32, min: -459.67 }]]],
+  ] }] },
+  { key: 'energy', label: 'Energy and power', sets: [
+    { eg: '12000', panels: [['Energy', [['kwh', 'Kilowatt hours', 'kWh', 1], ['mj', 'Megajoules', 'MJ', 1 / 3.6], ['btu', 'British thermal units', 'BTU', CONVERT_BTU_KWH]]]] },
+    { eg: '5', panels: [['Power', [['kw', 'Kilowatts', 'kW', 1], ['btuh', 'British thermal units per hour', 'BTU/h', CONVERT_BTU_KWH]]]] },
+  ] },
+  { key: 'flow', label: 'Flow', sets: [{ eg: '13', panels: [
+    ['Litres', [['ls', 'Litres per second', 'l/s', 1], ['lmin', 'Litres per minute', 'l/min', 1 / 60]]],
+    ['Cubic metres', [['m3h', 'Cubic metres per hour', 'm³/h', 1 / 3.6]]],
+  ] }] },
+  { key: 'uvalue', label: 'U-value and R-value', sets: [{ eg: '0.18', panels: [   // base: U
+    ['U-value', [['u', 'U-value', 'W/m²K', 1]]],
+    ['R-value', [['r', 'Total R-value, including surface resistances', 'm²K/W', { to: (r) => 1 / r, from: (u) => 1 / u }]]],
+  ] }] },
+  { key: 'rate', label: 'Cost rate', sets: [{ eg: '3250', dp: 2, panels: [
+    ['Metric', [['gbpm2', 'Pounds per square metre', '£/m²', 1]]],
+    ['Imperial', [['gbpft2', 'Pounds per square foot', '£/ft²', 1 / CONVERT_FT ** 2]]],
+  ] }] },
+];
+const convertFields = (set) => set.panels.flatMap(p => p[1]);
+
+// Number as plain text: six significant figures (whole numbers are never cut short), or fixed decimal places. '' if not a real number.
+function convertFormat(x, dp) {
+  if (typeof x !== 'number' || !isFinite(x)) return '';
+  if (x === 0) return '0';
+  const places = dp != null ? dp : Math.min(12, Math.max(0, 5 - Math.floor(Math.log10(Math.abs(x)))));
+  const s = x.toFixed(places);
+  return (places ? s.replace(/\.?0+$/, '') : s).replace(/^-0$/, '0');
+}
+// "40", "1:40", "1 in 40" or "2:80" -> 40 (the n in 1:n). NaN if it is none of these.
+function convertParseRatio(text) {
+  const m = String(text).trim().match(/^(?:(\d*\.?\d+)\s*(?::|in)\s*)?(\d*\.?\d+)$/i);
+  return m ? Number(m[2]) / (m[1] == null ? 1 : Number(m[1])) : NaN;
+}
+// "10", "10.5", "10 1/2" or "1/2", with or without an inch mark -> inches. Blank counts as 0.
+function convertParseInches(text) {
+  const t = String(text).trim().replace(/\s*(?:"|″|in)$/i, '');
+  if (t === '') return 0;
+  if (/^\d*\.?\d+$|^\d+\.$/.test(t)) return Number(t);
+  const m = t.match(/^(?:(\d+)[\s-]+)?(\d+)\/(\d+)$/);
+  return m && Number(m[3]) > 0 ? Number(m[1] || 0) + Number(m[2]) / Number(m[3]) : NaN;
+}
+// Inches -> whole feet, and inches with a fraction rounded to the nearest 1/16.
+function convertFeetInches(inches) {
+  if (!isFinite(inches)) return ['', ''];
+  const sixteenths = Math.round(inches * 16), feet = Math.floor(sixteenths / 192), rest = sixteenths - feet * 192;
+  let num = rest % 16, den = 16;
+  while (num && num % 2 === 0) { num /= 2; den /= 2; }
+  const whole = Math.floor(rest / 16);
+  return [String(feet), num ? (whole ? whole + ' ' : '') + num + '/' + den : String(whole)];
+}
+// Text typed in one field -> the text for every other field in its set ('' when there is no valid value).
+// A feet and inches value goes in and comes out as [feet, inches].
+function convertCompute(toolKey, fieldKey, value) {
+  const set = CONVERT_UNITS.find(t => t.key === toolKey).sets.find(s => convertFields(s).some(f => f[0] === fieldKey));
+  const src = convertFields(set).find(f => f[0] === fieldKey);
+  let v;
+  if (src[2] === 'pair') {
+    const blank = value.every(x => String(x).trim() === '');
+    v = blank ? NaN : Number(String(value[0]).trim() || 0) * 12 + convertParseInches(value[1]);
+    if (Number(value[0]) < 0) v = NaN;
+  } else if (src[2] === 'ratio') v = convertParseRatio(value);
+  else v = String(value).trim() === '' ? NaN : Number(value);
+  const min = typeof src[3] === 'object' && src[3].min != null ? src[3].min : 0;
+  const base = v >= min ? (typeof src[3] === 'object' ? src[3].to(v) : v * src[3]) : NaN;
+  const out = {};
+  convertFields(set).forEach(([key, , unit, f]) => {
+    if (key === fieldKey) return;
+    const x = typeof f === 'object' ? f.from(base) : base / f;
+    out[key] = unit === 'pair' ? convertFeetInches(x) : unit === 'ratio' ? (convertFormat(x) && '1:' + convertFormat(x)) : convertFormat(x, set.dp);
+  });
+  return out;
+}
+
+// ---------------- Calculators (pure, lengths in mm) ----------------
+const convertPositive = (v) => typeof v === 'number' && isFinite(v) && v > 0;
+const convertPitchOk = (p) => convertPositive(p) && p < 90;
+const CONVERT_PITCH_ERROR = 'The pitch must be less than 90°.';
+// Names of the inputs that still need a value above zero
+const convertMissing = (list) => list.filter(([v]) => !convertPositive(v)).map(([, name]) => name);
+
+// Pitch, rise or span from the other two. run = half the span for a dual pitch, all of it for a mono pitch.
+function convertRoof(st) {
+  const need = { pitch: [st.pitch, 'pitch'], rise: [st.rise, 'rise'], span: [st.span, 'span'] };
+  delete need[st.find];
+  const missing = convertMissing(Object.values(need));
+  if (missing.length) return { missing };
+  if (st.find !== 'pitch' && !convertPitchOk(st.pitch)) return { error: CONVERT_PITCH_ERROR };
+  const parts = st.type === 'dual' ? 2 : 1;
+  if (st.find === 'pitch') { const run = st.span / parts; return { pitch: convertAtan(st.rise / run), rise: st.rise, span: st.span, run }; }
+  if (st.find === 'rise') { const run = st.span / parts; return { pitch: st.pitch, rise: run * convertTan(st.pitch), span: st.span, run }; }
+  const run = st.rise / convertTan(st.pitch);
+  return { pitch: st.pitch, rise: st.rise, span: run * parts, run };
+}
+// Area on the slope = plan area / cos(pitch)
+function convertRoofAreaCalc(st) {
+  const missing = convertMissing([[st.area, 'plan area'], [st.pitch, 'pitch']]);
+  if (missing.length) return { missing };
+  if (!convertPitchOk(st.pitch)) return { error: CONVERT_PITCH_ERROR };
+  return { area: st.area / Math.cos(st.pitch * Math.PI / 180) };
+}
+// Hip or valley at a square corner with the same pitch on both sides: on plan it runs at 45 degrees, so its plan length is run x root 2.
+function convertHip(st) {
+  const missing = convertMissing([[st.pitch, 'pitch'], [st.run, 'plan distance']]);
+  if (missing.length) return { missing };
+  if (!convertPitchOk(st.pitch)) return { error: CONVERT_PITCH_ERROR };
+  const rise = st.run * convertTan(st.pitch), plan = st.run * Math.SQRT2;
+  return { rise, plan, length: Math.hypot(plan, rise), pitch: convertAtan(rise / plan) };
+}
+// Fall of 1:n over a length; firring thick end = thin end + total drop.
+function convertFall(st) {
+  const missing = convertMissing([[st.length, 'length'], [st.n, 'fall']]);
+  if (missing.length) return { missing };
+  if (st.thin != null && !(st.thin >= 0)) return { error: 'The thin end depth cannot be less than zero.' };
+  const drop = st.length / st.n;
+  return { drop, thick: st.thin == null ? null : st.thin + drop };
+}
+// Fewest equally spaced items that keep every gap within the limit.
+// ends 'item': an item at each end, so n items have n - 1 gaps. ends 'gap': a gap at each end, so n items have n + 1 gaps.
+function convertSpacing(st) {
+  const missing = convertMissing([[st.length, 'overall length'], [st.width, 'item width'], [st.limit, st.by === 'gap' ? 'maximum gap' : 'maximum centres']]);
+  if (missing.length) return { missing };
+  const maxGap = st.by === 'gap' ? st.limit : st.limit - st.width;
+  if (!(maxGap > 0)) return { error: 'The maximum centres must be more than the item width.' };
+  const extra = st.ends === 'item' ? -1 : 1, least = st.ends === 'item' ? 2 : 1;
+  if (st.length < least * st.width) return { error: least === 2 ? 'The overall length is too short for an item at each end.' : 'The overall length is shorter than one item.' };
+  const count = Math.max(least, Math.ceil((st.length - extra * maxGap) / (st.width + maxGap) - 1e-9));
+  const gap = (st.length - count * st.width) / (count + extra);
+  if (gap < -1e-9) return { error: `No whole number of items fits. ${count - 1} would leave gaps over the limit, and ${count} would be wider than the overall length.` };
+  return { count, gaps: count + extra, gap: Math.max(0, gap), centres: Math.max(0, gap) + st.width };
+}
+
+// ---------------- Screen ----------------
+const CONVERT_CALCS = [['roof', 'Roof pitch, rise and span'], ['area', 'True roof area'], ['hip', 'Hips and valleys'], ['fall', 'Flat roof or drainage fall'], ['space', 'Equal spacing']];
+const convertState = {
+  tool: 'length',
+  roof: { type: 'dual', find: 'pitch', pitch: null, rise: null, span: null },
+  area: { area: null, pitch: null },
+  hip: { pitch: null, run: null },
+  fall: { length: null, n: null, thin: null },
+  space: { length: null, width: null, by: 'gap', limit: null, ends: 'item' },
+};
+const convertEl = (id) => document.getElementById(id);
+const convertShow = (x, dp) => Number(x.toFixed(dp)).toLocaleString('en-GB', { maximumFractionDigits: dp });
+
+const convertSvg = (main, thin, labels) => `
+    <svg viewBox="0 0 440 150" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="${main}" stroke-width="1.8"/><path d="${thin}" stroke-width="0.9"/>
+      <g fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">${labels.map(([x, y, t]) => `<text x="${x}" y="${y}">${t}</text>`).join('')}</g>
+    </svg>`;
+const CONVERT_ROOF_SVG = {
+  dual: convertSvg('M70 110L220 24L370 110Z', 'M220 24V110M70 130H370M70 124v12M370 124v12M106 110A36 36 0 0 0 101 92', [[220, 148, 'span'], [244, 78, 'rise'], [132, 102, 'pitch']]),
+  mono: convertSvg('M70 110L370 24V110Z', 'M70 130H370M70 124v12M370 124v12M136 110A66 66 0 0 0 133 92', [[220, 148, 'span'], [394, 72, 'rise'], [168, 104, 'pitch']]),
+};
+const CONVERT_AREA_SVG = convertSvg('M70 92L370 18', 'M70 92H370V18M136 92A66 66 0 0 0 134 76M70 122H370M70 116v12M370 116v12', [[176, 44, 'true area'], [168, 86, 'pitch'], [220, 142, 'plan area']]);
+const CONVERT_HIP_SVG = convertSvg('M90 12H350V132H90ZM90 12L150 72H350M90 132L150 72', 'M210 72V132M204 72h12M204 132h12', [[164, 40, 'hip'], [270, 108, 'plan distance']]);
+const CONVERT_FALL_SVG = convertSvg('M60 40L380 84V110H60Z', 'M60 40H380V84M60 128H380M60 122v12M380 122v12', [[220, 146, 'length'], [406, 68, 'drop'], [28, 80, 'thick'], [408, 102, 'thin']]);
+const CONVERT_SPACE_SVG = {
+  item: convertSvg('M60 20H76V96H60ZM162 20H178V96H162ZM264 20H280V96H264ZM364 20H380V96H364Z', 'M60 122H380M60 116v12M380 116v12M76 58H162M178 58H264M280 58H364', [[119, 50, 'gap'], [221, 50, 'gap'], [322, 50, 'gap'], [220, 142, 'overall length']]),
+  gap: convertSvg('M124 20H140V96H124ZM212 20H228V96H212ZM300 20H316V96H300Z', 'M60 14V102M380 14V102M60 122H380M60 116v12M380 116v12M60 58H124M140 58H212M228 58H300M316 58H380', [[92, 50, 'gap'], [176, 50, 'gap'], [264, 50, 'gap'], [348, 50, 'gap'], [220, 142, 'overall length']]),
+};
+
+// Result panel for a calculator: what is missing, why it cannot be worked out, or the answer.
+function convertResult(key, r, svg, emptyText, answer) {
+  const body = convertEl('convertResult_' + key);
+  if (r.missing) {
+    const list = r.missing.map(m => 'the ' + m);
+    body.innerHTML = `
+      <div class="results-empty">${svg}
+        <p class="results-empty-title">Enter ${list.length > 2 ? list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1] : list.join(' and ')}</p>
+        <p class="results-empty-text">${emptyText}</p>
+      </div>`;
+  } else if (r.error) body.innerHTML = `<div class="results-none" role="status"><strong>Cannot be worked out.</strong> ${r.error}</div>`;
+  else {
+    const a = answer();
+    body.innerHTML = `
+      <div class="answer" role="status"><div class="answer-num">${a.num}${a.unit === '°' ? '°' : ` <span class="answer-unit">${a.unit}</span>`}</div></div>
+      <p class="answer-note">${a.note}</p>
+      ${a.facts ? `<dl class="facts">${a.facts.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>` : ''}
+      <table class="workings">${a.work.map(([t, c, v]) => `<tr><th scope="row"><strong>${t}</strong><span class="calc">${c}</span></th><td>${v}</td></tr>`).join('')}</table>`;
+  }
+}
+const convertUpdate = {
+  roof() {
+    const s = convertState.roof, r = convertRoof(s), dual = s.type === 'dual';
+    convertResult('roof', r, CONVERT_ROOF_SVG[s.type], `The ${s.find} appears here.`, () => {
+      const mm = (x) => convertShow(x, 0) + ' mm', deg = convertShow(r.pitch, 1) + '°', run = [dual ? 'Half the span' : 'Horizontal run', dual ? 'span ÷ 2' : 'the full span', mm(r.run)];
+      return {
+        pitch: { num: convertShow(r.pitch, 1), unit: '°', note: 'roof pitch', work: [run, ['Pitch', `tan⁻¹ (${mm(r.rise)} ÷ ${mm(r.run)})`, deg]] },
+        rise: { num: convertShow(r.rise, 0), unit: 'mm', note: 'rise', work: [run, ['Rise', `${mm(r.run)} × tan ${r.pitch}°`, mm(r.rise)]] },
+        span: { num: convertShow(r.span, 0), unit: 'mm', note: 'span', work: [[run[0], `${mm(r.rise)} ÷ tan ${r.pitch}°`, mm(r.run)], ['Span', dual ? `${mm(r.run)} × 2` : 'the same as the run', mm(r.span)]] },
+      }[s.find];
+    });
+  },
+  area() {
+    const s = convertState.area, r = convertRoofAreaCalc(s);
+    convertResult('area', r, CONVERT_AREA_SVG, 'The area measured on the slope appears here.', () => ({
+      num: convertShow(r.area, 1), unit: 'm²', note: 'true roof area, measured on the slope',
+      work: [['True roof area', `${s.area} m² ÷ cos ${s.pitch}°`, convertShow(r.area, 1) + ' m²']],
+    }));
+  },
+  hip() {
+    const s = convertState.hip, r = convertHip(s), mm = (x) => convertShow(x, 0) + ' mm';
+    convertResult('hip', r, CONVERT_HIP_SVG, 'The hip or valley length and pitch appear here.', () => ({
+      num: convertShow(r.length, 0), unit: 'mm', note: 'hip or valley length, measured on its slope',
+      facts: [['Hip or valley pitch', convertShow(r.pitch, 1) + '°']],
+      work: [['Rise', `${mm(s.run)} × tan ${s.pitch}°`, mm(r.rise)], ['Length on plan', `${mm(s.run)} × √2`, mm(r.plan)], ['Length on the slope', '√ (plan length² + rise²)', mm(r.length)], ['Pitch', 'tan⁻¹ (rise ÷ plan length)', convertShow(r.pitch, 1) + '°']],
+    }));
+  },
+  fall() {
+    const s = convertState.fall, r = convertFall(s), mm = (x) => convertShow(x, 1) + ' mm';
+    convertResult('fall', r, CONVERT_FALL_SVG, 'The total drop appears here.', () => ({
+      num: convertShow(r.drop, 1), unit: 'mm', note: 'total drop over the length',
+      facts: r.thick == null ? null : [['Firring thin end', mm(s.thin)], ['Firring thick end', mm(r.thick)]],
+      work: [['Total drop', `${mm(s.length)} ÷ ${convertShow(s.n, 2)}`, mm(r.drop)]].concat(r.thick == null ? [] : [['Thick end', `${mm(s.thin)} + ${mm(r.drop)}`, mm(r.thick)]]),
+    }));
+  },
+  space() {
+    const s = convertState.space, r = convertSpacing(s), mm = (x) => convertShow(x, 1) + ' mm';
+    convertResult('space', r, CONVERT_SPACE_SVG[s.ends], 'The number of items and the exact gap appear here.', () => ({
+      num: r.count, unit: r.count === 1 ? 'item' : 'items', note: 'fewest that stay within the limit',
+      facts: [['Exact gap', mm(r.gap)], ['Exact centres', mm(r.centres)], ['Number of gaps', r.gaps]],
+      work: [['Total width of items', `${r.count} × ${mm(s.width)}`, mm(r.count * s.width)], ['Exact gap', `(${mm(s.length)} − ${mm(r.count * s.width)}) ÷ ${r.gaps}`, mm(r.gap)], ['Exact centres', 'gap + item width', mm(r.centres)]],
+    }));
+  },
+};
+
+// Option buttons, and which fields they show. Runs when an option changes, never while typing.
+function convertOptions() {
+  const r = convertState.roof, s = convertState.space;
+  const pick = (st, prop, after) => (k) => { st[prop] = k; convertOptions(); after(); };
+  segButtons('convertRoofTypeSeg', [['dual', 'Dual pitch'], ['mono', 'Mono pitch']], r.type, pick(r, 'type', convertUpdate.roof));
+  segButtons('convertRoofFindSeg', [['pitch', 'Pitch'], ['rise', 'Rise'], ['span', 'Span']], r.find, pick(r, 'find', convertUpdate.roof));
+  ['pitch', 'rise', 'span'].forEach(k => { convertEl('convertRoofField_' + k).style.display = r.find === k ? 'none' : ''; });
+  segButtons('convertSpaceBySeg', [['gap', 'Maximum gap'], ['centres', 'Maximum centres']], s.by, pick(s, 'by', convertUpdate.space));
+  segButtons('convertSpaceEndsSeg', [['item', 'Item at each end'], ['gap', 'Gap at each end']], s.ends, pick(s, 'ends', convertUpdate.space));
+  convertEl('convertSpaceLimitLabel').textContent = s.by === 'gap' ? 'Maximum gap' : 'Maximum centres';
+}
+
+function convertSelect(key) {
+  convertState.tool = key;
+  document.querySelectorAll('#convertSection [data-convert-tool]').forEach(b => {
+    const on = b.dataset.convertTool === key;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  document.querySelectorAll('#convertSection [data-convert-view]').forEach(v => { v.style.display = v.dataset.convertView === key ? '' : 'none'; });
+}
+
+function convertFieldHtml([key, label, unit], eg) {
+  const id = 'convert_' + key, ph = eg ? ` placeholder="e.g. ${eg}"` : '';
+  const box = (id, type, unit, attrs) => `<div class="has-unit${unit.length > 3 ? ' has-unit-wide' : ''}"><input type="${type}" id="${id}" ${attrs}>${unit ? `<span class="unit" aria-hidden="true">${unit}</span>` : ''}</div>`;
+  if (unit === 'pair') return `
+        <div class="field" role="group" aria-labelledby="${id}_label"><div class="field-label" id="${id}_label">${label}</div>
+          <div class="convert-pair">${box(id, 'number', 'ft', 'step="1" min="0" inputmode="numeric" aria-label="Feet"')}${box(id + '_in', 'text', 'in', 'autocomplete="off" aria-label="Inches, whole, decimal or with a fraction such as 10 1/2"')}</div>
+        </div>`;
+  return `
+        <div class="field"><label for="${id}">${label}</label>${unit === 'ratio' ? box(id, 'text', '', `autocomplete="off"${ph}`) : box(id, 'number', unit, `step="any" inputmode="decimal"${ph}`)}</div>`;
+}
+
+function convertInit() {
+  const pill = ([key, label]) => `<button type="button" class="tab" data-convert-tool="${key}">${label}</button>`;
+  convertEl('convertUnitTabs').innerHTML = CONVERT_UNITS.map(t => pill([t.key, t.label])).join('');
+  convertEl('convertCalcTabs').innerHTML = CONVERT_CALCS.map(([k, l]) => pill(['calc-' + k, l])).join('');
+  document.querySelectorAll('#convertSection [data-convert-tool]').forEach(b => b.addEventListener('click', () => convertSelect(b.dataset.convertTool)));
+
+  // Converter fields are built once here, then only their values change.
+  convertEl('convertUnitViews').innerHTML = CONVERT_UNITS.map(t => `
+    <div class="tool-cols" data-convert-view="${t.key}">${t.sets.map(set => set.panels.map(([title, fields], pi) => `
+      <section class="panel" aria-label="${title}">
+        <div class="panel-head"><h2 class="label-dot">${title}</h2></div>
+        <div class="stack">${fields.map((f, i) => convertFieldHtml(f, (set.egField ? f[0] === set.egField : pi === 0 && i === 0) ? set.eg : '')).join('')}
+        </div>
+      </section>`).join('')).join('')}
+    </div>`).join('');
+  CONVERT_UNITS.forEach(t => t.sets.forEach(set => convertFields(set).forEach(([key, , unit]) => {
+    const boxes = unit === 'pair' ? [convertEl('convert_' + key), convertEl('convert_' + key + '_in')] : [convertEl('convert_' + key)];
+    boxes.forEach(b => b.addEventListener('input', () => {
+      const bad = boxes.some(x => x.validity.badInput);
+      const out = convertCompute(t.key, key, unit === 'pair' ? (bad ? ['', ''] : boxes.map(x => x.value)) : boxes[0].value);
+      Object.entries(out).forEach(([k, v]) => {
+        if (Array.isArray(v)) { convertEl('convert_' + k).value = v[0]; convertEl('convert_' + k + '_in').value = v[1]; } else convertEl('convert_' + k).value = v;
+      });
+    }));
+  })));
+
+  // Calculator inputs. Blank = null; anything typed is kept as a number so the sums can say what is wrong with it.
+  const wire = (id, calc, prop, parse) => convertEl(id).addEventListener('input', (e) => {
+    const t = e.target.value.trim();
+    convertState[calc][prop] = t === '' ? null : (parse || Number)(t);
+    convertUpdate[calc]();
+  });
+  wire('convertRoofPitch', 'roof', 'pitch'); wire('convertRoofRise', 'roof', 'rise'); wire('convertRoofSpan', 'roof', 'span');
+  wire('convertAreaPlan', 'area', 'area'); wire('convertAreaPitch', 'area', 'pitch');
+  wire('convertHipPitch', 'hip', 'pitch'); wire('convertHipRun', 'hip', 'run');
+  wire('convertFallLength', 'fall', 'length'); wire('convertFallRatio', 'fall', 'n', convertParseRatio); wire('convertFallThin', 'fall', 'thin');
+  wire('convertSpaceLength', 'space', 'length'); wire('convertSpaceWidth', 'space', 'width'); wire('convertSpaceLimit', 'space', 'limit');
+  convertOptions();
+  Object.values(convertUpdate).forEach(f => f());
+  convertSelect(convertState.tool);
+}
+// ===== TAB:convert END =====
 
 // ===== TAB:cheat START =====
 // ---- Registration (tab id, label, masthead subtitle, hooks) ----
